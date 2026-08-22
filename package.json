@@ -1,0 +1,27 @@
+{
+  "name": "skool-delivery-pilot",
+  "version": "1.0.0",
+  "description": "Proof of Concept Management Platform for Skool (delivery-pilot-8938) on Cloudflare Edge with Azure Key Vault JIT auth",
+  "main": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "tsc --noEmit",
+    "deploy": "wrangler deploy",
+    "deploy:azure": "node scripts/deploy.mjs"
+  },
+  "keywords": [
+    "skool",
+    "cloudflare-workers",
+    "delivery-pilot",
+    "azure-key-vault",
+    "edge-computing"
+  ],
+  "author": "Rifat Erdem Sahin",
+  "license": "MIT",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260702.1",
+    "typescript": "^5.6.2",
+    "wrangler": "^4.125.0"
+  }
+}
