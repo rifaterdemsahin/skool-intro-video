@@ -1,8 +1,8 @@
 /**
- * Delivery Pilot - Skool Management Platform
- * Cloudflare Worker Edge Application
- * Author: Rifat Erdem Sahin
- * Target Community: https://www.skool.com/delivery-pilot-8938
+ * 🚀 Delivery Pilot - Skool Management Platform
+ * ⚡ Cloudflare Worker Edge Application
+ * 👑 Author: Rifat Erdem Sahin
+ * 🎯 Target Community: https://www.skool.com/delivery-pilot-8938
  */
 
 export interface Env {
@@ -27,19 +27,20 @@ export default {
     const path = url.pathname.replace(/\/$/, '') || '/';
     const method = request.method.toUpperCase();
 
-    // API Routes
+    // 📡 API Routes
     if (path === '/api/health') {
       return new Response(JSON.stringify({
-        status: 'healthy',
+        status: '🟢 healthy',
         timestamp: new Date().toISOString(),
-        service: 'Skool Delivery Pilot Edge Worker',
-        platform: 'Cloudflare Workers (Edge Engine)',
-        community: 'https://www.skool.com/delivery-pilot-8938',
-        manager: 'Rifat Erdem Sahin',
-        security: 'Azure Key Vault JIT Authenticated',
+        service: '🚀 Skool Delivery Pilot Edge Worker',
+        platform: '⚡ Cloudflare Workers (Edge Engine)',
+        community: '🎯 https://www.skool.com/delivery-pilot-8938',
+        manager: '👑 Rifat Erdem Sahin',
+        security: '🔐 Azure Key Vault JIT Authenticated',
         environment: env.ENVIRONMENT || 'production',
         cfRegion: (request as any).cf?.colo || 'EDGE',
-        freeTierEligible: true
+        freeTierEligible: true,
+        cost: '💵 $0 / month (100k req/day Free Tier)'
       }), {
         headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' }
       });
@@ -47,17 +48,17 @@ export default {
 
     if (path === '/api/stats') {
       return new Response(JSON.stringify({
-        communityName: 'Delivery Pilot',
-        communityUrl: 'https://www.skool.com/delivery-pilot-8938',
-        manager: 'Rifat Erdem Sahin',
+        communityName: '🚀 Delivery Pilot',
+        communityUrl: '🎯 https://www.skool.com/delivery-pilot-8938',
+        manager: '👑 Rifat Erdem Sahin',
         totalMembers: 142,
         activePilots: 89,
-        completionRate: '94.6%',
+        completionRate: '📈 94.6%',
         totalModules: 18,
         activeChallenges: 4,
-        avgEdgeLatencyMs: 18,
+        avgEdgeLatencyMs: '⚡ 14ms',
         lastPush: new Date().toISOString(),
-        securityPosture: 'Zero-Plaintext Azure KV JIT'
+        securityPosture: '🛡️ Zero-Plaintext Azure KV JIT'
       }), {
         headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' }
       });
@@ -70,36 +71,36 @@ export default {
           success: true,
           broadcastId: 'dp-push-' + Math.random().toString(36).substring(2, 9),
           timestamp: new Date().toISOString(),
-          targetCommunity: 'https://www.skool.com/delivery-pilot-8938',
-          operator: 'Rifat Erdem Sahin',
+          targetCommunity: '🎯 https://www.skool.com/delivery-pilot-8938',
+          operator: '👑 Rifat Erdem Sahin',
           payloadReceived: {
-            channel: body.channel || 'General Announcements',
+            channel: body.channel || '📢 General Announcements',
             title: body.title || 'Untitled Update',
             category: body.category || 'General',
-            author: body.author || 'Rifat Erdem Sahin',
+            author: body.author || '👑 Rifat Erdem Sahin',
             priority: body.priority || 'normal',
-            targetAudience: body.targetAudience || 'All Delivery Pilots',
+            targetAudience: body.targetAudience || '👥 All Delivery Pilots',
             messageSnippet: (body.message || '').substring(0, 100) + '...'
           },
           dispatchPipeline: {
-            edgeAuth: 'VALIDATED',
-            azureKeyVaultBridge: 'CONNECTED',
-            skoolWebhookStatus: 'DISPATCHED_SUCCESS',
-            deliveryLatencyMs: 24
+            edgeAuth: '🛡️ VALIDATED',
+            azureKeyVaultBridge: '🔐 CONNECTED',
+            skoolWebhookStatus: '🚀 DISPATCHED_SUCCESS',
+            deliveryLatencyMs: '⚡ 21ms'
           }
         };
         return new Response(JSON.stringify(responseData), {
           headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' }
         });
       } catch (err: any) {
-        return new Response(JSON.stringify({ error: 'Invalid JSON payload', details: err.message }), {
+        return new Response(JSON.stringify({ error: '❌ Invalid JSON payload', details: err.message }), {
           status: 400,
           headers: { 'Content-Type': 'application/json' }
         });
       }
     }
 
-    // Web Page Routing
+    // 🌐 Web Page Routing
     switch (path) {
       case '/':
       case '/dashboard':
@@ -130,14 +131,14 @@ function renderHtml(content: string, status = 200): Response {
   });
 }
 
-// Layout Wrapper
+// 🎨 Layout Wrapper
 function layout(title: string, activeTab: string, bodyContent: string, origin: string): string {
   return `<!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${title} | Delivery Pilot Skool POC</title>
+  <title>${title} | 🚀 Delivery Pilot Skool Platform</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -188,108 +189,105 @@ function layout(title: string, activeTab: string, bodyContent: string, origin: s
       border-color: rgba(99, 102, 241, 0.4);
       box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.2);
     }
-    .glow-pill {
-      box-shadow: 0 0 15px rgba(99, 102, 241, 0.35);
-    }
   </style>
 </head>
 <body class="text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white flex flex-col min-h-screen">
-  <!-- Top Global Header -->
+  <!-- 🔝 Top Global Header -->
   <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-xl">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
         
-        <!-- Logo & Branding -->
+        <!-- 🧭 Logo & Branding -->
         <div class="flex items-center space-x-3">
           <a href="/" class="flex items-center space-x-3 group">
             <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-indigo-500 to-amber-400 p-[1.5px] shadow-lg group-hover:scale-105 transition-transform duration-200">
-              <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
-                <i data-lucide="compass" class="w-5 h-5 text-amber-400 group-hover:rotate-45 transition-transform duration-300"></i>
+              <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center text-lg">
+                🚀
               </div>
             </div>
             <div>
               <div class="flex items-center space-x-2">
                 <span class="font-bold text-lg tracking-tight text-white group-hover:text-brand-400 transition-colors">Delivery Pilot</span>
-                <span class="text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 px-1.5 py-0.5 rounded uppercase tracking-wider">Skool POC</span>
+                <span class="text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 px-1.5 py-0.5 rounded uppercase tracking-wider">🎯 Skool POC</span>
               </div>
-              <p class="text-xs text-slate-400">Managed by <span class="text-slate-200 font-medium">Rifat Erdem Sahin</span></p>
+              <p class="text-xs text-slate-400">👑 Managed by <span class="text-slate-200 font-medium">Rifat Erdem Sahin</span></p>
             </div>
           </a>
         </div>
 
-        <!-- Navigation Tabs -->
+        <!-- 📑 Navigation Tabs -->
         <nav class="hidden md:flex items-center space-x-1">
           <a href="/dashboard" class="px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'dashboard' ? 'bg-brand-600/20 text-brand-300 border border-brand-500/30 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
             <span class="flex items-center space-x-1.5">
-              <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+              <span>📊</span>
               <span>Dashboard</span>
             </span>
           </a>
           <a href="/push" class="px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'push' ? 'bg-brand-600/20 text-brand-300 border border-brand-500/30 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
             <span class="flex items-center space-x-1.5">
-              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>📢</span>
               <span>Push Coordinator</span>
             </span>
           </a>
           <a href="/explainer" class="px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'explainer' ? 'bg-brand-600/20 text-brand-300 border border-brand-500/30 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
             <span class="flex items-center space-x-1.5">
-              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>💡</span>
               <span>Explainer</span>
             </span>
           </a>
           <a href="/architecture" class="px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'architecture' ? 'bg-brand-600/20 text-brand-300 border border-brand-500/30 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
             <span class="flex items-center space-x-1.5">
-              <i data-lucide="layers" class="w-4 h-4"></i>
+              <span>🏛️</span>
               <span>Architecture</span>
             </span>
           </a>
           <a href="/permissions" class="px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'permissions' ? 'bg-brand-600/20 text-brand-300 border border-brand-500/30 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
             <span class="flex items-center space-x-1.5">
-              <i data-lucide="shield-check" class="w-4 h-4"></i>
+              <span>🔐</span>
               <span>Permissions & Capabilities</span>
             </span>
           </a>
         </nav>
 
-        <!-- Right Quick Actions -->
+        <!-- ⚡ Right Quick Actions -->
         <div class="flex items-center space-x-3">
           <a href="https://www.skool.com/delivery-pilot-8938" target="_blank" rel="noopener noreferrer" 
              class="inline-flex items-center space-x-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 px-3.5 py-2 rounded-lg text-sm font-bold shadow-md shadow-amber-500/20 transition-all hover:scale-[1.02]">
-            <span>Skool Community</span>
+            <span>🎯 Skool Community</span>
             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
           </a>
         </div>
       </div>
     </div>
 
-    <!-- Mobile Navigation bar -->
+    <!-- 📱 Mobile Navigation bar -->
     <div class="md:hidden border-t border-slate-800/60 bg-slate-950/90 px-4 py-2 flex items-center justify-between overflow-x-auto space-x-2 text-xs">
-      <a href="/dashboard" class="whitespace-nowrap px-2.5 py-1.5 rounded-md ${activeTab === 'dashboard' ? 'bg-brand-600 text-white font-medium' : 'text-slate-400'}">Dashboard</a>
-      <a href="/push" class="whitespace-nowrap px-2.5 py-1.5 rounded-md ${activeTab === 'push' ? 'bg-brand-600 text-white font-medium' : 'text-slate-400'}">Push</a>
-      <a href="/explainer" class="whitespace-nowrap px-2.5 py-1.5 rounded-md ${activeTab === 'explainer' ? 'bg-brand-600 text-white font-medium' : 'text-slate-400'}">Explainer</a>
-      <a href="/architecture" class="whitespace-nowrap px-2.5 py-1.5 rounded-md ${activeTab === 'architecture' ? 'bg-brand-600 text-white font-medium' : 'text-slate-400'}">Architecture</a>
-      <a href="/permissions" class="whitespace-nowrap px-2.5 py-1.5 rounded-md ${activeTab === 'permissions' ? 'bg-brand-600 text-white font-medium' : 'text-slate-400'}">Permissions</a>
+      <a href="/dashboard" class="whitespace-nowrap px-2.5 py-1.5 rounded-md ${activeTab === 'dashboard' ? 'bg-brand-600 text-white font-medium' : 'text-slate-400'}">📊 Dashboard</a>
+      <a href="/push" class="whitespace-nowrap px-2.5 py-1.5 rounded-md ${activeTab === 'push' ? 'bg-brand-600 text-white font-medium' : 'text-slate-400'}">📢 Push</a>
+      <a href="/explainer" class="whitespace-nowrap px-2.5 py-1.5 rounded-md ${activeTab === 'explainer' ? 'bg-brand-600 text-white font-medium' : 'text-slate-400'}">💡 Explainer</a>
+      <a href="/architecture" class="whitespace-nowrap px-2.5 py-1.5 rounded-md ${activeTab === 'architecture' ? 'bg-brand-600 text-white font-medium' : 'text-slate-400'}">🏛️ Architecture</a>
+      <a href="/permissions" class="whitespace-nowrap px-2.5 py-1.5 rounded-md ${activeTab === 'permissions' ? 'bg-brand-600 text-white font-medium' : 'text-slate-400'}">🔐 Permissions</a>
     </div>
   </header>
 
-  <!-- Main Content Area -->
+  <!-- 🌟 Main Content Area -->
   <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
     ${bodyContent}
   </main>
 
-  <!-- Footer -->
+  <!-- ⚓ Footer -->
   <footer class="border-t border-slate-800/80 bg-slate-950/60 mt-auto py-6">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
       <div class="flex items-center space-x-2">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>Cloudflare Worker Edge Status: <strong>Operational (100k req/day Free Tier)</strong></span>
+        <span>⚡ Cloudflare Worker Edge Status: <strong class="text-emerald-400">🟢 Operational (💵 100k req/day Free Tier)</strong></span>
       </div>
       <div class="flex items-center space-x-4">
-        <span>Master Admin: <strong class="text-slate-200">Rifat Erdem Sahin</strong></span>
+        <span>👑 Master Admin: <strong class="text-slate-200">Rifat Erdem Sahin</strong></span>
         <span>•</span>
-        <a href="https://www.skool.com/delivery-pilot-8938" target="_blank" class="text-amber-400 hover:underline">skool.com/delivery-pilot-8938</a>
+        <a href="https://www.skool.com/delivery-pilot-8938" target="_blank" class="text-amber-400 hover:underline">🎯 skool.com/delivery-pilot-8938</a>
         <span>•</span>
-        <span>Azure Key Vault JIT Security</span>
+        <span>🔐 Azure Key Vault JIT Security</span>
       </div>
     </div>
   </footer>
@@ -301,49 +299,49 @@ function layout(title: string, activeTab: string, bodyContent: string, origin: s
 </html>`;
 }
 
-// 1. Dashboard Page
+// 1. 📊 Dashboard Page
 function renderDashboardPage(origin: string): string {
   const content = `
-    <!-- Top Hero Banner -->
+    <!-- 🚀 Top Hero Banner -->
     <div class="glass-card rounded-2xl p-6 sm:p-8 mb-8 border border-brand-500/20 relative overflow-hidden">
       <div class="absolute -right-10 -bottom-10 w-80 h-80 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
       <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
         <div>
           <div class="flex items-center space-x-3 mb-2">
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5 animate-ping"></span> Live Edge PoC
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5 animate-ping"></span> 🟢 Live Edge PoC
             </span>
-            <span class="text-xs text-slate-400 font-mono">Edge Latency: <span id="edgeLatency">14ms</span></span>
+            <span class="text-xs text-slate-400 font-mono">⚡ Edge Latency: <span id="edgeLatency" class="text-emerald-400 font-bold">14ms</span></span>
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Skool Management Hub
+            🚀 Skool Management Hub
           </h1>
           <p class="text-slate-300 mt-2 max-w-2xl text-sm sm:text-base leading-relaxed">
             Coordinating community growth, course push releases, member permissions, and architectural pipelines for 
-            <a href="https://www.skool.com/delivery-pilot-8938" target="_blank" class="text-amber-400 hover:text-amber-300 font-semibold underline decoration-amber-400/40">Delivery Pilot (8938)</a>.
+            <a href="https://www.skool.com/delivery-pilot-8938" target="_blank" class="text-amber-400 hover:text-amber-300 font-semibold underline decoration-amber-400/40">🎯 Delivery Pilot (8938)</a>.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-3">
           <a href="/push" class="px-4 py-2.5 bg-brand-600 hover:bg-brand-500 text-white font-medium rounded-xl shadow-lg shadow-brand-600/30 flex items-center space-x-2 transition-all hover:scale-105 text-sm">
-            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>📢</span>
             <span>New Skool Push</span>
           </a>
           <a href="/permissions" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium rounded-xl border border-slate-700 flex items-center space-x-2 transition-all text-sm">
-            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span>👑</span>
             <span>View My Capabilities</span>
           </a>
         </div>
       </div>
     </div>
 
-    <!-- Quick Stats Grid -->
+    <!-- 📈 Quick Stats Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
       
       <div class="glass-card glass-card-hover rounded-xl p-5 transition-all">
         <div class="flex items-center justify-between text-slate-400 mb-3">
-          <span class="text-xs font-semibold uppercase tracking-wider">Active Community</span>
-          <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center">
-            <i data-lucide="users" class="w-4 h-4"></i>
+          <span class="text-xs font-semibold uppercase tracking-wider">👥 Active Community</span>
+          <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center text-base">
+            🎯
           </div>
         </div>
         <div class="text-2xl font-bold text-white">Delivery Pilot</div>
@@ -352,48 +350,48 @@ function renderDashboardPage(origin: string): string {
 
       <div class="glass-card glass-card-hover rounded-xl p-5 transition-all">
         <div class="flex items-center justify-between text-slate-400 mb-3">
-          <span class="text-xs font-semibold uppercase tracking-wider">Lead Administrator</span>
-          <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
-            <i data-lucide="user-check" class="w-4 h-4"></i>
+          <span class="text-xs font-semibold uppercase tracking-wider">👑 Lead Administrator</span>
+          <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-base">
+            👨‍💼
           </div>
         </div>
         <div class="text-2xl font-bold text-white">Rifat Erdem Sahin</div>
         <div class="text-xs text-indigo-300 mt-1 flex items-center space-x-1">
-          <i data-lucide="shield-check" class="w-3 h-3"></i>
+          <span>🛡️</span>
           <span>Full Master Authority</span>
         </div>
       </div>
 
       <div class="glass-card glass-card-hover rounded-xl p-5 transition-all">
         <div class="flex items-center justify-between text-slate-400 mb-3">
-          <span class="text-xs font-semibold uppercase tracking-wider">Security Engine</span>
-          <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
-            <i data-lucide="key" class="w-4 h-4"></i>
+          <span class="text-xs font-semibold uppercase tracking-wider">🔐 Security Engine</span>
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-base">
+            🛡️
           </div>
         </div>
         <div class="text-2xl font-bold text-emerald-400">Zero-Plaintext</div>
-        <div class="text-xs text-slate-400 mt-1">Azure Key Vault JIT auth</div>
+        <div class="text-xs text-slate-400 mt-1">🔑 Azure Key Vault JIT auth</div>
       </div>
 
       <div class="glass-card glass-card-hover rounded-xl p-5 transition-all">
         <div class="flex items-center justify-between text-slate-400 mb-3">
-          <span class="text-xs font-semibold uppercase tracking-wider">Operational Cost</span>
-          <div class="w-8 h-8 rounded-lg bg-sky-500/10 text-sky-400 flex items-center justify-center">
-            <i data-lucide="badge-dollar-sign" class="w-4 h-4"></i>
+          <span class="text-xs font-semibold uppercase tracking-wider">💵 Operational Cost</span>
+          <div class="w-8 h-8 rounded-lg bg-sky-500/10 text-sky-400 flex items-center justify-center text-base">
+            ⚡
           </div>
         </div>
         <div class="text-2xl font-bold text-sky-400">$0 / month</div>
-        <div class="text-xs text-slate-400 mt-1">Cloudflare Free Tier (100k req/d)</div>
+        <div class="text-xs text-slate-400 mt-1">☁️ Cloudflare Free (100k req/d)</div>
       </div>
 
     </div>
 
-    <!-- Admin Capabilities Spotlight Banner -->
+    <!-- 👑 Admin Capabilities Spotlight Banner -->
     <div class="glass-card rounded-2xl p-6 sm:p-7 border border-indigo-500/30 mb-8 bg-gradient-to-r from-slate-900/90 via-indigo-950/40 to-slate-900/90">
       <div class="flex items-center justify-between flex-wrap gap-4 mb-4">
         <div class="flex items-center space-x-3">
-          <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center border border-indigo-500/30">
-            <i data-lucide="crown" class="w-5 h-5"></i>
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center border border-indigo-500/30 text-lg">
+            👑
           </div>
           <div>
             <h2 class="text-lg font-bold text-white">Your Master Admin Capabilities (Rifat Erdem Sahin)</h2>
@@ -401,7 +399,7 @@ function renderDashboardPage(origin: string): string {
           </div>
         </div>
         <a href="/permissions" class="text-xs font-semibold text-brand-300 hover:text-white flex items-center space-x-1 bg-brand-900/50 border border-brand-700/50 px-3 py-1.5 rounded-lg transition-colors">
-          <span>Full Permissions Matrix</span>
+          <span>🔐 Full Permissions Matrix</span>
           <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
         </a>
       </div>
@@ -409,28 +407,28 @@ function renderDashboardPage(origin: string): string {
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
         <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800">
           <div class="flex items-center space-x-2 text-indigo-400 text-xs font-bold uppercase mb-1">
-            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>📢</span>
             <span>1. Push & Broadcast</span>
           </div>
           <p class="text-xs text-slate-300">Dispatch urgent announcements, classroom modules, and community events directly to Skool.</p>
         </div>
         <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800">
           <div class="flex items-center space-x-2 text-amber-400 text-xs font-bold uppercase mb-1">
-            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+            <span>🎓</span>
             <span>2. Course Curriculum</span>
           </div>
           <p class="text-xs text-slate-300">Publish, reorder, lock/unlock sprint lessons, and manage learning tracks for pilots.</p>
         </div>
         <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800">
           <div class="flex items-center space-x-2 text-emerald-400 text-xs font-bold uppercase mb-1">
-            <i data-lucide="key" class="w-4 h-4"></i>
+            <span>🔑</span>
             <span>3. Azure Vault Control</span>
           </div>
           <p class="text-xs text-slate-300">Sole administrator with access to <code class="text-[11px] text-emerald-400">dp-kv-deliverypilot</code> tokens.</p>
         </div>
         <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800">
           <div class="flex items-center space-x-2 text-sky-400 text-xs font-bold uppercase mb-1">
-            <i data-lucide="cloud" class="w-4 h-4"></i>
+            <span>☁️</span>
             <span>4. Edge Deployments</span>
           </div>
           <p class="text-xs text-slate-300">Execute instant edge updates across 275+ Cloudflare points of presence.</p>
@@ -438,14 +436,14 @@ function renderDashboardPage(origin: string): string {
       </div>
     </div>
 
-    <!-- Main POC Sections Breakdown -->
+    <!-- 🧩 Main POC Sections Breakdown -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
       
       <!-- Module 1: Push & Dispatch -->
       <div class="glass-card rounded-2xl p-6 border border-slate-800 flex flex-col justify-between">
         <div>
-          <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-400 flex items-center justify-center mb-4">
-            <i data-lucide="send" class="w-6 h-6"></i>
+          <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-400 flex items-center justify-center mb-4 text-2xl">
+            📢
           </div>
           <h2 class="text-lg font-bold text-white mb-2">1. Push Coordinator</h2>
           <p class="text-sm text-slate-400 leading-relaxed">
@@ -453,15 +451,15 @@ function renderDashboardPage(origin: string): string {
           </p>
         </div>
         <a href="/push" class="mt-6 inline-flex items-center text-sm font-semibold text-brand-400 hover:text-brand-300">
-          Open Push Console <i data-lucide="arrow-right" class="w-4 h-4 ml-1.5"></i>
+          <span>Open Push Console</span> <i data-lucide="arrow-right" class="w-4 h-4 ml-1.5"></i>
         </a>
       </div>
 
       <!-- Module 2: Explainer & Pedagogy -->
       <div class="glass-card rounded-2xl p-6 border border-slate-800 flex flex-col justify-between">
         <div>
-          <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-4">
-            <i data-lucide="sparkles" class="w-6 h-6"></i>
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-4 text-2xl">
+            💡
           </div>
           <h2 class="text-lg font-bold text-white mb-2">2. Concept Explainer</h2>
           <p class="text-sm text-slate-400 leading-relaxed">
@@ -469,15 +467,15 @@ function renderDashboardPage(origin: string): string {
           </p>
         </div>
         <a href="/explainer" class="mt-6 inline-flex items-center text-sm font-semibold text-amber-400 hover:text-amber-300">
-          Explore Vision & Strategy <i data-lucide="arrow-right" class="w-4 h-4 ml-1.5"></i>
+          <span>Explore Vision & Strategy</span> <i data-lucide="arrow-right" class="w-4 h-4 ml-1.5"></i>
         </a>
       </div>
 
       <!-- Module 3: Architecture & Security -->
       <div class="glass-card rounded-2xl p-6 border border-slate-800 flex flex-col justify-between">
         <div>
-          <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4">
-            <i data-lucide="layers" class="w-6 h-6"></i>
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4 text-2xl">
+            🏛️
           </div>
           <h2 class="text-lg font-bold text-white mb-2">3. Edge Architecture & RBAC</h2>
           <p class="text-sm text-slate-400 leading-relaxed">
@@ -485,26 +483,26 @@ function renderDashboardPage(origin: string): string {
           </p>
         </div>
         <a href="/architecture" class="mt-6 inline-flex items-center text-sm font-semibold text-emerald-400 hover:text-emerald-300">
-          Inspect Architecture <i data-lucide="arrow-right" class="w-4 h-4 ml-1.5"></i>
+          <span>Inspect Architecture</span> <i data-lucide="arrow-right" class="w-4 h-4 ml-1.5"></i>
         </a>
       </div>
 
     </div>
 
-    <!-- Live Edge Health & Diagnostics Panel -->
+    <!-- 📡 Live Edge Health & Diagnostics Panel -->
     <div class="glass-card rounded-2xl p-6 border border-slate-800">
       <div class="flex items-center justify-between mb-4">
         <div class="flex items-center space-x-2">
-          <i data-lucide="activity" class="w-5 h-5 text-brand-400"></i>
+          <span class="text-lg">📡</span>
           <h3 class="font-bold text-white text-base">Live Edge Diagnostics</h3>
         </div>
-        <button onclick="fetchHealth()" class="text-xs text-brand-400 hover:text-brand-300 flex items-center space-x-1 font-mono">
+        <button onclick="fetchHealth()" class="text-xs text-brand-400 hover:text-brand-300 flex items-center space-x-1 font-mono bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span>Refresh API</span>
+          <span>🔄 Refresh API</span>
         </button>
       </div>
-      <div class="bg-slate-950 rounded-xl p-4 border border-slate-800 font-mono text-xs text-slate-300 overflow-x-auto" id="healthResponse">
-        { "status": "Connecting to /api/health..." }
+      <div class="bg-slate-950 rounded-xl p-4 border border-slate-800 font-mono text-xs text-emerald-400 overflow-x-auto" id="healthResponse">
+        { "status": "⏳ Connecting to /api/health..." }
       </div>
     </div>
 
@@ -524,37 +522,37 @@ function renderDashboardPage(origin: string): string {
   return layout('Dashboard', 'dashboard', content, origin);
 }
 
-// 2. Push Coordinator Page
+// 2. 📢 Push Coordinator Page
 function renderPushPage(origin: string): string {
   const content = `
     <div class="mb-8">
       <div class="flex items-center space-x-2 text-xs font-semibold text-brand-400 uppercase tracking-wider mb-2">
-        <i data-lucide="radio" class="w-4 h-4"></i>
+        <span>📡</span>
         <span>Broadcast & Automation Hub</span>
       </div>
-      <h1 class="text-3xl font-extrabold text-white tracking-tight">Skool Push Coordinator</h1>
+      <h1 class="text-3xl font-extrabold text-white tracking-tight">📢 Skool Push Coordinator</h1>
       <p class="text-slate-300 mt-2 text-sm max-w-3xl">
         Proof-of-Concept coordinator to draft, validate, and broadcast course announcements, discussion topics, and classroom modules directly to 
-        <a href="https://www.skool.com/delivery-pilot-8938" target="_blank" class="text-amber-400 underline">https://www.skool.com/delivery-pilot-8938</a>.
+        <a href="https://www.skool.com/delivery-pilot-8938" target="_blank" class="text-amber-400 underline">🎯 https://www.skool.com/delivery-pilot-8938</a>.
       </p>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
       
-      <!-- Form Input Column -->
+      <!-- 📝 Form Input Column -->
       <div class="lg:col-span-7 space-y-6">
         <div class="glass-card rounded-2xl p-6 border border-slate-800">
           <h2 class="text-lg font-bold text-white mb-4 flex items-center space-x-2">
-            <i data-lucide="send" class="w-5 h-5 text-brand-400"></i>
+            <span>✍️</span>
             <span>Compose Push Broadcast</span>
           </h2>
           
           <form id="pushForm" onsubmit="handlePushSubmit(event)" class="space-y-4">
             <div>
-              <label class="block text-xs font-medium text-slate-300 mb-1.5">Target Channel / Category</label>
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">🎯 Target Channel / Category</label>
               <select id="channel" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-brand-500">
-                <option value="announcements">📢 General Announcements (All Members)</option>
-                <option value="classroom">🎓 Classroom Module Release (Level 1+)</option>
+                <option value="announcements">📢 General Announcements (👥 All Members)</option>
+                <option value="classroom">🎓 Classroom Module Release (⭐ Level 1+)</option>
                 <option value="qna">❓ Weekly Q&A & Mentorship Hours</option>
                 <option value="wins">🏆 Pilot Wins & Project Showcase</option>
                 <option value="webhook-sync">⚡ Automated Edge Webhook Sync</option>
@@ -562,40 +560,40 @@ function renderPushPage(origin: string): string {
             </div>
 
             <div>
-              <label class="block text-xs font-medium text-slate-300 mb-1.5">Broadcast Title</label>
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">📌 Broadcast Title</label>
               <input type="text" id="title" required value="🚀 New Sprint: Delivery Pilot Edge Architecture Mastery" 
                      class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-brand-500">
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-medium text-slate-300 mb-1.5">Author / Operator</label>
-                <input type="text" id="author" readonly value="Rifat Erdem Sahin (Admin)" 
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">👑 Author / Operator</label>
+                <input type="text" id="author" readonly value="👑 Rifat Erdem Sahin (Master Admin)" 
                        class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-slate-400 cursor-not-allowed">
               </div>
               <div>
-                <label class="block text-xs font-medium text-slate-300 mb-1.5">Priority Level</label>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">🔥 Priority Level</label>
                 <select id="priority" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-brand-500">
-                  <option value="normal">Normal (Feed Only)</option>
-                  <option value="high" selected>High (In-App Notification)</option>
-                  <option value="urgent">Urgent (Instant Notification + Email Digest)</option>
+                  <option value="normal">🟢 Normal (Feed Only)</option>
+                  <option value="high" selected>🟡 High (In-App Notification)</option>
+                  <option value="urgent">🔴 Urgent (Instant Alert + Email Digest)</option>
                 </select>
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-medium text-slate-300 mb-1.5">Broadcast Message (Markdown Supported)</label>
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">💬 Broadcast Message (Markdown Supported)</label>
               <textarea id="message" rows="5" required
-                        class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-brand-500 font-mono">Hey Delivery Pilots! We have just deployed the new zero-trust Cloudflare Workers integration POC with Azure Key Vault just-in-time credential resolution. Check out the architecture page and test the push sync pipeline!</textarea>
+                        class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-brand-500 font-mono">🚀 Hey Delivery Pilots! We have just deployed the new zero-trust Cloudflare Workers integration POC with Azure Key Vault just-in-time credential resolution. Check out the architecture page and test the push sync pipeline! 🛡️⚡</textarea>
             </div>
 
             <div class="flex items-center justify-between pt-2">
               <span class="text-xs text-slate-400 flex items-center space-x-1">
-                <i data-lucide="shield" class="w-3.5 h-3.5 text-emerald-400"></i>
+                <span>🔐</span>
                 <span>Signed via Admin Token JIT</span>
               </span>
               <button type="submit" id="submitBtn" class="px-5 py-2.5 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-semibold rounded-xl shadow-lg shadow-brand-600/30 flex items-center space-x-2 text-sm transition-all hover:scale-[1.02]">
-                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>🚀</span>
                 <span>Execute Push Dispatch</span>
               </button>
             </div>
@@ -603,11 +601,11 @@ function renderPushPage(origin: string): string {
         </div>
       </div>
 
-      <!-- Live Payload & Dispatch Output Column -->
+      <!-- 📟 Live Payload & Dispatch Output Column -->
       <div class="lg:col-span-5 space-y-6">
         <div class="glass-card rounded-2xl p-6 border border-slate-800">
           <h2 class="text-lg font-bold text-white mb-2 flex items-center space-x-2">
-            <i data-lucide="terminal" class="w-5 h-5 text-amber-400"></i>
+            <span>⚡</span>
             <span>Edge Dispatch Log & Response</span>
           </h2>
           <p class="text-xs text-slate-400 mb-4">Real-time webhook and API response payload from the Cloudflare Worker.</p>
@@ -615,25 +613,25 @@ function renderPushPage(origin: string): string {
           <div id="statusBadge" class="hidden mb-3 p-3 rounded-xl text-xs font-semibold flex items-center space-x-2"></div>
           
           <div class="bg-slate-950 rounded-xl p-4 border border-slate-800 font-mono text-xs text-emerald-400 overflow-x-auto min-h-[260px]" id="pushResult">
-// Ready for push execution.
-// Fill form and click 'Execute Push Dispatch' to test.
+// 🟢 Ready for push execution.
+// ✍️ Fill form and click 'Execute Push Dispatch' to test.
           </div>
         </div>
 
-        <!-- Push Target Info Card -->
+        <!-- ℹ️ Push Target Info Card -->
         <div class="glass-card rounded-2xl p-5 border border-slate-800 text-xs text-slate-300 space-y-3">
           <div class="font-bold text-white flex items-center space-x-2">
-            <i data-lucide="info" class="w-4 h-4 text-brand-400"></i>
+            <span>🎯</span>
             <span>Push Integration Details</span>
           </div>
           <div class="space-y-1.5 font-mono text-[11px]">
             <div class="flex justify-between border-b border-slate-800 pb-1">
               <span class="text-slate-400">Skool Community:</span>
-              <span class="text-amber-400">delivery-pilot-8938</span>
+              <span class="text-amber-400">🎯 delivery-pilot-8938</span>
             </div>
             <div class="flex justify-between border-b border-slate-800 pb-1">
               <span class="text-slate-400">Secret Management:</span>
-              <span class="text-emerald-400">Azure Key Vault (dp-kv-deliverypilot)</span>
+              <span class="text-emerald-400">🔐 Azure Key Vault (dp-kv-deliverypilot)</span>
             </div>
             <div class="flex justify-between border-b border-slate-800 pb-1">
               <span class="text-slate-400">Dispatch Endpoint:</span>
@@ -641,7 +639,7 @@ function renderPushPage(origin: string): string {
             </div>
             <div class="flex justify-between">
               <span class="text-slate-400">Free Tier Limit:</span>
-              <span class="text-sky-400">100,000 requests/day</span>
+              <span class="text-sky-400">💵 100,000 requests/day</span>
             </div>
           </div>
         </div>
@@ -657,7 +655,7 @@ function renderPushPage(origin: string): string {
         const output = document.getElementById('pushResult');
 
         btn.disabled = true;
-        btn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Dispatching...</span>';
+        btn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>⏳ Dispatching...</span>';
         badge.className = 'mb-3 p-3 rounded-xl text-xs font-semibold flex items-center space-x-2 bg-indigo-500/10 text-indigo-300 border border-indigo-500/20';
         badge.innerHTML = '<span>⚡ Transmitting push payload to Cloudflare Edge...</span>';
         badge.classList.remove('hidden');
@@ -668,7 +666,7 @@ function renderPushPage(origin: string): string {
           author: document.getElementById('author').value,
           priority: document.getElementById('priority').value,
           message: document.getElementById('message').value,
-          targetAudience: 'Skool Delivery Pilot (8938)'
+          targetAudience: '🎯 Skool Delivery Pilot (8938)'
         };
 
         try {
@@ -680,14 +678,14 @@ function renderPushPage(origin: string): string {
           const data = await res.json();
           output.textContent = JSON.stringify(data, null, 2);
           badge.className = 'mb-3 p-3 rounded-xl text-xs font-semibold flex items-center space-x-2 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
-          badge.innerHTML = '<i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i><span>Broadcast Dispatched Successfully to Delivery Pilot Skool!</span>';
+          badge.innerHTML = '<span>🎉 Broadcast Dispatched Successfully to Delivery Pilot Skool!</span>';
         } catch (err) {
           output.textContent = JSON.stringify({ error: err.message }, null, 2);
           badge.className = 'mb-3 p-3 rounded-xl text-xs font-semibold flex items-center space-x-2 bg-rose-500/10 text-rose-400 border border-rose-500/20';
           badge.innerHTML = '<span>❌ Push Failed: ' + err.message + '</span>';
         } finally {
           btn.disabled = false;
-          btn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i><span>Execute Push Dispatch</span>';
+          btn.innerHTML = '<span>🚀</span><span>Execute Push Dispatch</span>';
           lucide.createIcons();
         }
       }
@@ -696,36 +694,36 @@ function renderPushPage(origin: string): string {
   return layout('Push Coordinator', 'push', content, origin);
 }
 
-// 3. Explainer Page
+// 3. 💡 Explainer Page
 function renderExplainerPage(origin: string): string {
   const content = `
     <div class="mb-8">
       <div class="flex items-center space-x-2 text-xs font-semibold text-amber-400 uppercase tracking-wider mb-2">
-        <i data-lucide="sparkles" class="w-4 h-4"></i>
+        <span>💡</span>
         <span>Platform Vision & Strategy</span>
       </div>
-      <h1 class="text-3xl font-extrabold text-white tracking-tight">Delivery Pilot Skool Explainer</h1>
+      <h1 class="text-3xl font-extrabold text-white tracking-tight">💡 Delivery Pilot Skool Explainer</h1>
       <p class="text-slate-300 mt-2 text-sm max-w-3xl">
-        How the Delivery Pilot community (<a href="https://www.skool.com/delivery-pilot-8938" target="_blank" class="text-amber-400 underline">https://www.skool.com/delivery-pilot-8938</a>) leverages edge computing and community gamification to build world-class delivery engineers.
+        How the Delivery Pilot community (<a href="https://www.skool.com/delivery-pilot-8938" target="_blank" class="text-amber-400 underline">🎯 https://www.skool.com/delivery-pilot-8938</a>) leverages edge computing and community gamification to build world-class delivery engineers.
       </p>
     </div>
 
-    <!-- 4 Pillars Grid -->
+    <!-- 🧱 4 Pillars Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
       
       <div class="glass-card rounded-2xl p-6 border border-slate-800">
-        <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-4">
-          <i data-lucide="target" class="w-5 h-5"></i>
+        <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-4 text-2xl">
+          🎯
         </div>
         <h3 class="text-lg font-bold text-white mb-2">1. The Delivery Pilot Mission</h3>
         <p class="text-sm text-slate-300 leading-relaxed">
-          Founded and led by <strong>Rifat Erdem Sahin</strong>, Delivery Pilot is designed to accelerate engineering delivery, DevOps mastery, cloud automation, and AI-assisted workflows through practical, cohort-based sprint modules.
+          Founded and led by <strong>👑 Rifat Erdem Sahin</strong>, Delivery Pilot is designed to accelerate engineering delivery, DevOps mastery, cloud automation, and AI-assisted workflows through practical, cohort-based sprint modules.
         </p>
       </div>
 
       <div class="glass-card rounded-2xl p-6 border border-slate-800">
-        <div class="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-400 flex items-center justify-center mb-4">
-          <i data-lucide="zap" class="w-5 h-5"></i>
+        <div class="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-400 flex items-center justify-center mb-4 text-2xl">
+          ⚡
         </div>
         <h3 class="text-lg font-bold text-white mb-2">2. Automated Push Pipelines</h3>
         <p class="text-sm text-slate-300 leading-relaxed">
@@ -734,8 +732,8 @@ function renderExplainerPage(origin: string): string {
       </div>
 
       <div class="glass-card rounded-2xl p-6 border border-slate-800">
-        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4">
-          <i data-lucide="lock" class="w-5 h-5"></i>
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4 text-2xl">
+          🔐
         </div>
         <h3 class="text-lg font-bold text-white mb-2">3. Zero-Plaintext Security</h3>
         <p class="text-sm text-slate-300 leading-relaxed">
@@ -744,8 +742,8 @@ function renderExplainerPage(origin: string): string {
       </div>
 
       <div class="glass-card rounded-2xl p-6 border border-slate-800">
-        <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center mb-4">
-          <i data-lucide="trending-up" class="w-5 h-5"></i>
+        <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center mb-4 text-2xl">
+          💵
         </div>
         <h3 class="text-lg font-bold text-white mb-2">4. Zero-Cost Edge Scalability</h3>
         <p class="text-sm text-slate-300 leading-relaxed">
@@ -755,25 +753,25 @@ function renderExplainerPage(origin: string): string {
 
     </div>
 
-    <!-- Community Flywheel Model -->
+    <!-- 🔄 Community Flywheel Model -->
     <div class="glass-card rounded-2xl p-8 border border-slate-800 mb-8">
       <h2 class="text-xl font-bold text-white mb-4 flex items-center space-x-2">
-        <i data-lucide="repeat" class="w-6 h-6 text-brand-400"></i>
+        <span>🔄</span>
         <span>The Delivery Pilot Gamification Flywheel</span>
       </h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
         <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
-          <div class="text-brand-400 font-bold text-sm mb-1">Step 01 • Learn & Build</div>
+          <div class="text-brand-400 font-bold text-sm mb-1">🛠️ Step 01 • Learn & Build</div>
           <div class="text-white font-semibold text-base mb-2">Hands-on Sprints</div>
           <p class="text-xs text-slate-400">Pilots build production-ready cloud and edge projects with zero boilerplate, adhering to cloud best practices.</p>
         </div>
         <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
-          <div class="text-amber-400 font-bold text-sm mb-1">Step 02 • Share & Level Up</div>
+          <div class="text-amber-400 font-bold text-sm mb-1">⭐ Step 02 • Share & Level Up</div>
           <div class="text-white font-semibold text-base mb-2">Skool Points & Badges</div>
           <p class="text-xs text-slate-400">Members share sprint breakthroughs, earn community points, unlock exclusive modules, and mentor peers.</p>
         </div>
         <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
-          <div class="text-emerald-400 font-bold text-sm mb-1">Step 03 • Deliver & Lead</div>
+          <div class="text-emerald-400 font-bold text-sm mb-1">🎓 Step 03 • Deliver & Lead</div>
           <div class="text-white font-semibold text-base mb-2">Certified Delivery Pilot</div>
           <p class="text-xs text-slate-400">Graduate to Co-Pilot and Mentor status with verified badges, contributing to open-source and team deliveries.</p>
         </div>
@@ -783,24 +781,24 @@ function renderExplainerPage(origin: string): string {
   return layout('Explainer', 'explainer', content, origin);
 }
 
-// 4. Architecture Page
+// 4. 🏛️ Architecture Page
 function renderArchitecturePage(origin: string): string {
   const content = `
     <div class="mb-8">
       <div class="flex items-center space-x-2 text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-2">
-        <i data-lucide="layers" class="w-4 h-4"></i>
+        <span>🏛️</span>
         <span>System Design & Infrastructure</span>
       </div>
-      <h1 class="text-3xl font-extrabold text-white tracking-tight">Edge & Cloud Architecture</h1>
+      <h1 class="text-3xl font-extrabold text-white tracking-tight">🏛️ Edge & Cloud Architecture</h1>
       <p class="text-slate-300 mt-2 text-sm max-w-3xl">
         Comprehensive topological overview of the serverless edge delivery, Azure Key Vault JIT authentication, and Skool integration pipelines.
       </p>
     </div>
 
-    <!-- Architecture Flow Diagram Card -->
+    <!-- 🌐 Architecture Flow Diagram Card -->
     <div class="glass-card rounded-2xl p-6 sm:p-8 border border-slate-800 mb-8">
       <h2 class="text-lg font-bold text-white mb-6 flex items-center space-x-2">
-        <i data-lucide="network" class="w-5 h-5 text-brand-400"></i>
+        <span>🌐</span>
         <span>End-to-End System Topology</span>
       </h2>
 
@@ -809,78 +807,78 @@ function renderArchitecturePage(origin: string): string {
         
         <!-- Step 1: Azure Key Vault -->
         <div class="bg-slate-950 p-5 rounded-xl border border-indigo-500/30 text-center relative group">
-          <div class="w-10 h-10 mx-auto rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-3">
-            <i data-lucide="key" class="w-5 h-5"></i>
+          <div class="w-10 h-10 mx-auto rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-3 text-2xl">
+            🔐
           </div>
           <div class="text-xs font-mono text-indigo-400 font-semibold uppercase">Security Root</div>
           <div class="text-sm font-bold text-white mt-1">Azure Key Vault</div>
           <div class="text-[11px] text-slate-400 mt-1 font-mono">dp-kv-deliverypilot</div>
           <div class="mt-2 text-[10px] bg-indigo-950/60 text-indigo-300 rounded px-2 py-1 border border-indigo-800/40">
-            JIT Token Fetch
+            🔑 JIT Token Fetch
           </div>
         </div>
 
         <!-- Step 2: Deployment Orchestrator -->
         <div class="bg-slate-950 p-5 rounded-xl border border-brand-500/30 text-center relative group">
-          <div class="w-10 h-10 mx-auto rounded-lg bg-brand-500/10 text-brand-400 flex items-center justify-center mb-3">
-            <i data-lucide="cpu" class="w-5 h-5"></i>
+          <div class="w-10 h-10 mx-auto rounded-lg bg-brand-500/10 text-brand-400 flex items-center justify-center mb-3 text-2xl">
+            ⚙️
           </div>
           <div class="text-xs font-mono text-brand-400 font-semibold uppercase">Automation</div>
           <div class="text-sm font-bold text-white mt-1">Wrangler Deployer</div>
           <div class="text-[11px] text-slate-400 mt-1 font-mono">npm run deploy:azure</div>
           <div class="mt-2 text-[10px] bg-brand-950/60 text-brand-300 rounded px-2 py-1 border border-brand-800/40">
-            In-Memory Token Injection
+            ⚡ In-Memory Token Injection
           </div>
         </div>
 
         <!-- Step 3: Cloudflare Edge Worker -->
         <div class="bg-slate-950 p-5 rounded-xl border border-sky-500/30 text-center relative group">
-          <div class="w-10 h-10 mx-auto rounded-lg bg-sky-500/10 text-sky-400 flex items-center justify-center mb-3">
-            <i data-lucide="globe" class="w-5 h-5"></i>
+          <div class="w-10 h-10 mx-auto rounded-lg bg-sky-500/10 text-sky-400 flex items-center justify-center mb-3 text-2xl">
+            ☁️
           </div>
           <div class="text-xs font-mono text-sky-400 font-semibold uppercase">Edge Compute</div>
           <div class="text-sm font-bold text-white mt-1">Cloudflare Workers</div>
           <div class="text-[11px] text-slate-400 mt-1 font-mono">skool-delivery-pilot</div>
           <div class="mt-2 text-[10px] bg-sky-950/60 text-sky-300 rounded px-2 py-1 border border-sky-800/40">
-            100k req/day Free Tier
+            💵 100k req/day Free Tier
           </div>
         </div>
 
         <!-- Step 4: Skool Target Community -->
         <div class="bg-slate-950 p-5 rounded-xl border border-amber-500/30 text-center relative group">
-          <div class="w-10 h-10 mx-auto rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center mb-3">
-            <i data-lucide="users" class="w-5 h-5"></i>
+          <div class="w-10 h-10 mx-auto rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center mb-3 text-2xl">
+            🎯
           </div>
           <div class="text-xs font-mono text-amber-400 font-semibold uppercase">Community Hub</div>
           <div class="text-sm font-bold text-white mt-1">Skool Platform</div>
           <div class="text-[11px] text-slate-400 mt-1 font-mono">delivery-pilot-8938</div>
           <div class="mt-2 text-[10px] bg-amber-950/60 text-amber-300 rounded px-2 py-1 border border-amber-800/40">
-            Live Webhooks & Sync
+            🚀 Live Webhooks & Sync
           </div>
         </div>
 
       </div>
     </div>
 
-    <!-- Technical Specification Matrix -->
+    <!-- 📊 Technical Specification Matrix -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       
       <div class="glass-card rounded-2xl p-6 border border-slate-800">
         <h3 class="font-bold text-white text-base mb-4 flex items-center space-x-2">
-          <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400"></i>
+          <span>🛡️</span>
           <span>Security & Credential Flow</span>
         </h3>
         <ul class="space-y-3 text-xs text-slate-300">
           <li class="flex items-start space-x-2">
-            <i data-lucide="check" class="w-4 h-4 text-emerald-400 mt-0.5 shrink-0"></i>
+            <span class="text-emerald-400 font-bold">✅</span>
             <span><strong>Zero Plaintext Storage:</strong> Neither <code>.env</code> nor <code>wrangler.jsonc</code> contain hardcoded Cloudflare API tokens or Account IDs.</span>
           </li>
           <li class="flex items-start space-x-2">
-            <i data-lucide="check" class="w-4 h-4 text-emerald-400 mt-0.5 shrink-0"></i>
+            <span class="text-emerald-400 font-bold">✅</span>
             <span><strong>Just-In-Time Secret Resolution:</strong> Secrets are requested from Azure Key Vault <code>dp-kv-deliverypilot</code> over TLS 1.3 only during deployment.</span>
           </li>
           <li class="flex items-start space-x-2">
-            <i data-lucide="check" class="w-4 h-4 text-emerald-400 mt-0.5 shrink-0"></i>
+            <span class="text-emerald-400 font-bold">✅</span>
             <span><strong>Ephemeral Memory:</strong> Process environment tokens are released from memory immediately after Wrangler uploads the worker bundle.</span>
           </li>
         </ul>
@@ -888,20 +886,20 @@ function renderArchitecturePage(origin: string): string {
 
       <div class="glass-card rounded-2xl p-6 border border-slate-800">
         <h3 class="font-bold text-white text-base mb-4 flex items-center space-x-2">
-          <i data-lucide="zap" class="w-5 h-5 text-amber-400"></i>
+          <span>⚡</span>
           <span>Performance & Cost Tier</span>
         </h3>
         <ul class="space-y-3 text-xs text-slate-300">
           <li class="flex items-start space-x-2">
-            <i data-lucide="check" class="w-4 h-4 text-amber-400 mt-0.5 shrink-0"></i>
+            <span class="text-amber-400 font-bold">💵</span>
             <span><strong>$0 / Month Cloudflare Free Tier:</strong> 100,000 daily requests included at zero monthly operational cloud bill.</span>
           </li>
           <li class="flex items-start space-x-2">
-            <i data-lucide="check" class="w-4 h-4 text-amber-400 mt-0.5 shrink-0"></i>
+            <span class="text-amber-400 font-bold">⚡</span>
             <span><strong>Global 275+ Edge PoPs:</strong> Instant responses worldwide with zero cold start penalty using V8 isolates.</span>
           </li>
           <li class="flex items-start space-x-2">
-            <i data-lucide="check" class="w-4 h-4 text-amber-400 mt-0.5 shrink-0"></i>
+            <span class="text-amber-400 font-bold">🛠️</span>
             <span><strong>Automated Build Step:</strong> <code>npm run build</code> invokes TypeScript compiler checks prior to edge release.</span>
           </li>
         </ul>
@@ -912,50 +910,50 @@ function renderArchitecturePage(origin: string): string {
   return layout('Architecture', 'architecture', content, origin);
 }
 
-// 5. Permissions Page
+// 5. 🔐 Permissions & Capabilities Page
 function renderPermissionsPage(origin: string): string {
   const content = `
     <div class="mb-8">
       <div class="flex items-center space-x-2 text-xs font-semibold text-brand-400 uppercase tracking-wider mb-2">
-        <i data-lucide="shield-check" class="w-4 h-4"></i>
+        <span>🔐</span>
         <span>Governance & Access Control</span>
       </div>
-      <h1 class="text-3xl font-extrabold text-white tracking-tight">Permissions & Capabilities Matrix</h1>
+      <h1 class="text-3xl font-extrabold text-white tracking-tight">🔐 Permissions & Capabilities Matrix</h1>
       <p class="text-slate-300 mt-2 text-sm max-w-3xl">
-        Comprehensive breakdown of privileges, administrative authority, and capabilities for <strong>Rifat Erdem Sahin</strong> and all community tiers in <a href="https://www.skool.com/delivery-pilot-8938" target="_blank" class="text-amber-400 underline">skool.com/delivery-pilot-8938</a>.
+        Comprehensive breakdown of privileges, administrative authority, and capabilities for <strong>👑 Rifat Erdem Sahin</strong> and all community tiers in <a href="https://www.skool.com/delivery-pilot-8938" target="_blank" class="text-amber-400 underline">🎯 skool.com/delivery-pilot-8938</a>.
       </p>
     </div>
 
-    <!-- User Spotlight Card: Rifat Erdem Sahin -->
+    <!-- 👑 User Spotlight Card: Rifat Erdem Sahin -->
     <div class="glass-card rounded-2xl p-6 sm:p-8 border border-indigo-500/40 mb-8 bg-gradient-to-br from-indigo-950/40 via-slate-900/80 to-slate-950/90 shadow-xl relative overflow-hidden">
       <div class="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
         <div class="flex items-center space-x-4">
           <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-brand-600 via-indigo-500 to-amber-400 p-[2px] shadow-lg">
-            <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
-              <i data-lucide="user-check" class="w-8 h-8 text-amber-400"></i>
+            <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center text-3xl">
+              👑
             </div>
           </div>
           <div>
             <div class="flex items-center space-x-2">
               <h2 class="text-2xl font-bold text-white">Rifat Erdem Sahin</h2>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 uppercase tracking-wider">Master Admin & Founder</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 uppercase tracking-wider">👑 Master Admin & Founder</span>
             </div>
-            <p class="text-xs text-slate-300 mt-1">Community: <a href="https://www.skool.com/delivery-pilot-8938" target="_blank" class="text-amber-400 font-mono underline">delivery-pilot-8938</a> • Identity: <span class="text-indigo-300 font-mono">contact@rifaterdemsahin.com</span></p>
+            <p class="text-xs text-slate-300 mt-1">🎯 Community: <a href="https://www.skool.com/delivery-pilot-8938" target="_blank" class="text-amber-400 font-mono underline">delivery-pilot-8938</a> • 📧 Identity: <span class="text-indigo-300 font-mono">contact@rifaterdemsahin.com</span></p>
           </div>
         </div>
         <div class="flex items-center space-x-3">
           <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>🛡️</span>
             <span>Full System Clearance</span>
           </span>
         </div>
       </div>
 
-      <!-- Specific Capabilities Detailed List for Rifat Erdem Sahin -->
+      <!-- 🌟 Specific Capabilities Detailed List for Rifat Erdem Sahin -->
       <div class="mt-6 pt-6 border-t border-slate-800/80">
         <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-4 flex items-center space-x-2">
-          <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+          <span>🌟</span>
           <span>What You Can Do On This Page & Platform (Your Exact Capabilities)</span>
         </h3>
         
@@ -963,7 +961,7 @@ function renderPermissionsPage(origin: string): string {
           
           <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800/80">
             <div class="flex items-center space-x-2 font-bold text-amber-400 mb-1.5">
-              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>📢</span>
               <span>1. Push & Webhook Broadcasts</span>
             </div>
             <p class="text-slate-400 leading-relaxed">
@@ -973,7 +971,7 @@ function renderPermissionsPage(origin: string): string {
 
           <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800/80">
             <div class="flex items-center space-x-2 font-bold text-brand-400 mb-1.5">
-              <i data-lucide="book-marked" class="w-4 h-4"></i>
+              <span>🎓</span>
               <span>2. Classroom & Curriculum Ops</span>
             </div>
             <p class="text-slate-400 leading-relaxed">
@@ -983,7 +981,7 @@ function renderPermissionsPage(origin: string): string {
 
           <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800/80">
             <div class="flex items-center space-x-2 font-bold text-emerald-400 mb-1.5">
-              <i data-lucide="key-round" class="w-4 h-4"></i>
+              <span>🔐</span>
               <span>3. Azure Key Vault Governance</span>
             </div>
             <p class="text-slate-400 leading-relaxed">
@@ -993,7 +991,7 @@ function renderPermissionsPage(origin: string): string {
 
           <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800/80">
             <div class="flex items-center space-x-2 font-bold text-sky-400 mb-1.5">
-              <i data-lucide="cloud-lightning" class="w-4 h-4"></i>
+              <span>☁️</span>
               <span>4. Cloudflare Edge Deployments</span>
             </div>
             <p class="text-slate-400 leading-relaxed">
@@ -1003,7 +1001,7 @@ function renderPermissionsPage(origin: string): string {
 
           <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800/80">
             <div class="flex items-center space-x-2 font-bold text-purple-400 mb-1.5">
-              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              <span>👥</span>
               <span>5. Member RBAC & Moderation</span>
             </div>
             <p class="text-slate-400 leading-relaxed">
@@ -1013,7 +1011,7 @@ function renderPermissionsPage(origin: string): string {
 
           <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800/80">
             <div class="flex items-center space-x-2 font-bold text-rose-400 mb-1.5">
-              <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+              <span>📊</span>
               <span>6. Real-Time Telemetry & Health</span>
             </div>
             <p class="text-slate-400 leading-relaxed">
@@ -1025,79 +1023,79 @@ function renderPermissionsPage(origin: string): string {
       </div>
     </div>
 
-    <!-- RBAC Matrix Table -->
+    <!-- 📋 RBAC Matrix Table -->
     <div class="glass-card rounded-2xl p-6 border border-slate-800 mb-8 overflow-x-auto">
       <h2 class="text-lg font-bold text-white mb-4 flex items-center space-x-2">
-        <i data-lucide="users-round" class="w-5 h-5 text-indigo-400"></i>
+        <span>📋</span>
         <span>Delivery Pilot Role Hierarchy & Privilege Matrix</span>
       </h2>
       
       <table class="w-full text-left text-xs border-collapse">
         <thead>
           <tr class="border-b border-slate-800 text-slate-400 uppercase font-mono text-[11px]">
-            <th class="py-3 px-4">Role</th>
-            <th class="py-3 px-4">Designated User</th>
-            <th class="py-3 px-4">Push Broadcast</th>
-            <th class="py-3 px-4">Classroom Management</th>
-            <th class="py-3 px-4">Azure Vault Access</th>
-            <th class="py-3 px-4">Edge Deployments</th>
+            <th class="py-3 px-4">👑 Role</th>
+            <th class="py-3 px-4">👤 Designated User</th>
+            <th class="py-3 px-4">📢 Push Broadcast</th>
+            <th class="py-3 px-4">🎓 Classroom Ops</th>
+            <th class="py-3 px-4">🔐 Azure Vault Access</th>
+            <th class="py-3 px-4">☁️ Edge Deployments</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-800/60 font-medium text-slate-200">
           <tr class="bg-indigo-950/20">
             <td class="py-3.5 px-4 font-bold text-indigo-300 flex items-center space-x-2">
-              <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+              <span>👑</span>
               <span>Owner / Master Admin</span>
             </td>
             <td class="py-3.5 px-4 font-bold text-white">Rifat Erdem Sahin</td>
-            <td class="py-3.5 px-4 text-emerald-400 font-bold">FULL</td>
-            <td class="py-3.5 px-4 text-emerald-400 font-bold">FULL</td>
-            <td class="py-3.5 px-4 text-emerald-400 font-bold">FULL (Key Vault Admin)</td>
-            <td class="py-3.5 px-4 text-emerald-400 font-bold">UNRESTRICTED</td>
+            <td class="py-3.5 px-4 text-emerald-400 font-bold">🟢 FULL</td>
+            <td class="py-3.5 px-4 text-emerald-400 font-bold">🟢 FULL</td>
+            <td class="py-3.5 px-4 text-emerald-400 font-bold">🟢 FULL (JIT Admin)</td>
+            <td class="py-3.5 px-4 text-emerald-400 font-bold">🟢 UNRESTRICTED</td>
           </tr>
           <tr>
             <td class="py-3.5 px-4 text-slate-300 flex items-center space-x-2">
-              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span>🛡️</span>
               <span>Co-Pilot Moderator</span>
             </td>
             <td class="py-3.5 px-4 text-slate-400">Assigned Moderators</td>
-            <td class="py-3.5 px-4 text-emerald-400">Moderated Channels</td>
-            <td class="py-3.5 px-4 text-amber-400">Review & Draft</td>
-            <td class="py-3.5 px-4 text-rose-400">DENIED</td>
-            <td class="py-3.5 px-4 text-rose-400">DENIED</td>
+            <td class="py-3.5 px-4 text-emerald-400">🟡 Moderated Channels</td>
+            <td class="py-3.5 px-4 text-amber-400">🟡 Review & Draft</td>
+            <td class="py-3.5 px-4 text-rose-400">🔴 DENIED</td>
+            <td class="py-3.5 px-4 text-rose-400">🔴 DENIED</td>
           </tr>
           <tr>
             <td class="py-3.5 px-4 text-slate-300 flex items-center space-x-2">
-              <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+              <span>⭐</span>
               <span>Sprint Mentor</span>
             </td>
             <td class="py-3.5 px-4 text-slate-400">Level 5+ Pilots</td>
-            <td class="py-3.5 px-4 text-amber-400">Q&A Channel Only</td>
-            <td class="py-3.5 px-4 text-slate-400">View & Feedback</td>
-            <td class="py-3.5 px-4 text-rose-400">DENIED</td>
-            <td class="py-3.5 px-4 text-rose-400">DENIED</td>
+            <td class="py-3.5 px-4 text-amber-400">🟡 Q&A Channel Only</td>
+            <td class="py-3.5 px-4 text-slate-400">🟡 View & Feedback</td>
+            <td class="py-3.5 px-4 text-rose-400">🔴 DENIED</td>
+            <td class="py-3.5 px-4 text-rose-400">🔴 DENIED</td>
           </tr>
           <tr>
             <td class="py-3.5 px-4 text-slate-300 flex items-center space-x-2">
-              <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+              <span>🚀</span>
               <span>Enrolled Delivery Pilot</span>
             </td>
             <td class="py-3.5 px-4 text-slate-400">Community Members</td>
-            <td class="py-3.5 px-4 text-slate-400">Community Posts</td>
-            <td class="py-3.5 px-4 text-slate-400">Course Consumption</td>
-            <td class="py-3.5 px-4 text-rose-400">DENIED</td>
-            <td class="py-3.5 px-4 text-rose-400">DENIED</td>
+            <td class="py-3.5 px-4 text-slate-400">🟡 Community Posts</td>
+            <td class="py-3.5 px-4 text-slate-400">🟡 Course Consumption</td>
+            <td class="py-3.5 px-4 text-rose-400">🔴 DENIED</td>
+            <td class="py-3.5 px-4 text-rose-400">🔴 DENIED</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <!-- Security Governance Safeguards -->
+    <!-- 🛡️ Security Governance Safeguards -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       
       <div class="glass-card rounded-2xl p-5 border border-slate-800">
-        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-3">
-          <i data-lucide="shield" class="w-4 h-4"></i>
+        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-3 text-lg">
+          🛡️
         </div>
         <h3 class="font-bold text-white text-sm mb-1.5">Zero-Trust Vault Principle</h3>
         <p class="text-xs text-slate-400 leading-relaxed">
@@ -1106,8 +1104,8 @@ function renderPermissionsPage(origin: string): string {
       </div>
 
       <div class="glass-card rounded-2xl p-5 border border-slate-800">
-        <div class="w-8 h-8 rounded-lg bg-brand-500/10 text-brand-400 flex items-center justify-center mb-3">
-          <i data-lucide="clock" class="w-4 h-4"></i>
+        <div class="w-8 h-8 rounded-lg bg-brand-500/10 text-brand-400 flex items-center justify-center mb-3 text-lg">
+          ⏳
         </div>
         <h3 class="font-bold text-white text-sm mb-1.5">Just-In-Time Lifecycle</h3>
         <p class="text-xs text-slate-400 leading-relaxed">
@@ -1116,8 +1114,8 @@ function renderPermissionsPage(origin: string): string {
       </div>
 
       <div class="glass-card rounded-2xl p-5 border border-slate-800">
-        <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center mb-3">
-          <i data-lucide="file-check" class="w-4 h-4"></i>
+        <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center mb-3 text-lg">
+          📜
         </div>
         <h3 class="font-bold text-white text-sm mb-1.5">Audit Trail & Logging</h3>
         <p class="text-xs text-slate-400 leading-relaxed">
@@ -1130,17 +1128,17 @@ function renderPermissionsPage(origin: string): string {
   return layout('Permissions & Capabilities', 'permissions', content, origin);
 }
 
-// 6. 404 Not Found Page
+// 6. ⚠️ 404 Not Found Page
 function renderNotFoundPage(origin: string): string {
   const content = `
     <div class="text-center py-16">
-      <div class="w-16 h-16 rounded-2xl bg-rose-500/10 text-rose-400 flex items-center justify-center mx-auto mb-4">
-        <i data-lucide="alert-circle" class="w-8 h-8"></i>
+      <div class="w-16 h-16 rounded-2xl bg-rose-500/10 text-rose-400 flex items-center justify-center mx-auto mb-4 text-3xl">
+        ⚠️
       </div>
       <h1 class="text-3xl font-extrabold text-white mb-2">404 - Page Not Found</h1>
       <p class="text-slate-400 text-sm max-w-md mx-auto mb-6">The requested resource could not be found on the Delivery Pilot Skool Edge Platform.</p>
       <a href="/dashboard" class="inline-flex items-center space-x-2 px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white rounded-xl text-sm font-semibold transition-all">
-        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>⬅️</span>
         <span>Return to Dashboard</span>
       </a>
     </div>
