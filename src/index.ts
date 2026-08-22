@@ -246,7 +246,7 @@ function layout(title: string, activeTab: string, bodyContent: string, origin: s
           <a href="/permissions" class="px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'permissions' ? 'bg-brand-600/20 text-brand-300 border border-brand-500/30 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
             <span class="flex items-center space-x-1.5">
               <i data-lucide="shield-check" class="w-4 h-4"></i>
-              <span>Permissions</span>
+              <span>Permissions & Capabilities</span>
             </span>
           </a>
         </nav>
@@ -285,7 +285,7 @@ function layout(title: string, activeTab: string, bodyContent: string, origin: s
         <span>Cloudflare Worker Edge Status: <strong>Operational (100k req/day Free Tier)</strong></span>
       </div>
       <div class="flex items-center space-x-4">
-        <span>Owner: <strong class="text-slate-200">Rifat Erdem Sahin</strong></span>
+        <span>Master Admin: <strong class="text-slate-200">Rifat Erdem Sahin</strong></span>
         <span>•</span>
         <a href="https://www.skool.com/delivery-pilot-8938" target="_blank" class="text-amber-400 hover:underline">skool.com/delivery-pilot-8938</a>
         <span>•</span>
@@ -328,9 +328,9 @@ function renderDashboardPage(origin: string): string {
             <i data-lucide="send" class="w-4 h-4"></i>
             <span>New Skool Push</span>
           </a>
-          <a href="/explainer" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium rounded-xl border border-slate-700 flex items-center space-x-2 transition-all text-sm">
-            <i data-lucide="book-open" class="w-4 h-4"></i>
-            <span>Read Explainer</span>
+          <a href="/permissions" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium rounded-xl border border-slate-700 flex items-center space-x-2 transition-all text-sm">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span>View My Capabilities</span>
           </a>
         </div>
       </div>
@@ -386,6 +386,56 @@ function renderDashboardPage(origin: string): string {
         <div class="text-xs text-slate-400 mt-1">Cloudflare Free Tier (100k req/d)</div>
       </div>
 
+    </div>
+
+    <!-- Admin Capabilities Spotlight Banner -->
+    <div class="glass-card rounded-2xl p-6 sm:p-7 border border-indigo-500/30 mb-8 bg-gradient-to-r from-slate-900/90 via-indigo-950/40 to-slate-900/90">
+      <div class="flex items-center justify-between flex-wrap gap-4 mb-4">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center border border-indigo-500/30">
+            <i data-lucide="crown" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-white">Your Master Admin Capabilities (Rifat Erdem Sahin)</h2>
+            <p class="text-xs text-slate-300">Overview of what you can execute across this platform and the Skool ecosystem:</p>
+          </div>
+        </div>
+        <a href="/permissions" class="text-xs font-semibold text-brand-300 hover:text-white flex items-center space-x-1 bg-brand-900/50 border border-brand-700/50 px-3 py-1.5 rounded-lg transition-colors">
+          <span>Full Permissions Matrix</span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+        <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800">
+          <div class="flex items-center space-x-2 text-indigo-400 text-xs font-bold uppercase mb-1">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>1. Push & Broadcast</span>
+          </div>
+          <p class="text-xs text-slate-300">Dispatch urgent announcements, classroom modules, and community events directly to Skool.</p>
+        </div>
+        <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800">
+          <div class="flex items-center space-x-2 text-amber-400 text-xs font-bold uppercase mb-1">
+            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+            <span>2. Course Curriculum</span>
+          </div>
+          <p class="text-xs text-slate-300">Publish, reorder, lock/unlock sprint lessons, and manage learning tracks for pilots.</p>
+        </div>
+        <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800">
+          <div class="flex items-center space-x-2 text-emerald-400 text-xs font-bold uppercase mb-1">
+            <i data-lucide="key" class="w-4 h-4"></i>
+            <span>3. Azure Vault Control</span>
+          </div>
+          <p class="text-xs text-slate-300">Sole administrator with access to <code class="text-[11px] text-emerald-400">dp-kv-deliverypilot</code> tokens.</p>
+        </div>
+        <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800">
+          <div class="flex items-center space-x-2 text-sky-400 text-xs font-bold uppercase mb-1">
+            <i data-lucide="cloud" class="w-4 h-4"></i>
+            <span>4. Edge Deployments</span>
+          </div>
+          <p class="text-xs text-slate-300">Execute instant edge updates across 275+ Cloudflare points of presence.</p>
+        </div>
+      </div>
     </div>
 
     <!-- Main POC Sections Breakdown -->
@@ -870,17 +920,116 @@ function renderPermissionsPage(origin: string): string {
         <i data-lucide="shield-check" class="w-4 h-4"></i>
         <span>Governance & Access Control</span>
       </div>
-      <h1 class="text-3xl font-extrabold text-white tracking-tight">Permissions & RBAC Matrix</h1>
+      <h1 class="text-3xl font-extrabold text-white tracking-tight">Permissions & Capabilities Matrix</h1>
       <p class="text-slate-300 mt-2 text-sm max-w-3xl">
-        Role-based access control matrix and governance policy for the Delivery Pilot Skool ecosystem (<a href="https://www.skool.com/delivery-pilot-8938" target="_blank" class="text-amber-400 underline">skool.com/delivery-pilot-8938</a>).
+        Comprehensive breakdown of privileges, administrative authority, and capabilities for <strong>Rifat Erdem Sahin</strong> and all community tiers in <a href="https://www.skool.com/delivery-pilot-8938" target="_blank" class="text-amber-400 underline">skool.com/delivery-pilot-8938</a>.
       </p>
+    </div>
+
+    <!-- User Spotlight Card: Rifat Erdem Sahin -->
+    <div class="glass-card rounded-2xl p-6 sm:p-8 border border-indigo-500/40 mb-8 bg-gradient-to-br from-indigo-950/40 via-slate-900/80 to-slate-950/90 shadow-xl relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
+        <div class="flex items-center space-x-4">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-brand-600 via-indigo-500 to-amber-400 p-[2px] shadow-lg">
+            <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
+              <i data-lucide="user-check" class="w-8 h-8 text-amber-400"></i>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <h2 class="text-2xl font-bold text-white">Rifat Erdem Sahin</h2>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 uppercase tracking-wider">Master Admin & Founder</span>
+            </div>
+            <p class="text-xs text-slate-300 mt-1">Community: <a href="https://www.skool.com/delivery-pilot-8938" target="_blank" class="text-amber-400 font-mono underline">delivery-pilot-8938</a> • Identity: <span class="text-indigo-300 font-mono">contact@rifaterdemsahin.com</span></p>
+          </div>
+        </div>
+        <div class="flex items-center space-x-3">
+          <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Full System Clearance</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Specific Capabilities Detailed List for Rifat Erdem Sahin -->
+      <div class="mt-6 pt-6 border-t border-slate-800/80">
+        <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-4 flex items-center space-x-2">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+          <span>What You Can Do On This Page & Platform (Your Exact Capabilities)</span>
+        </h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs text-slate-200">
+          
+          <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800/80">
+            <div class="flex items-center space-x-2 font-bold text-amber-400 mb-1.5">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>1. Push & Webhook Broadcasts</span>
+            </div>
+            <p class="text-slate-400 leading-relaxed">
+              Create and dispatch real-time course announcements, high-priority notifications, sprint challenges, and webhook payloads directly to all Skool members via <code>POST /api/push</code>.
+            </p>
+          </div>
+
+          <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800/80">
+            <div class="flex items-center space-x-2 font-bold text-brand-400 mb-1.5">
+              <i data-lucide="book-marked" class="w-4 h-4"></i>
+              <span>2. Classroom & Curriculum Ops</span>
+            </div>
+            <p class="text-slate-400 leading-relaxed">
+              Manage all Delivery Pilot classroom modules, lock/unlock level progressions, configure sprint checklists, and update resources for student cohorts.
+            </p>
+          </div>
+
+          <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800/80">
+            <div class="flex items-center space-x-2 font-bold text-emerald-400 mb-1.5">
+              <i data-lucide="key-round" class="w-4 h-4"></i>
+              <span>3. Azure Key Vault Governance</span>
+            </div>
+            <p class="text-slate-400 leading-relaxed">
+              Exclusive authority to read and update credentials in <code>dp-kv-deliverypilot</code> (Cloudflare tokens, API keys) via Azure CLI zero-trust pipelines.
+            </p>
+          </div>
+
+          <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800/80">
+            <div class="flex items-center space-x-2 font-bold text-sky-400 mb-1.5">
+              <i data-lucide="cloud-lightning" class="w-4 h-4"></i>
+              <span>4. Cloudflare Edge Deployments</span>
+            </div>
+            <p class="text-slate-400 leading-relaxed">
+              Trigger automated build validations (<code>npm run build</code>) and edge deployments (<code>npm run deploy:azure</code>) across 275+ global points of presence.
+            </p>
+          </div>
+
+          <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800/80">
+            <div class="flex items-center space-x-2 font-bold text-purple-400 mb-1.5">
+              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              <span>5. Member RBAC & Moderation</span>
+            </div>
+            <p class="text-slate-400 leading-relaxed">
+              Promote members to Co-Pilot Moderators, appoint Sprint Mentors, manage invitations, ban violators, and oversee community gamification leaderboard points.
+            </p>
+          </div>
+
+          <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800/80">
+            <div class="flex items-center space-x-2 font-bold text-rose-400 mb-1.5">
+              <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+              <span>6. Real-Time Telemetry & Health</span>
+            </div>
+            <p class="text-slate-400 leading-relaxed">
+              Monitor live edge performance, request counts against the 100k free tier quota, response latency, and system diagnostics via <code>/api/health</code>.
+            </p>
+          </div>
+
+        </div>
+      </div>
     </div>
 
     <!-- RBAC Matrix Table -->
     <div class="glass-card rounded-2xl p-6 border border-slate-800 mb-8 overflow-x-auto">
       <h2 class="text-lg font-bold text-white mb-4 flex items-center space-x-2">
         <i data-lucide="users-round" class="w-5 h-5 text-indigo-400"></i>
-        <span>Delivery Pilot Role Hierarchy</span>
+        <span>Delivery Pilot Role Hierarchy & Privilege Matrix</span>
       </h2>
       
       <table class="w-full text-left text-xs border-collapse">
@@ -978,7 +1127,7 @@ function renderPermissionsPage(origin: string): string {
 
     </div>
   `;
-  return layout('Permissions', 'permissions', content, origin);
+  return layout('Permissions & Capabilities', 'permissions', content, origin);
 }
 
 // 6. 404 Not Found Page
