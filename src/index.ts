@@ -136,10 +136,10 @@ function renderHtml(content: string, status = 200): Response {
   });
 }
 
-// 🎨 Layout Wrapper
+// 🎨 Layout Wrapper with Fully Responsive Shared Navigation & Emojis
 function layout(title: string, activeTab: string, bodyContent: string, origin: string): string {
   return `<!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -185,127 +185,305 @@ function layout(title: string, activeTab: string, bodyContent: string, origin: s
       min-height: 100vh;
     }
     .glass-card {
-      background: rgba(17, 24, 39, 0.7);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(17, 24, 39, 0.75);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .glass-card-hover {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .glass-card-hover:hover {
-      border-color: rgba(99, 102, 241, 0.4);
-      box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.2);
+      border-color: rgba(99, 102, 241, 0.45);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 35px -10px rgba(99, 102, 241, 0.25);
+    }
+    /* 🌊 Custom Smooth Scrollbars */
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.35);
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(99, 102, 241, 0.6);
+    }
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 0.8; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+    .animate-pulse-glow {
+      animation: pulse-glow 3s infinite ease-in-out;
     }
   </style>
 </head>
 <body class="text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white flex flex-col min-h-screen">
-  <!-- 🔝 Top Global Header -->
-  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-xl">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
+  
+  <!-- 🔝 Top Global Sticky Header -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/90 bg-slate-950/85 backdrop-blur-2xl">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-18">
         
-        <!-- 🧭 Logo & Branding -->
-        <div class="flex items-center space-x-3">
-          <a href="/" class="flex items-center space-x-3 group">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-indigo-500 to-amber-400 p-[1.5px] shadow-lg group-hover:scale-105 transition-transform duration-200">
-              <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center text-lg">
+        <!-- 🧭 Logo & Identity -->
+        <div class="flex items-center space-x-2.5 sm:space-x-3">
+          <a href="/" class="flex items-center space-x-2.5 sm:space-x-3 group">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-indigo-500 to-amber-400 p-[1.5px] shadow-lg group-hover:scale-105 transition-transform duration-200">
+              <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center text-base sm:text-lg">
                 🚀
               </div>
             </div>
             <div>
-              <div class="flex items-center space-x-2">
-                <span class="font-bold text-lg tracking-tight text-white group-hover:text-brand-400 transition-colors">Delivery Pilot</span>
-                <span class="text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 px-1.5 py-0.5 rounded uppercase tracking-wider">🎯 Skool POC</span>
+              <div class="flex items-center space-x-1.5 sm:space-x-2">
+                <span class="font-extrabold text-base sm:text-lg tracking-tight text-white group-hover:text-brand-400 transition-colors">Delivery Pilot</span>
+                <span class="text-[9px] sm:text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 px-1.5 py-0.5 rounded uppercase tracking-wider">🎯 POC</span>
               </div>
-              <p class="text-xs text-slate-400">👑 Managed by <span class="text-slate-200 font-medium">Rifat Erdem Sahin</span></p>
+              <p class="text-[11px] text-slate-400 hidden xs:block sm:block">👑 Managed by <span class="text-slate-200 font-semibold">Rifat Erdem Sahin</span></p>
             </div>
           </a>
         </div>
 
-        <!-- 📑 Navigation Tabs -->
-        <nav class="hidden md:flex items-center space-x-1">
-          <a href="/dashboard" class="px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'dashboard' ? 'bg-brand-600/20 text-brand-300 border border-brand-500/30 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
+        <!-- 📑 Desktop Navigation Links (Large Screens) -->
+        <nav class="hidden xl:flex items-center space-x-1">
+          <a href="/dashboard" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${activeTab === 'dashboard' ? 'bg-brand-600 text-white shadow-md shadow-brand-600/30' : 'text-slate-300 hover:text-white hover:bg-slate-850'}">
             <span class="flex items-center space-x-1.5">
               <span>📊</span>
               <span>Dashboard</span>
             </span>
           </a>
-          <a href="/journey" class="px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'journey' ? 'bg-brand-600/20 text-brand-300 border border-brand-500/30 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
+          <a href="/journey" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${activeTab === 'journey' ? 'bg-brand-600 text-white shadow-md shadow-brand-600/30 ring-1 ring-amber-400/40' : 'text-slate-300 hover:text-white hover:bg-slate-850'}">
             <span class="flex items-center space-x-1.5">
               <span>🗺️</span>
               <span>Member Journey</span>
+              <span class="text-[9px] bg-amber-400/20 text-amber-300 px-1.5 py-0.5 rounded font-mono font-bold">5-Stage</span>
             </span>
           </a>
-          <a href="/push" class="px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'push' ? 'bg-brand-600/20 text-brand-300 border border-brand-500/30 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
+          <a href="/push" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${activeTab === 'push' ? 'bg-brand-600 text-white shadow-md shadow-brand-600/30' : 'text-slate-300 hover:text-white hover:bg-slate-850'}">
             <span class="flex items-center space-x-1.5">
               <span>📢</span>
-              <span>Push Coordinator</span>
+              <span>Push</span>
             </span>
           </a>
-          <a href="/explainer" class="px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'explainer' ? 'bg-brand-600/20 text-brand-300 border border-brand-500/30 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
+          <a href="/explainer" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${activeTab === 'explainer' ? 'bg-brand-600 text-white shadow-md shadow-brand-600/30' : 'text-slate-300 hover:text-white hover:bg-slate-850'}">
             <span class="flex items-center space-x-1.5">
               <span>💡</span>
               <span>Explainer</span>
             </span>
           </a>
-          <a href="/architecture" class="px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'architecture' ? 'bg-brand-600/20 text-brand-300 border border-brand-500/30 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
+          <a href="/architecture" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${activeTab === 'architecture' ? 'bg-brand-600 text-white shadow-md shadow-brand-600/30' : 'text-slate-300 hover:text-white hover:bg-slate-850'}">
             <span class="flex items-center space-x-1.5">
               <span>🏛️</span>
               <span>Architecture</span>
             </span>
           </a>
-          <a href="/permissions" class="px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'permissions' ? 'bg-brand-600/20 text-brand-300 border border-brand-500/30 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
+          <a href="/permissions" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${activeTab === 'permissions' ? 'bg-brand-600 text-white shadow-md shadow-brand-600/30' : 'text-slate-300 hover:text-white hover:bg-slate-850'}">
             <span class="flex items-center space-x-1.5">
               <span>🔐</span>
-              <span>Permissions & Capabilities</span>
+              <span>Permissions</span>
             </span>
           </a>
         </nav>
 
-        <!-- ⚡ Right Quick Actions -->
-        <div class="flex items-center space-x-3">
+        <!-- ⚡ Right Quick Actions & Mobile Toggle Button -->
+        <div class="flex items-center space-x-2 sm:space-x-3">
           <a href="https://www.skool.com/delivery-pilot-8938" target="_blank" rel="noopener noreferrer" 
-             class="inline-flex items-center space-x-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 px-3.5 py-2 rounded-lg text-sm font-bold shadow-md shadow-amber-500/20 transition-all hover:scale-[1.02]">
-            <span>🎯 Skool Community</span>
+             class="inline-flex items-center space-x-1.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-extrabold shadow-md shadow-amber-500/20 transition-all hover:scale-105">
+            <span>🎯</span>
+            <span class="hidden sm:inline">Skool Community</span>
+            <span class="sm:hidden">Skool</span>
             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
           </a>
+
+          <!-- 📱 Hamburger Toggle Button for Mobile / Tablet -->
+          <button onclick="toggleMobileMenu()" id="mobileMenuBtn" aria-label="Toggle navigation menu"
+                  class="xl:hidden p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition-colors focus:outline-none">
+            <i data-lucide="menu" id="menuIcon" class="w-5 h-5"></i>
+          </button>
         </div>
       </div>
     </div>
 
-    <!-- 📱 Mobile Navigation bar -->
-    <div class="md:hidden border-t border-slate-800/60 bg-slate-950/90 px-4 py-2 flex items-center justify-between overflow-x-auto space-x-2 text-xs">
-      <a href="/dashboard" class="whitespace-nowrap px-2.5 py-1.5 rounded-md ${activeTab === 'dashboard' ? 'bg-brand-600 text-white font-medium' : 'text-slate-400'}">📊 Dashboard</a>
-      <a href="/journey" class="whitespace-nowrap px-2.5 py-1.5 rounded-md ${activeTab === 'journey' ? 'bg-brand-600 text-white font-medium' : 'text-slate-400'}">🗺️ Journey</a>
-      <a href="/push" class="whitespace-nowrap px-2.5 py-1.5 rounded-md ${activeTab === 'push' ? 'bg-brand-600 text-white font-medium' : 'text-slate-400'}">📢 Push</a>
-      <a href="/explainer" class="whitespace-nowrap px-2.5 py-1.5 rounded-md ${activeTab === 'explainer' ? 'bg-brand-600 text-white font-medium' : 'text-slate-400'}">💡 Explainer</a>
-      <a href="/architecture" class="whitespace-nowrap px-2.5 py-1.5 rounded-md ${activeTab === 'architecture' ? 'bg-brand-600 text-white font-medium' : 'text-slate-400'}">🏛️ Architecture</a>
-      <a href="/permissions" class="whitespace-nowrap px-2.5 py-1.5 rounded-md ${activeTab === 'permissions' ? 'bg-brand-600 text-white font-medium' : 'text-slate-400'}">🔐 Permissions</a>
+    <!-- 📱 Sticky Swipeable Mobile Horizontal Navigation Bar -->
+    <div class="xl:hidden border-t border-slate-800/80 bg-slate-950/95 px-3 py-2 flex items-center overflow-x-auto space-x-2 custom-scrollbar text-xs">
+      <a href="/dashboard" class="whitespace-nowrap px-3 py-1.5 rounded-lg flex items-center space-x-1.5 font-medium transition-all ${activeTab === 'dashboard' ? 'bg-brand-600 text-white font-bold shadow' : 'text-slate-400 hover:text-slate-200 bg-slate-900/60 border border-slate-800'}">
+        <span>📊</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="/journey" class="whitespace-nowrap px-3 py-1.5 rounded-lg flex items-center space-x-1.5 font-medium transition-all ${activeTab === 'journey' ? 'bg-brand-600 text-white font-bold shadow ring-1 ring-amber-400/40' : 'text-slate-400 hover:text-slate-200 bg-slate-900/60 border border-slate-800'}">
+        <span>🗺️</span>
+        <span>Journey</span>
+        <span class="text-[9px] bg-amber-400/20 text-amber-300 px-1 py-0.2 rounded font-mono font-bold">5-Stage</span>
+      </a>
+      <a href="/push" class="whitespace-nowrap px-3 py-1.5 rounded-lg flex items-center space-x-1.5 font-medium transition-all ${activeTab === 'push' ? 'bg-brand-600 text-white font-bold shadow' : 'text-slate-400 hover:text-slate-200 bg-slate-900/60 border border-slate-800'}">
+        <span>📢</span>
+        <span>Push</span>
+      </a>
+      <a href="/explainer" class="whitespace-nowrap px-3 py-1.5 rounded-lg flex items-center space-x-1.5 font-medium transition-all ${activeTab === 'explainer' ? 'bg-brand-600 text-white font-bold shadow' : 'text-slate-400 hover:text-slate-200 bg-slate-900/60 border border-slate-800'}">
+        <span>💡</span>
+        <span>Explainer</span>
+      </a>
+      <a href="/architecture" class="whitespace-nowrap px-3 py-1.5 rounded-lg flex items-center space-x-1.5 font-medium transition-all ${activeTab === 'architecture' ? 'bg-brand-600 text-white font-bold shadow' : 'text-slate-400 hover:text-slate-200 bg-slate-900/60 border border-slate-800'}">
+        <span>🏛️</span>
+        <span>Architecture</span>
+      </a>
+      <a href="/permissions" class="whitespace-nowrap px-3 py-1.5 rounded-lg flex items-center space-x-1.5 font-medium transition-all ${activeTab === 'permissions' ? 'bg-brand-600 text-white font-bold shadow' : 'text-slate-400 hover:text-slate-200 bg-slate-900/60 border border-slate-800'}">
+        <span>🔐</span>
+        <span>Permissions</span>
+      </a>
+    </div>
+
+    <!-- 📱 Full-Screen Mobile Drawer Modal (Toggled by Hamburger) -->
+    <div id="mobileDrawer" class="hidden xl:hidden fixed inset-0 z-40 bg-slate-950/95 backdrop-blur-3xl p-6 overflow-y-auto flex flex-col justify-between border-t border-slate-800">
+      <div class="space-y-4 pt-2">
+        <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+          <div class="flex items-center space-x-2">
+            <span class="text-xl">🚀</span>
+            <span class="font-bold text-white text-base">Delivery Pilot Navigation</span>
+          </div>
+          <button onclick="toggleMobileMenu()" class="p-2 rounded-lg bg-slate-900 text-slate-400 hover:text-white border border-slate-800">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2 pt-2 text-sm">
+          <a href="/dashboard" class="p-3.5 rounded-xl flex items-center justify-between transition-all ${activeTab === 'dashboard' ? 'bg-brand-600 text-white font-bold shadow' : 'bg-slate-900/80 text-slate-300 hover:bg-slate-800 border border-slate-800'}">
+            <div class="flex items-center space-x-3">
+              <span class="text-xl">📊</span>
+              <div>
+                <div class="font-bold">Dashboard Hub</div>
+                <div class="text-xs text-slate-400">Overview, metrics & live edge latency</div>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+          </a>
+
+          <a href="/journey" class="p-3.5 rounded-xl flex items-center justify-between transition-all ${activeTab === 'journey' ? 'bg-brand-600 text-white font-bold shadow' : 'bg-slate-900/80 text-slate-300 hover:bg-slate-800 border border-slate-800'}">
+            <div class="flex items-center space-x-3">
+              <span class="text-xl">🗺️</span>
+              <div>
+                <div class="font-bold flex items-center space-x-2">
+                  <span>Community Member Journey</span>
+                  <span class="text-[10px] bg-amber-400/20 text-amber-300 px-1.5 py-0.5 rounded font-mono">5 Stages</span>
+                </div>
+                <div class="text-xs text-slate-400">From onboarding to certified contractor</div>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+          </a>
+
+          <a href="/push" class="p-3.5 rounded-xl flex items-center justify-between transition-all ${activeTab === 'push' ? 'bg-brand-600 text-white font-bold shadow' : 'bg-slate-900/80 text-slate-300 hover:bg-slate-800 border border-slate-800'}">
+            <div class="flex items-center space-x-3">
+              <span class="text-xl">📢</span>
+              <div>
+                <div class="font-bold">Push Coordinator</div>
+                <div class="text-xs text-slate-400">Broadcast updates to Skool members</div>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+          </a>
+
+          <a href="/explainer" class="p-3.5 rounded-xl flex items-center justify-between transition-all ${activeTab === 'explainer' ? 'bg-brand-600 text-white font-bold shadow' : 'bg-slate-900/80 text-slate-300 hover:bg-slate-800 border border-slate-800'}">
+            <div class="flex items-center space-x-3">
+              <span class="text-xl">💡</span>
+              <div>
+                <div class="font-bold">Pedagogy & Flywheel Explainer</div>
+                <div class="text-xs text-slate-400">Community strategy & learning loops</div>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+          </a>
+
+          <a href="/architecture" class="p-3.5 rounded-xl flex items-center justify-between transition-all ${activeTab === 'architecture' ? 'bg-brand-600 text-white font-bold shadow' : 'bg-slate-900/80 text-slate-300 hover:bg-slate-800 border border-slate-800'}">
+            <div class="flex items-center space-x-3">
+              <span class="text-xl">🏛️</span>
+              <div>
+                <div class="font-bold">Edge & Azure Architecture</div>
+                <div class="text-xs text-slate-400">Zero-trust JIT secrets topology</div>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+          </a>
+
+          <a href="/permissions" class="p-3.5 rounded-xl flex items-center justify-between transition-all ${activeTab === 'permissions' ? 'bg-brand-600 text-white font-bold shadow' : 'bg-slate-900/80 text-slate-300 hover:bg-slate-800 border border-slate-800'}">
+            <div class="flex items-center space-x-3">
+              <span class="text-xl">🔐</span>
+              <div>
+                <div class="font-bold">Permissions & Governance</div>
+                <div class="text-xs text-slate-400">Rifat Erdem Sahin & RBAC privileges</div>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-slate-800 space-y-3">
+        <a href="https://www.skool.com/delivery-pilot-8938" target="_blank" class="w-full py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-bold rounded-xl flex items-center justify-center space-x-2 text-sm">
+          <span>🎯 Open Skool Community</span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+        <div class="text-center text-xs text-slate-500">
+          ⚡ Edge Serverless Engine • 👑 Managed by Rifat Erdem Sahin
+        </div>
+      </div>
     </div>
   </header>
 
-  <!-- 🌟 Main Content Area -->
-  <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+  <!-- 🌟 Main Dynamic Content Area -->
+  <main class="flex-grow max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 w-full">
     ${bodyContent}
   </main>
 
-  <!-- ⚓ Footer -->
-  <footer class="border-t border-slate-800/80 bg-slate-950/60 mt-auto py-6">
+  <!-- ⚓ Global Footer -->
+  <footer class="border-t border-slate-800/90 bg-slate-950/80 mt-auto py-6 sm:py-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-      <div class="flex items-center space-x-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>⚡ Cloudflare Worker Edge Status: <strong class="text-emerald-400">🟢 Operational (💵 100k req/day Free Tier)</strong></span>
+      <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>⚡ <strong>Cloudflare Worker Edge:</strong> <span class="text-emerald-400 font-semibold">🟢 Operational</span></span>
+        <span class="hidden sm:inline">•</span>
+        <span>💵 <strong>Free Tier:</strong> <span class="text-sky-300">100k req/day ($0/mo)</span></span>
       </div>
-      <div class="flex items-center space-x-4">
-        <span>👑 Master Admin: <strong class="text-slate-200">Rifat Erdem Sahin</strong></span>
+      <div class="flex flex-wrap items-center justify-center md:justify-end gap-3 text-xs">
+        <span>👑 <strong>Master Admin:</strong> <span class="text-slate-200 font-medium">Rifat Erdem Sahin</span></span>
         <span>•</span>
-        <a href="https://www.skool.com/delivery-pilot-8938" target="_blank" class="text-amber-400 hover:underline">🎯 skool.com/delivery-pilot-8938</a>
+        <a href="https://www.skool.com/delivery-pilot-8938" target="_blank" class="text-amber-400 hover:text-amber-300 font-semibold underline decoration-amber-400/30 flex items-center space-x-1">
+          <span>🎯</span>
+          <span>delivery-pilot-8938</span>
+        </a>
         <span>•</span>
-        <span>🔐 Azure Key Vault JIT Security</span>
+        <span class="flex items-center space-x-1 text-emerald-400 font-mono text-[11px]">
+          <span>🔐</span>
+          <span>Azure KV JIT</span>
+        </span>
       </div>
     </div>
   </footer>
 
   <script>
     lucide.createIcons();
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobileDrawer');
+      const icon = document.getElementById('menuIcon');
+      if (drawer) {
+        const isHidden = drawer.classList.contains('hidden');
+        if (isHidden) {
+          drawer.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+          if (icon) icon.setAttribute('data-lucide', 'x');
+        } else {
+          drawer.classList.add('hidden');
+          document.body.style.overflow = '';
+          if (icon) icon.setAttribute('data-lucide', 'menu');
+        }
+        lucide.createIcons();
+      }
+    }
   </script>
 </body>
 </html>`;

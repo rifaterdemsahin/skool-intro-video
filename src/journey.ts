@@ -232,12 +232,12 @@ export function renderJourneyPage(origin: string): string {
         </div>
         
         <!-- Stage Selector Tabs -->
-        <div class="flex flex-wrap gap-1.5 bg-slate-900 p-1.5 rounded-xl border border-slate-800" id="stageTabs">
-          <button onclick="switchStage(1)" id="tabBtn1" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-brand-600 text-white shadow">1. Join & Welcome</button>
-          <button onclick="switchStage(2)" id="tabBtn2" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all">2. 48h Activation</button>
-          <button onclick="switchStage(3)" id="tabBtn3" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all">3. Engagement Loop</button>
-          <button onclick="switchStage(4)" id="tabBtn4" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all">4. Capstone Cert</button>
-          <button onclick="switchStage(5)" id="tabBtn5" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all">5. Contractor Pipeline</button>
+        <div class="flex items-center overflow-x-auto custom-scrollbar gap-1.5 bg-slate-900 p-1.5 rounded-xl border border-slate-800 w-full lg:w-auto" id="stageTabs">
+          <button onclick="switchStage(1)" id="tabBtn1" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-brand-600 text-white shadow">👋 1. Join & Welcome</button>
+          <button onclick="switchStage(2)" id="tabBtn2" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all">⚡ 2. 48h Activation</button>
+          <button onclick="switchStage(3)" id="tabBtn3" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all">🔄 3. Engagement Loop</button>
+          <button onclick="switchStage(4)" id="tabBtn4" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all">🎓 4. Capstone Cert</button>
+          <button onclick="switchStage(5)" id="tabBtn5" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all">💼 5. Contractor Pipeline</button>
         </div>
       </div>
 
@@ -887,7 +887,7 @@ Book your 1-on-1 Contractor Briefing with Rifat here: [Link]</pre>
           const btn = document.getElementById('tabBtn' + i);
           if (pane) pane.classList.add('hidden');
           if (btn) {
-            btn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all';
+            btn.className = 'whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all';
           }
         }
         
@@ -896,7 +896,7 @@ Book your 1-on-1 Contractor Briefing with Rifat here: [Link]</pre>
         const activeBtn = document.getElementById('tabBtn' + stageNum);
         if (activePane) activePane.classList.remove('hidden');
         if (activeBtn) {
-          activeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-brand-600 text-white shadow';
+          activeBtn.className = 'whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-brand-600 text-white shadow';
         }
       }
 
