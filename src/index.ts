@@ -5,6 +5,8 @@
  * 🎯 Target Community: https://www.skool.com/delivery-pilot-8938
  */
 
+import { renderJourneyPage } from './journey.js';
+
 export interface Env {
   ENVIRONMENT?: string;
 }
@@ -105,6 +107,9 @@ export default {
       case '/':
       case '/dashboard':
         return renderHtml(renderDashboardPage(url.origin));
+      case '/journey':
+      case '/community-journey':
+        return renderHtml(renderJourneyPage(url.origin));
       case '/push':
         return renderHtml(renderPushPage(url.origin));
       case '/explainer':
@@ -223,6 +228,12 @@ function layout(title: string, activeTab: string, bodyContent: string, origin: s
               <span>Dashboard</span>
             </span>
           </a>
+          <a href="/journey" class="px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'journey' ? 'bg-brand-600/20 text-brand-300 border border-brand-500/30 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
+            <span class="flex items-center space-x-1.5">
+              <span>🗺️</span>
+              <span>Member Journey</span>
+            </span>
+          </a>
           <a href="/push" class="px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'push' ? 'bg-brand-600/20 text-brand-300 border border-brand-500/30 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
             <span class="flex items-center space-x-1.5">
               <span>📢</span>
@@ -263,6 +274,7 @@ function layout(title: string, activeTab: string, bodyContent: string, origin: s
     <!-- 📱 Mobile Navigation bar -->
     <div class="md:hidden border-t border-slate-800/60 bg-slate-950/90 px-4 py-2 flex items-center justify-between overflow-x-auto space-x-2 text-xs">
       <a href="/dashboard" class="whitespace-nowrap px-2.5 py-1.5 rounded-md ${activeTab === 'dashboard' ? 'bg-brand-600 text-white font-medium' : 'text-slate-400'}">📊 Dashboard</a>
+      <a href="/journey" class="whitespace-nowrap px-2.5 py-1.5 rounded-md ${activeTab === 'journey' ? 'bg-brand-600 text-white font-medium' : 'text-slate-400'}">🗺️ Journey</a>
       <a href="/push" class="whitespace-nowrap px-2.5 py-1.5 rounded-md ${activeTab === 'push' ? 'bg-brand-600 text-white font-medium' : 'text-slate-400'}">📢 Push</a>
       <a href="/explainer" class="whitespace-nowrap px-2.5 py-1.5 rounded-md ${activeTab === 'explainer' ? 'bg-brand-600 text-white font-medium' : 'text-slate-400'}">💡 Explainer</a>
       <a href="/architecture" class="whitespace-nowrap px-2.5 py-1.5 rounded-md ${activeTab === 'architecture' ? 'bg-brand-600 text-white font-medium' : 'text-slate-400'}">🏛️ Architecture</a>
@@ -432,6 +444,50 @@ function renderDashboardPage(origin: string): string {
             <span>4. Edge Deployments</span>
           </div>
           <p class="text-xs text-slate-300">Execute instant edge updates across 275+ Cloudflare points of presence.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🗺️ Featured Community Member Journey Funnel Card -->
+    <div class="glass-card rounded-2xl p-6 sm:p-7 border border-amber-500/30 mb-8 bg-gradient-to-r from-amber-950/20 via-slate-900/90 to-brand-950/20 relative overflow-hidden shadow-xl">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
+        <div>
+          <div class="flex items-center space-x-2 text-xs font-bold text-amber-400 uppercase tracking-wider mb-2">
+            <span>🗺️</span>
+            <span>Community Lifecycle Engine</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">The 5-Stage Member Journey: Onboarding to Contractor</h2>
+          <p class="text-slate-300 text-xs sm:text-sm mt-1.5 max-w-2xl leading-relaxed">
+            Bridging the gap between edge tooling and human activation: guided funnel from new member join request to 48h activation, weekly shipping rhythm, 4-pillar capstone certification, and paid contractor placement.
+          </p>
+        </div>
+        <a href="/journey" class="px-4 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold rounded-xl shadow-lg shadow-amber-500/20 flex items-center space-x-2 transition-all hover:scale-105 text-sm whitespace-nowrap">
+          <span>🧭 Open Journey Playbook</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Mini 5-stage stepper preview -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mt-5 pt-4 border-t border-slate-800/80 text-xs">
+        <div class="bg-slate-950/70 p-2.5 rounded-lg border border-slate-800/60">
+          <div class="text-[10px] text-brand-400 font-mono">01. Join</div>
+          <div class="text-slate-200 font-semibold text-[11px] truncate">Zero-Friction DM</div>
+        </div>
+        <div class="bg-slate-950/70 p-2.5 rounded-lg border border-slate-800/60">
+          <div class="text-[10px] text-amber-400 font-mono">02. Activation</div>
+          <div class="text-slate-200 font-semibold text-[11px] truncate">48h Quick Win</div>
+        </div>
+        <div class="bg-slate-950/70 p-2.5 rounded-lg border border-slate-800/60">
+          <div class="text-[10px] text-indigo-400 font-mono">03. Engagement</div>
+          <div class="text-slate-200 font-semibold text-[11px] truncate">Mon-Wed-Fri Cadence</div>
+        </div>
+        <div class="bg-slate-950/70 p-2.5 rounded-lg border border-slate-800/60">
+          <div class="text-[10px] text-emerald-400 font-mono">04. Certification</div>
+          <div class="text-slate-200 font-semibold text-[11px] truncate">Capstone Audit</div>
+        </div>
+        <div class="col-span-2 sm:col-span-1 bg-slate-950/70 p-2.5 rounded-lg border border-slate-800/60">
+          <div class="text-[10px] text-purple-400 font-mono">05. Contractor</div>
+          <div class="text-slate-200 font-semibold text-[11px] truncate">Client Placement</div>
         </div>
       </div>
     </div>

@@ -13,6 +13,7 @@ A modern, high-performance edge web application and proof-of-concept coordinator
 
 - 🚀 **Live Production URL:** [https://skool-delivery-pilot.polished-boat-17b2.workers.dev](https://skool-delivery-pilot.polished-boat-17b2.workers.dev)
 - 📊 **Dashboard:** [https://skool-delivery-pilot.polished-boat-17b2.workers.dev/dashboard](https://skool-delivery-pilot.polished-boat-17b2.workers.dev/dashboard)
+- 🗺️ **Member Journey:** [https://skool-delivery-pilot.polished-boat-17b2.workers.dev/journey](https://skool-delivery-pilot.polished-boat-17b2.workers.dev/journey)
 - 📢 **Push Coordinator:** [https://skool-delivery-pilot.polished-boat-17b2.workers.dev/push](https://skool-delivery-pilot.polished-boat-17b2.workers.dev/push)
 - 💡 **Explainer:** [https://skool-delivery-pilot.polished-boat-17b2.workers.dev/explainer](https://skool-delivery-pilot.polished-boat-17b2.workers.dev/explainer)
 - 🏛️ **Architecture:** [https://skool-delivery-pilot.polished-boat-17b2.workers.dev/architecture](https://skool-delivery-pilot.polished-boat-17b2.workers.dev/architecture)
@@ -31,13 +32,16 @@ A modern, high-performance edge web application and proof-of-concept coordinator
    - **Zero** hardcoded credentials or tokens in git repositories, local `.env` files, or wrangler configurations.
    - Dynamically resolves `cloudflare-api-token` and `cloudflare-account-id` Just-In-Time (JIT) directly from Azure Key Vault `dp-kv-deliverypilot` during deployments.
 
-3. 📢 **Skool Push Coordinator:**
+3. 🗺️ **5-Stage Community Member Lifecycle & Playbook:**
+   - Comprehensive operational system bridging cloud/edge tools with human milestones: Onboarding (0-24h), Activation & 48h Quick Win, Habitual Engagement (Mon-Wed-Fri rhythm), Capstone Certification Defense, and Paid Contractor Placement.
+
+4. 📢 **Skool Push Coordinator:**
    - Interactive broadcasting interface for course announcements, classroom module drops, community challenges, and webhook event payloads directly to the Delivery Pilot Skool group.
 
-4. 💡 **Pedagogy & Flywheel Explainer:**
+5. 💡 **Pedagogy & Flywheel Explainer:**
    - Comprehensive strategy breakdown of the Delivery Pilot learning tracks, gamification tiers, badge progression, and student retention loops.
 
-5. 🛡️ **Role-Based Access Control (RBAC):**
+6. 🛡️ **Role-Based Access Control (RBAC):**
    - Granular permissions matrix identifying Master Admin (**Rifat Erdem Sahin**), Co-Pilot Moderators, Sprint Mentors, and Enrolled Pilots.
 
 ---
