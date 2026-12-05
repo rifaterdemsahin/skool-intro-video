@@ -2,6 +2,10 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.8.1 · Storyboard shows the latest script
+
+- **Storyboard banner:** shows the newest saved script version, its save time, scene count, word count and runtime, with a link to the script workshop.
+
 ## 3.8.0 · Competitor page and readable script
 
 - **Competitor page** (menu: 🆚 Competitor, second item): AI Systems Society's pitch as a readable spoken script, with each scene's on-screen line and our answer, plus their links (skool.com/aisystems and the About page).

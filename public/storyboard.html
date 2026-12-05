@@ -11,6 +11,9 @@
   <div id="nav"></div>
   <main>
     <h1>🎞️ Storyboard</h1>
+    <div class="card" id="scriptBanner" style="border-left:4px solid var(--ok);margin-bottom:14px">
+      <b>Latest script loaded…</b>
+    </div>
     <p class="lead">Built live from the latest saved <b>ours</b> script (edit it on the Script page). Frames under each scene are references pulled from your sample video, so you can see the pacing you already have.</p>
 
     <h2>Timeline</h2>
@@ -86,6 +89,7 @@
     frames('walk', 13, 8, 'thumbsWalk');
 
     let allScenes = [];
+    const scenes_words = (list) => list.reduce((n, s) => n + (String(s.vo || '').match(/\b[\w'’-]+\b/g) || []).length, 0);
     const cutOf = (s) => {
       const p = String(s.path || 'Core');
       if (document.getElementById('cut').value === 'all') return true;
@@ -189,6 +193,11 @@
       const latest = versions[versions.length - 1];
       allScenes = latest.scenes;
       window.__label = latest.label;
+      const words = scenes_words(allScenes);
+      document.getElementById('scriptBanner').innerHTML = `
+        <div><b>Storyboard is up to date with the latest script:</b> <span class="pill green">${esc(latest.label)}</span></div>
+        <div class="stat" style="margin-top:6px">Saved ${new Date(latest.createdAt).toLocaleString()} · ${allScenes.length} scenes · ${words} words · about ${Math.round(words / 150 * 60)} s at 150 wpm</div>
+        <div class="stat" style="margin-top:4px">Shows the newest saved version from <a href="/script">/script</a>. Save a new version there and reload this page to update it.</div>`;
       drawCut();
       document.getElementById('timeNote').textContent = `${latest.label} · ` + document.getElementById('timeNote').textContent;
     }).catch(err => {
