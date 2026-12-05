@@ -6,6 +6,7 @@
     { href: '/script', label: '✍️ Script', key: 'script' },
     { href: '/competitor', label: '🆚 Competitor', key: 'competitor' },
     { href: '/storyboard', label: '🎞️ Storyboard', key: 'storyboard' },
+    { href: '/format', label: '🖼️ Format', key: 'format' },
     { href: '/videos', label: '🎬 Videos', key: 'videos' },
     { href: '/spec', label: '📐 Master spec', key: 'spec' },
     { href: '/prerequisites', label: '✅ Prerequisites', key: 'prerequisites' },

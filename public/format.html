@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="app-version" content="{{APP_VERSION}}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Format · Delivery Pilot intro video</title>
+  <link rel="stylesheet" href="/assets/site.css?v={{APP_VERSION}}">
+  <style>
+    .frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #070b16; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: grid; grid-template-rows: 14% 22% 1fr 12%; }
+    .stage { display: flex; align-items: center; gap: 12px; padding: 0 4%; background: #101a33; border-bottom: 1px solid var(--line); }
+    .stage .tag { font-weight: 800; color: #111; background: var(--brand); border-radius: 999px; padding: 2px 10px; font-size: clamp(10px, 1.1vw, 16px); }
+    .stage .name { font-weight: 700; color: var(--muted); font-size: clamp(10px, 1.2vw, 17px); }
+    .title { display: flex; align-items: center; padding: 0 4%; }
+    .title h3 { margin: 0; font-size: clamp(16px, 3vw, 44px); line-height: 1.15; color: var(--text); }
+    .visual { position: relative; margin: 0 4% 0 4%; border: 1px dashed #2a3a62; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 2%; color: var(--muted); font-size: clamp(9px, 1.3vw, 18px); }
+    .presenter { position: absolute; left: 3%; bottom: 3%; width: 22%; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; border: 2px solid var(--brand); background: #0d1426; display: flex; align-items: center; justify-content: center; }
+    .presenter img { width: 100%; height: 100%; object-fit: cover; }
+    .presenter .ph { color: var(--muted); font-size: clamp(9px, 1vw, 14px); text-align: center; padding: 6px; }
+    .caption { display: flex; align-items: center; padding: 0 4%; gap: 12px; background: #0b1224; }
+    .caption .lower { font-size: clamp(9px, 1.2vw, 16px); color: var(--text); }
+    .spec td, .spec th { font-size: 14px; }
+    .guide { position: absolute; right: 2%; top: 2%; font-size: clamp(8px, 0.9vw, 12px); color: #5d6b8f; }
+    @media (max-width: 700px) { .frame { aspect-ratio: auto; } }
+  </style>
+</head>
+<body data-page="format">
+  <div id="nav"></div>
+  <main>
+    <h1>🖼️ Format</h1>
+    <p class="lead">The layout every scene follows, at 1920×1080. Top: the stage. Then the title. Then the visual content. Your picture sits bottom-left.</p>
+
+    <div class="toolbar">
+      <label class="stat">Preview scene
+        <select id="sceneSelect" style="width:auto;min-width:320px"></select>
+      </label>
+      <span class="status" id="status"></span>
+    </div>
+
+    <div class="frame" id="frame">
+      <div class="stage">
+        <span class="tag" id="stageTag">STAGE</span>
+        <span class="name" id="stageName">Stage</span>
+      </div>
+      <div class="title"><h3 id="titleText">Title</h3></div>
+      <div class="visual" id="visualText">Visual content</div>
+      <div class="caption"><span class="lower" id="captionText"></span></div>
+      <div class="presenter" id="presenter">
+        <img id="presenterImg" src="/media/presenter.jpg" alt="Presenter" onerror="this.remove(); document.getElementById('presenterPh').style.display='block'">
+        <div class="ph" id="presenterPh" style="display:none">Your photo: add<br>public/media/presenter.jpg</div>
+      </div>
+    </div>
+
+    <h2>📐 Layout rules</h2>
+    <div class="card">
+      <table class="spec">
+        <thead><tr><th>Zone</th><th>Position</th><th>Rule</th></tr></thead>
+        <tbody>
+          <tr><td>Stage</td><td>Top, full width, 14% height</td><td>Shows the scene's stage name (Hook, Who, Mission, Two paths, Path A, Path B, Proof, Classroom, Onsite, Roadmap, CTA).</td></tr>
+          <tr><td>Title</td><td>Under the stage, 22% height</td><td>One line. The on-screen text for the scene.</td></tr>
+          <tr><td>Visual content</td><td>Middle, the rest of the frame</td><td>The shot or slide: B-roll, screen recording, diagram, or card.</td></tr>
+          <tr><td>Presenter picture</td><td>Bottom-left, about 22% width</td><td>Your photo, in the frame on face-cam scenes. Leave the corner clear on end-card scenes.</td></tr>
+          <tr><td>Caption</td><td>Bottom strip, 12% height</td><td>Lower-third name or caption. Keep to one line.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>🎛️ Spec</h2>
+    <div class="card">
+      <table class="spec">
+        <tbody>
+          <tr><th>Size</th><td>1920×1080, 16:9</td></tr>
+          <tr><th>Frame rate</th><td>30 fps</td></tr>
+          <tr><th>Safe area</th><td>96 px margin on all sides</td></tr>
+          <tr><th>Title text</th><td>At least 40 px at 1920 wide</td></tr>
+          <tr><th>Presenter</th><td>Bottom-left, never covering the title</td></tr>
+          <tr><th>Your photo</th><td>Add <code>public/media/presenter.jpg</code> (square or 4:3, face centred). Until then the frame shows a placeholder.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <footer>Scene content comes from the latest saved script. Change the script on <a href="/script">/script</a>, then reload this page.</footer>
+
+  <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
+  <script>
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    let scenes = [];
+    function show(i) {
+      const s = scenes[i];
+      if (!s) return;
+      document.getElementById('stageTag').textContent = s.id;
+      document.getElementById('stageName').textContent = s.name;
+      document.getElementById('titleText').textContent = s.onscreen || s.name;
+      document.getElementById('visualText').textContent = s.visual || 'No visual yet';
+      document.getElementById('captionText').textContent = s.path ? s.path : '';
+      const face = /face/i.test(s.framing || '');
+      document.getElementById('presenter').style.display = /end card/i.test(s.framing || '') ? 'none' : 'flex';
+      document.getElementById('status').textContent = face ? 'Face-cam scene' : 'Presenter corner on';
+    }
+    fetch('/api/scripts?doc=ours')
+      .then(r => r.json())
+      .then(({ versions }) => {
+        const v = versions[versions.length - 1];
+        scenes = v.scenes;
+        document.getElementById('sceneSelect').innerHTML = scenes.map((s, i) => `<option value="${i}">${esc(s.id)} · ${esc(s.name)}</option>`).join('');
+        document.getElementById('status').textContent = `From ${v.label}`;
+        show(0);
+      })
+      .catch(err => { document.getElementById('status').textContent = 'Could not load script: ' + err.message; });
+    document.getElementById('sceneSelect').addEventListener('change', (e) => show(Number(e.target.value)));
+  </script>
+</body>
+</html>

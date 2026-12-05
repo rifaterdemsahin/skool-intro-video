@@ -2,6 +2,12 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.9.0 · Format page
+
+- **Format page** (menu: 🖼️ Format): the 1920×1080 layout every scene follows. Stage at the top, then the title, then the visual content. Your picture sits bottom-left. Pick any scene to preview it from the latest script.
+- **Presenter photo slot:** add `public/media/presenter.jpg`. Until then a placeholder shows.
+- Layout rules and spec table on the page.
+
 ## 3.8.1 · Storyboard shows the latest script
 
 - **Storyboard banner:** shows the newest saved script version, its save time, scene count, word count and runtime, with a link to the script workshop.
