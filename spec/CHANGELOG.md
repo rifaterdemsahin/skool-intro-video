@@ -2,6 +2,12 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.26.0 · Critic & EDL page, red gap indicators & HyperFrames v3 render
+
+- **Critic & EDL (`/critic`):** Added a 3-stage (Pre-Prod, Prod, Post-Prod) Edit Decision List & Critic page highlighting all Voiceover, Face-Cam A-Roll, and Screen-Capture gaps in red.
+- **Red Gaps on `/review`:** Highlighted missing Voiceover & A-Roll gaps visually in red on the `/review` expected panel.
+- **HyperFrames v3 (`skool-intro-v3.mp4`):** Word-by-word white/red karaoke subtitles with drop shadows, emojis across scenes, voice-timed components, 5 enterprise company logos + 600+ GitHub repos card in S2, `UNKNOWN > KNOWN` math notation + Autocratic vs Pilots + Self-Learning in S3, and `Note:` + Dramatic Change footage card in S11.
+
 ## 3.25.0 · HyperFrames v2 render, animated subtitles & 28-point review feedback
 
 - **Animated subtitles:** Replaced the static bottom caption box with timed, animated subtitles across all 11 scenes.

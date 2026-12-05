@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="app-version" content="{{APP_VERSION}}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🎭 Critic &amp; EDL · Delivery Pilot intro video</title>
+  <link rel="stylesheet" href="/assets/site.css?v={{APP_VERSION}}">
+  <style>
+    .stage-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 22px; }
+    .stage-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .stage-card.pre { border-top: 4px solid var(--accent); }
+    .stage-card.prod { border-top: 4px solid var(--bad); }
+    .stage-card.post { border-top: 4px solid var(--brand); }
+    .gap-box { background: rgba(248, 113, 113, 0.1); border: 1px solid rgba(248, 113, 113, 0.45); border-left: 4px solid var(--bad); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+    .gap-pill { display: inline-block; background: rgba(248, 113, 113, 0.18); color: var(--bad); border: 1px solid rgba(248, 113, 113, 0.5); border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 800; }
+    .ok-pill { display: inline-block; background: rgba(52, 211, 153, 0.15); color: var(--ok); border: 1px solid rgba(52, 211, 153, 0.4); border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 800; }
+    .edl-tc { font: 700 12px ui-monospace, monospace; color: var(--accent); white-space: nowrap; }
+  </style>
+</head>
+<body data-page="critic">
+  <div id="nav"></div>
+  <main>
+    <h1>🎭 Critic &amp; Edit Decision List (EDL)</h1>
+    <p class="lead">Production critic &amp; actionable EDL advice across <b>Pre-Production</b>, <b>Production</b>, and <b>Post-Production</b> — with every missing asset or unrecorded element flagged in <span style="color:var(--bad);font-weight:700">red</span>.</p>
+
+    <h2>1. Stage-by-Stage Critic &amp; Gaps</h2>
+    <div class="stage-cols">
+      <div class="stage-card pre">
+        <div class="toolbar" style="margin:0;justify-content:space-between">
+          <h3 style="margin:0">📐 Pre-Production</h3>
+          <span class="ok-pill">✓ 95% READY</span>
+        </div>
+        <p class="stat">Script v14, OKRs, storyboard, and HyperFrames timings are locked.</p>
+        <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.7">
+          <li>✅ <b>Script v14</b> locked with Delivery Pilots vision &amp; 2-path split.</li>
+          <li>✅ <b>11/11 Previs Stills</b> + <b>Kokoro MP3s</b> synced (`262s`).</li>
+          <li>✅ <b>EDL Advice:</b> Keep S2 tight (~40s) so viewers hit S3–S4 before drop-off.</li>
+        </ul>
+        <div class="gap-box">
+          <b>🔴 Pre-Prod Gap:</b> Lock exact screen-recording URLs (`gateway.deliverypilot.net`, Skool Classroom, GitHub) before filming.
+        </div>
+      </div>
+
+      <div class="stage-card prod">
+        <div class="toolbar" style="margin:0;justify-content:space-between">
+          <h3 style="margin:0">🎥 Production (Shoot)</h3>
+          <span class="gap-pill">🔴 GAPS OPEN</span>
+        </div>
+        <p class="stat">Phase 1 uses synthetic Kokoro VO + static presenter PNG. Final cut needs real shoots.</p>
+        <div class="gap-box">
+          <b>🔴 GAP 1 · Voiceover Needed (11/11):</b> Replace Kokoro <code>bm_daniel</code> with Rifat's real voiceover recorded in a quiet room.
+        </div>
+        <div class="gap-box">
+          <b>🔴 GAP 2 · A-Roll Needed (10/11):</b> Record face-cam A-roll for S1–S10 (especially full-frame S2 &amp; S7).
+        </div>
+        <div class="gap-box">
+          <b>🔴 GAP 3 · Real Captures &amp; Footage:</b> Screen-record GitHub 600+ repos (S2), Skool Business Agent courses (S5), Udemy/LinkedIn/HUD/<code>gateway.deliverypilot.net</code> (S6), UK meetups (S9), and dramatic change footage (S11).
+        </div>
+      </div>
+
+      <div class="stage-card post">
+        <div class="toolbar" style="margin:0;justify-content:space-between">
+          <h3 style="margin:0">✂️ Post-Production (Edit)</h3>
+          <span class="ok-pill">⚡ HYPERFRAMES v3</span>
+        </div>
+        <p class="stat">HyperFrames handles animated subtitles, lower-thirds, and SVG motion graphics.</p>
+        <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.7">
+          <li>✅ <b>Word-level Subtitles:</b> White + red active-word highlight with drop shadows.</li>
+          <li>✅ <b>Lower-Thirds:</b> Rifat + LinkedIn, <i>Delivery Pilot</i>, <i>Ikigai</i>, <i>Forward Deployed Engineer</i>.</li>
+          <li>⚠️ <b>EDL Advice:</b> Add subtle ambient music bed (−24 LUFS under VO) and punch-in 8% on key S1/S7 statements.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>2. Scene-by-Scene Edit Decision List (EDL)</h2>
+    <div class="card" style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>TC / Scene</th>
+            <th>Pre-Prod (Script &amp; Mood)</th>
+            <th>Prod Gaps (A-Roll / VO / Captures)</th>
+            <th>Post-Prod Cut &amp; Motion Advice</th>
+          </tr>
+        </thead>
+        <tbody id="edlRows">
+          <tr><td colspan="4" class="stat">Loading EDL from manifest…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <footer>Critic &amp; EDL generated from live <code>/previs/manifest.json</code> and <code>/video/scenes.json</code>.</footer>
+
+  <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
+  <script>
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fmt = (sec) => `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
+
+    const PROD_GAPS = {
+      S1: ['🔴 Own VO needed', '🔴 Face-cam A-roll'],
+      S2: ['🔴 Own VO needed', '🔴 Full face-cam A-roll', '🔴 GitHub 600+ repos screenshot', '🔴 Skool main page capture'],
+      S3: ['🔴 Own VO needed', '🔴 Face-cam PiP', '🔴 Pilot/resources B-roll clip'],
+      S4: ['🔴 Own VO needed', '🔴 Face-cam A-roll'],
+      S5: ['🔴 Own VO needed', '🔴 Face-cam PiP', '🔴 Skool Business Agent courses capture'],
+      S6: ['🔴 Own VO needed', '🔴 Face-cam PiP', '🔴 Udemy + LinkedIn + gateway.deliverypilot.net + HUD'],
+      S7: ['🔴 Own VO needed', '🔴 Full face-cam A-roll'],
+      S8: ['🔴 Own VO needed', '🔴 Face-cam PiP'],
+      S9: ['🔴 Own VO needed', '🔴 Face-cam PiP', '🔴 Onsite/Sunday cohort recording clip'],
+      S10: ['🔴 Own VO needed', '🔴 Face-cam PiP'],
+      S11: ['🔴 Own VO needed', '🔴 Dramatic change footage clip'],
+    };
+
+    Promise.all([
+      fetch('/previs/manifest.json').then(r => r.json()),
+      fetch('/video/scenes.json').then(r => r.json()).catch(() => ({ scenes: [] }))
+    ]).then(([mf, sc]) => {
+      const startMap = {};
+      (sc.scenes || []).forEach(x => { startMap[x.id.toUpperCase()] = x.start; });
+      document.getElementById('edlRows').innerHTML = (mf.frames || []).map(f => {
+        const gaps = (PROD_GAPS[f.id] || ['🔴 Own VO needed']).map(g => `<span class="gap-pill" style="margin:2px 4px 2px 0">${esc(g)}</span>`).join('');
+        const tc = startMap[f.id] != null ? fmt(startMap[f.id]) : f.time;
+        return `<tr>
+          <td><div class="edl-tc">${esc(tc)}</div><b><a href="/review">${esc(f.id)} · ${esc(f.name)}</a></b><div class="stat">${esc(f.framing || '')}</div></td>
+          <td><b>${esc(f.feel || '')}</b><div class="stat" style="margin-top:4px">${esc((f.vo || '').slice(0, 110))}…</div></td>
+          <td>${gaps}</td>
+          <td class="stat"><b>Motion:</b> ${esc(f.motion || '')}<br><b>Audio:</b> ${esc(f.audio || '')}<br><b>Cut:</b> Word-synced subtitles + lower-third</td>
+        </tr>`;
+      }).join('');
+    });
+  </script>
+</body>
+</html>

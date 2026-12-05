@@ -31,12 +31,13 @@
   <div id="nav"></div>
   <main>
     <h1>📝 Video Review Tool</h1>
-    <p class="lead">Watch the rendered HyperFrames v2 draft (<code>skool-intro-v2.mp4</code>), jump by scene, and leave timecoded feedback notes.</p>
+    <p class="lead">Watch the rendered HyperFrames v3 draft (<code>skool-intro-v3.mp4</code>), jump by scene, and leave timecoded feedback notes.</p>
 
     <div class="toolbar" style="margin:0 0 12px">
       <label class="stat">Render version
         <select id="vsel" style="width:auto;min-width:220px">
-          <option value="v2" data-src="/video/renders/skool-intro-v2.mp4">v2 · Animated subtitles + motion graphics (current)</option>
+          <option value="v3" data-src="/video/renders/skool-intro-v3.mp4">v3 · Word-highlighted subtitles + EDL feedback (current)</option>
+          <option value="v2" data-src="/video/renders/skool-intro-v2.mp4">v2 · Animated subtitles + motion graphics</option>
           <option value="v1" data-src="/video/renders/skool-intro-v1.mp4">v1 · Initial Kokoro + previs render</option>
         </select>
       </label>
@@ -45,7 +46,7 @@
 
     <div class="rev-grid">
       <div class="rev-left">
-        <video id="vid" controls preload="metadata" playsinline src="/video/renders/skool-intro-v2.mp4?v={{APP_VERSION}}"></video>
+        <video id="vid" controls preload="metadata" playsinline src="/video/renders/skool-intro-v3.mp4?v={{APP_VERSION}}"></video>
         <div class="toolbar" style="margin:0">
           <button class="btn" data-k="j">⏪ J −5s</button>
           <button class="btn primary" data-k="k">⏯ K / Space</button>
@@ -59,15 +60,15 @@
           <div style="font-weight:700" id="nowScene">Loading scenes…</div>
           <p class="stat" id="nowLine" style="margin:6px 0 0"></p>
         </div>
-        <div class="card" id="expectedCard" style="border-left:4px solid var(--accent)">
-          <div style="font-weight:700;margin-bottom:8px">🎯 Expected for This Scene (A-Roll, Voiceover &amp; B-Roll)</div>
+        <div class="card" id="expectedCard" style="border-left:4px solid var(--bad)">
+          <div style="font-weight:700;margin-bottom:8px">🎯 Expected for This Scene &amp; Production Gaps</div>
           <div class="grid cols-2" style="gap:10px">
-            <div style="background:#0d1426;border:1px solid var(--line);border-radius:10px;padding:10px">
-              <div class="stat" style="font-size:11px;text-transform:uppercase">🎙️ Expected Voiceover</div>
+            <div style="background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.45);border-radius:10px;padding:10px">
+              <div style="font-size:11px;text-transform:uppercase;color:var(--bad);font-weight:800">🔴 GAP · Voiceover Needed</div>
               <div id="expVo" style="font-size:13px;margin-top:4px"></div>
             </div>
-            <div style="background:#0d1426;border:1px solid var(--line);border-radius:10px;padding:10px">
-              <div class="stat" style="font-size:11px;text-transform:uppercase">🎥 A-Roll Needed (Face-Cam)</div>
+            <div id="expArollBox" style="background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.45);border-radius:10px;padding:10px">
+              <div id="expArollTitle" style="font-size:11px;text-transform:uppercase;color:var(--bad);font-weight:800">🔴 GAP · A-Roll Needed (Face-Cam)</div>
               <div id="expAroll" style="font-size:13px;margin-top:4px"></div>
             </div>
             <div style="background:#0d1426;border:1px solid var(--line);border-radius:10px;padding:10px">
@@ -238,11 +239,23 @@
       document.getElementById('nowScene').textContent = s.label || '';
       document.getElementById('nowLine').textContent = lines[id] || '';
       const words = (f.vo || '').trim().split(/\s+/).filter(Boolean).length;
-      document.getElementById('expVo').innerHTML = `<b>${words} words</b> (${esc(f.time || '')})<br><span class="stat">Draft: Kokoro <code>bm_daniel</code> · Final: your own voice</span>`;
+      document.getElementById('expVo').innerHTML = `<b style="color:var(--bad)">Own Voiceover Needed</b> · ${words} words (${esc(f.time || '')})<br><span class="stat">Currently Kokoro draft (<code>bm_daniel</code>)</span>`;
       const isEnd = /end card/i.test(f.framing || '');
-      document.getElementById('expAroll').innerHTML = isEnd
-        ? `<span class="pill blue">End Card</span><br><span class="stat">No face-cam A-roll needed (logo + Skool link)</span>`
-        : `<span class="pill gold">${esc(f.framing || 'Face cam')}</span><br><span class="stat">Own face-cam A-roll needed for final cut</span>`;
+      const aBox = document.getElementById('expArollBox');
+      const aTitle = document.getElementById('expArollTitle');
+      if (isEnd) {
+        aBox.style.background = '#0d1426';
+        aBox.style.borderColor = 'var(--line)';
+        aTitle.style.color = 'var(--ok)';
+        aTitle.textContent = '✓ A-Roll Not Required (End Card)';
+        document.getElementById('expAroll').innerHTML = `<span class="pill blue">End Card</span><br><span class="stat">Logo + Skool link only</span>`;
+      } else {
+        aBox.style.background = 'rgba(248,113,113,0.08)';
+        aBox.style.borderColor = 'rgba(248,113,113,0.45)';
+        aTitle.style.color = 'var(--bad)';
+        aTitle.textContent = '🔴 GAP · A-Roll Needed (Face-Cam)';
+        document.getElementById('expAroll').innerHTML = `<span class="pill" style="background:rgba(248,113,113,0.2);color:var(--bad)">${esc(f.framing || 'Face cam')}</span> <b style="color:var(--bad)">Face-cam shot missing</b><br><span class="stat">Record real presenter A-roll</span>`;
+      }
       document.getElementById('expBroll').innerHTML = `${esc(f.visual || '—')}<br><span class="stat">Previs asset: <code>${esc(f.image || 'none')}</code></span>`;
       document.getElementById('expFeel').innerHTML = `<b>${esc(f.feel || '—')}</b><br><span class="stat">Audio: ${esc(f.audio || '—')}</span>`;
       if (!editingId && document.activeElement !== document.getElementById('txt')) {

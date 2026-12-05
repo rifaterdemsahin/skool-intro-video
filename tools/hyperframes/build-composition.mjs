@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Build public/video/index.html (HyperFrames v2 composition) from public/previs/manifest.json
-// Implements animated subtitles (no static bottom box), lower-thirds, and scene-specific
-// animated SVG/HTML graphics (J-curve, Ikigai, Build-Fix-Adapt, HUD, Skool/Gateway cards, etc.).
+// Build public/video/index.html (HyperFrames v3 composition) from public/previs/manifest.json
+// Implements word-level red+white animated subtitles with drop shadows, voice-timed overlays,
+// emojis, company logos, GitHub repos card, UNKNOWN > KNOWN, Autocratic vs Pilots, etc.
 import { readFile, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
@@ -36,150 +36,171 @@ function probeDuration(mp3Path) {
   return Number.parseFloat(out) || 10;
 }
 
-// Split VO text into timed subtitle chunks (8-12 words each) proportional to word count.
+// Split VO text into timed subtitle chunks with per-word timing for white/red karaoke highlight.
 function buildSubtitles(vo, start, audioDur) {
   const words = String(vo || '').trim().split(/\s+/).filter(Boolean);
   if (!words.length) return [];
   const chunks = [];
-  const size = 10;
+  const size = 9;
   for (let i = 0; i < words.length; i += size) {
-    chunks.push(words.slice(i, i + size).join(' '));
+    chunks.push(words.slice(i, i + size));
   }
   const totalWords = words.length;
   let cur = start;
-  return chunks.map((text, idx) => {
-    const wc = text.split(/\s+/).length;
+  return chunks.map((wordList, idx) => {
+    const wc = wordList.length;
     const dur = Math.max(0.8, Number(((wc / totalWords) * audioDur).toFixed(2)));
-    const item = { idx, text, start: Number(cur.toFixed(2)), dur };
+    const wDur = dur / wc;
+    const timedWords = wordList.map((w, wi) => ({
+      wi,
+      word: w,
+      at: Number((cur + wi * wDur).toFixed(2)),
+      wDur: Number(Math.max(0.12, wDur).toFixed(2)),
+    }));
+    const item = { idx, words: timedWords, start: Number(cur.toFixed(2)), dur };
     cur += dur;
     return item;
   });
 }
 
-// Scene-specific animated visual overlays & lower thirds
+// Scene-specific timed visual overlays (each .timed-el has data-at relative to scene start)
 function sceneOverlayHTML(s) {
   switch (s.id) {
     case 'S1':
       return `
-        <div class="card-stack" data-anim="stagger">
-          <div class="anim-item step-pill">1 · Make Money with AI</div>
-          <div class="anim-item step-pill">2 · Save Money &amp; Time</div>
-          <div class="anim-item step-pill">3 · Build a Customer Base</div>
-          <div class="anim-item step-pill">4 · Get Recognised for AI Skills</div>
+        <div class="card-stack">
+          <div class="timed-el step-pill" data-at="4.2">💰 1 · Make Money with AI</div>
+          <div class="timed-el step-pill" data-at="5.4">🛟 2 · Save Money &amp; Time</div>
+          <div class="timed-el step-pill" data-at="6.5">👥 3 · Build a Customer Base</div>
+          <div class="timed-el step-pill" data-at="7.8">🏆 4 · Get Recognised for AI Skills</div>
         </div>`;
     case 'S2':
       return `
-        <div class="lower-third anim-item">
-          <div class="lt-name">Rifat Erdem Sahin · Founder, Delivery Pilot</div>
-          <div class="lt-sub">linkedin.com/in/rifaterdemsahin · 600+ GitHub Repos · Cambridge, UK</div>
+        <div class="lower-third timed-el" data-at="0.8">
+          <div class="lt-name">👨‍💻 Rifat Erdem Sahin · Founder, Delivery Pilot</div>
+          <div class="lt-sub">🔗 linkedin.com/in/rifaterdemsahin · 🐙 600+ GitHub Repos · 📍 Cambridge, UK</div>
         </div>
-        <div class="card-stack" data-anim="stagger">
-          <div class="anim-item info-card"><b>🖥️ Delivery Pilot Community</b><span>skool.com/delivery-pilot-8938 · Classroom &amp; Digital Board</span></div>
-          <div class="anim-item bfa-row">
+        <div class="card-stack">
+          <div class="timed-el info-card" data-at="4.0"><b>🏫 Delivery Pilot Community &amp; Classroom</b><span>skool.com/delivery-pilot-8938 · Live Digital Board Feedback</span></div>
+          <div class="timed-el bfa-row" data-at="8.5">
             <span class="bfa-box">🔨 BUILD</span><span class="bfa-arr">→</span>
             <span class="bfa-box">🔧 FIX</span><span class="bfa-arr">→</span>
             <span class="bfa-box">🔄 ADAPT</span>
           </div>
-          <div class="anim-item info-card"><b>🌉 Closing the Skills Gap</b><span>Newcomers → Confident AI Builders</span></div>
+          <div class="timed-el logos-row" data-at="17.5">
+            <span class="logo-chip">🪟 Microsoft</span>
+            <span class="logo-chip">🔵 IBM</span>
+            <span class="logo-chip">🟣 Accenture</span>
+            <span class="logo-chip">🌐 Capgemini</span>
+            <span class="logo-chip">🏦 Goldman Sachs</span>
+          </div>
+          <div class="timed-el gh-card" data-at="23.0">
+            <div class="gh-head">🐙 github.com/rifaterdemsahin <span>600+ Repositories</span></div>
+            <div class="gh-bars"><span>TypeScript</span><span>Python</span><span>AI Agents</span><span>HyperFrames</span></div>
+          </div>
+          <div class="timed-el info-card" data-at="29.0"><b>🌉 Skills Gap → Transformation</b><span>Newcomers → Confident Self-Learning AI Builders</span></div>
         </div>`;
     case 'S3':
       return `
-        <div class="lower-third anim-item">
-          <div class="lt-name">DELIVERY PILOT</div>
-          <div class="lt-sub">Integration = putting code together · Delivery = creating meaningful value</div>
+        <div class="lower-third timed-el" data-at="4.0">
+          <div class="lt-name">✈️ DELIVERY PILOT</div>
+          <div class="lt-sub">🧩 Integration = putting code together · 🚀 Delivery = creating meaningful value</div>
         </div>
-        <div class="card-stack" data-anim="stagger">
-          <div class="anim-item svg-card">
+        <div class="card-stack">
+          <div class="timed-el svg-card" data-at="1.5">
             <div class="mini-title">📈 More Jobs · The AI J-Curve</div>
-            <svg viewBox="0 0 360 110" class="jcurve">
-              <path d="M 15 65 Q 75 98 135 80 T 340 16" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
-              <circle cx="340" cy="16" r="7" fill="#f59e0b"/>
+            <svg viewBox="0 0 360 95" class="jcurve">
+              <path d="M 15 58 Q 75 88 135 72 T 340 14" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="340" cy="14" r="7" fill="#f59e0b"/>
             </svg>
           </div>
-          <div class="anim-item formula-box">UNKNOWN <span>→</span> KNOWN <small>New Resources &amp; Abundance</small></div>
-          <div class="anim-item info-card"><b>✈️ Courage &amp; Freedom</b><span>More Pilots = Less Autocratic Order · GitHub &amp; Web Pages Built</span></div>
+          <div class="timed-el formula-box" data-at="7.5">UNKNOWN <span>&gt;</span> KNOWN <small>✈️ Pilots Bring Vast Resources → Abundance</small></div>
+          <div class="timed-el two-col" data-at="12.5">
+            <div class="col-box"><b>👑 Autocratic Order</b><span>Centralised control, fewer choices</span></div>
+            <div class="col-box accent"><b>✈️ Pilots Creating Freedom</b><span>More pilots = shared abundance</span></div>
+          </div>
+          <div class="timed-el info-card" data-at="16.5"><b>🧠 Self-Learning → 🤝 Helping Others</b><span>Share GitHub &amp; web pages built to motivate the community</span></div>
         </div>`;
     case 'S4':
       return `
-        <div class="lower-third anim-item">
-          <div class="lt-name">IKIGAI</div>
-          <div class="lt-sub">What you love × What you're good at × What the world needs × What pays</div>
+        <div class="lower-third timed-el" data-at="6.0">
+          <div class="lt-name">🎯 IKIGAI</div>
+          <div class="lt-sub">❤️ What you love × 💪 Skill × 🌍 World needs × 💰 What pays</div>
         </div>
-        <div class="card-stack" data-anim="stagger">
-          <div class="anim-item two-col">
-            <div class="col-box"><b>Employee</b><span>1 Customer (Your Employer)</span></div>
-            <div class="col-box accent"><b>1-Person Company</b><span>Multiple Customers</span></div>
+        <div class="card-stack">
+          <div class="timed-el two-col" data-at="1.0">
+            <div class="col-box"><b>👔 Employee</b><span>1 Customer (Your Employer)</span></div>
+            <div class="col-box accent"><b>🏢 1-Person Company</b><span>Multiple Customers · Same Roadmap</span></div>
           </div>
-          <div class="anim-item svg-card" style="display:flex;align-items:center;gap:18px">
+          <div class="timed-el svg-card" data-at="7.0" style="display:flex;align-items:center;gap:18px">
             <svg viewBox="0 0 120 120" width="92" height="92">
               <circle cx="60" cy="36" r="24" fill="rgba(245,158,11,0.32)" stroke="#f59e0b" stroke-width="2"/>
               <circle cx="60" cy="84" r="24" fill="rgba(56,189,248,0.32)" stroke="#38bdf8" stroke-width="2"/>
               <circle cx="36" cy="60" r="24" fill="rgba(52,211,153,0.32)" stroke="#34d399" stroke-width="2"/>
               <circle cx="84" cy="60" r="24" fill="rgba(248,113,113,0.32)" stroke="#f87171" stroke-width="2"/>
             </svg>
-            <div><b>AI Makes Ikigai Easier</b><div class="muted-sm">Find your own path without pressure</div></div>
+            <div><b>✨ AI Makes Reaching Ikigai Easier</b><div class="muted-sm">Find your own path without pressure</div></div>
           </div>
         </div>`;
     case 'S5':
       return `
-        <div class="card-stack" data-anim="stagger">
-          <div class="anim-item step-pill">🛡️ Secure Your Bots</div>
-          <div class="anim-item step-pill">🔄 Adapt Over Time</div>
-          <div class="anim-item step-pill">🎯 Train to Market &amp; Sell</div>
-          <div class="anim-item thumb-card">
+        <div class="card-stack">
+          <div class="timed-el step-pill" data-at="1.0">🛡️ Secure · 🔄 Adapt · 🎯 Train Your Bots</div>
+          <div class="timed-el info-card" data-at="7.5"><b>🧭 Different Pilots, Different Ways of Working</b><span>Not just for business owners — for every AI builder</span></div>
+          <div class="timed-el thumb-card" data-at="14.0">
             <img src="assets/images/S8-classroom.jpg" alt="Skool Business Agent Courses"/>
-            <div><b>Skool Business Agent Courses</b><span>Classroom modules for builders &amp; owners</span></div>
+            <div><b>🎓 Skool Business Agent Courses</b><span>Classroom modules to manage, market &amp; sell</span></div>
           </div>
         </div>`;
     case 'S6':
       return `
-        <div class="lower-third anim-item">
-          <div class="lt-name">FORWARD DEPLOYED ENGINEER</div>
-          <div class="lt-sub">Embedded AI engineer closing enterprise deals · gateway.deliverypilot.net</div>
+        <div class="lower-third timed-el" data-at="5.0">
+          <div class="lt-name">🚀 FORWARD DEPLOYED ENGINEER</div>
+          <div class="lt-sub">Embedded AI builder closing enterprise deals · 🌐 gateway.deliverypilot.net</div>
         </div>
-        <div class="card-stack" data-anim="stagger">
-          <div class="anim-item info-card"><b>🎓 Ultimate IT Contractor (Udemy) + LinkedIn</b><span>30,000+ Network · Top 1% · 40+ Contracts Delivered</span></div>
-          <div class="anim-item two-col">
-            <div class="col-box"><b>📞 Recruiter Calls</b><span>Enterprise pipeline B-roll</span></div>
-            <div class="col-box accent"><b>🥽 Live Overlay HUD</b><span>Real-time call practice</span></div>
+        <div class="card-stack">
+          <div class="timed-el info-card" data-at="1.5"><b>🎓 Ultimate IT Contractor (Udemy) + 🔗 LinkedIn</b><span>30,000+ Network · Top 1% · 40+ Contracts Delivered</span></div>
+          <div class="timed-el two-col" data-at="8.0">
+            <div class="col-box"><b>📞 Recruiter Calls B-Roll</b><span>Enterprise interview pipeline</span></div>
+            <div class="col-box accent"><b>🥽 Live Overlay HUD</b><span>Heads-up display to practice live</span></div>
           </div>
-          <div class="anim-item step-pill">🌐 gateway.deliverypilot.net · Humans + Agents</div>
+          <div class="timed-el step-pill" data-at="15.0">🌐 gateway.deliverypilot.net · 🤖 Humans + Agents</div>
         </div>`;
     case 'S7':
       return `
-        <div class="card-stack" data-anim="stagger">
-          <div class="anim-item info-card"><b>🤝 Real Community, Zero Hype</b><span>Long-term friends learning together</span></div>
-          <div class="anim-item step-pill">✕ No Hard Sales · No $10,000/month Promise</div>
+        <div class="card-stack">
+          <div class="timed-el info-card" data-at="1.0"><b>🤝 Real Community, Zero Hype</b><span>Long-term friends growing together</span></div>
+          <div class="timed-el step-pill" data-at="4.5">📝 Note: No Hard Sales · No $10,000/month Promise</div>
         </div>`;
     case 'S8':
       return `
-        <div class="card-stack" data-anim="stagger">
-          <div class="anim-item two-col">
+        <div class="card-stack">
+          <div class="timed-el two-col" data-at="1.0">
             <div class="col-box"><b>🧩 No-Code Basics</b><span>Fast automation foundations</span></div>
             <div class="col-box accent"><b>💻 Coded Versions</b><span>Own &amp; fix your stack</span></div>
           </div>
-          <div class="anim-item step-pill">🔓 No Single-Vendor Dependence</div>
+          <div class="timed-el step-pill" data-at="4.5">🔓 No Single-Vendor Dependence</div>
         </div>`;
     case 'S9':
       return `
-        <div class="card-stack" data-anim="stagger">
-          <div class="anim-item step-pill">📍 Cambridge · London · Reading · Oxford</div>
-          <div class="anim-item info-card"><b>🔴 REC · Onsite &amp; Sunday Cohorts Recorded</b><span>Watch anytime in the community</span></div>
-          <div class="anim-item info-card"><b>📝 Active Community Feed</b><span>Complete assignments · Comment · Post &amp; show your work</span></div>
+        <div class="card-stack">
+          <div class="timed-el step-pill" data-at="1.0">📍 Cambridge · London · Reading · Oxford</div>
+          <div class="timed-el info-card" data-at="5.0"><b>🔴 REC · Onsite &amp; Sunday Cohorts Recorded</b><span>Watch anytime in the community</span></div>
+          <div class="timed-el info-card" data-at="9.5"><b>📝 Active Community Feed</b><span>Complete assignments · Comment · Post &amp; show your work</span></div>
         </div>`;
     case 'S10':
       return `
-        <div class="card-stack" data-anim="stagger">
-          <div class="anim-item step-pill">🎮 Real-Time Strategy · Trade Knowledge</div>
-          <div class="anim-item step-pill">📅 Sunday Live Cohorts (Recorded)</div>
-          <div class="anim-item step-pill">🎓 Free Courses for All Students</div>
+        <div class="card-stack">
+          <div class="timed-el step-pill" data-at="1.0">🎮 Real-Time Strategy · Trade Knowledge</div>
+          <div class="timed-el step-pill" data-at="4.5">📅 Sunday Live Cohorts (Recorded)</div>
+          <div class="timed-el step-pill" data-at="8.0">🎓 Free Courses for All Students</div>
         </div>`;
     case 'S11':
       return `
-        <div class="card-stack" data-anim="stagger">
-          <div class="anim-item step-pill">⚠️ Not a $10,000/month Get-Rich-Fast Offer</div>
-          <div class="anim-item info-card"><b>🌊 Dramatic Change Is Here</b><span>We accept reality &amp; grow together</span></div>
-          <div class="anim-item cta-box">🎓 Students Always Free · skool.com/delivery-pilot-8938</div>
+        <div class="card-stack">
+          <div class="timed-el step-pill" data-at="1.0">📝 Note: Not a $10,000/month Get-Rich-Fast Offer</div>
+          <div class="timed-el info-card" data-at="6.0"><b>🌊 Dramatic Change Footage · Reality Check</b><span>We accept the change &amp; grow together</span></div>
+          <div class="timed-el cta-box" data-at="11.0">🎓 Students Always Free · skool.com/delivery-pilot-8938</div>
         </div>`;
     default:
       return '';
@@ -217,9 +238,12 @@ const sceneSections = timelineScenes.map((s, idx) => {
   const presenterHtml = showPresenter
     ? `<div class="presenter"><img src="assets/images/presenter-1.png" alt="Presenter" /></div>`
     : '';
-  const subsHtml = s.subs
-    .map((sub) => `<div id="${s.sid}-sub-${sub.idx}" class="sub-line">${esc(sub.text)}</div>`)
-    .join('\n          ');
+  const subsHtml = s.subs.map((sub) => {
+    const wordsHtml = sub.words
+      .map((w) => `<span id="${s.sid}-sub-${sub.idx}-w-${w.wi}" class="sub-w">${esc(w.word)}</span>`)
+      .join(' ');
+    return `<div id="${s.sid}-sub-${sub.idx}" class="sub-line">${wordsHtml}</div>`;
+  }).join('\n          ');
   return `      <section id="${s.sid}" class="scene clip" data-start="${s.start}" data-duration="${s.dur}" data-track-index="0" style="z-index:${10 + idx}">
         <div class="scene-inner">
           <div class="bg-wrap"><img class="bg-img" src="${esc(s.img)}" alt="${esc(s.id)}" /><div class="bg-scrim"></div></div>
@@ -245,16 +269,29 @@ const audioTags = timelineScenes.map((s) =>
 ).join('\n');
 
 const tweenLines = timelineScenes.map((s) => {
-  const subTweens = s.subs.map((sub) => `
-        tl.fromTo("#${s.sid}-sub-${sub.idx}", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, ${sub.start});
-        tl.to("#${s.sid}-sub-${sub.idx}", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, ${(sub.start + sub.dur - 0.18).toFixed(2)});`).join('');
+  // Timed overlay elements
+  const overlayHtml = sceneOverlayHTML(s);
+  const atMatches = [...overlayHtml.matchAll(/class="([^"]*timed-el[^"]*)"[^>]*data-at="([\d.]+)"/g)];
+  // We animate all .timed-el children by selector nth-of-type or assign ids? Let's use data-at via GSAP on DOM query in script!
+  const subTweens = s.subs.map((sub) => {
+    const wordTweens = sub.words.map((w) =>
+      `        tl.to("#${s.sid}-sub-${sub.idx}-w-${w.wi}", { color: "#ff3b3b", scale: 1.08, duration: 0.08, ease: "power1.out" }, ${w.at});`
+    ).join('\n');
+    return `
+        tl.fromTo("#${s.sid}-sub-${sub.idx}", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, ${sub.start});
+${wordTweens}
+        tl.to("#${s.sid}-sub-${sub.idx}", { opacity: 0, y: -6, duration: 0.16, ease: "power2.in" }, ${(sub.start + sub.dur - 0.16).toFixed(2)});`;
+  }).join('');
 
   return `
         // ${s.id}: ${s.start}s -> ${(s.start + s.dur).toFixed(2)}s
         tl.fromTo("#${s.sid} .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, ${s.start});
         tl.fromTo("#${s.sid} .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, ${(s.start + 0.1).toFixed(2)});
         tl.fromTo("#${s.sid} .bg-img", { scale: 1.0 }, { scale: 1.08, duration: ${s.dur}, ease: "none" }, ${s.start});
-        tl.fromTo("#${s.sid} .anim-item", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.55, ease: "power3.out" }, ${(s.start + 0.35).toFixed(2)});${subTweens}
+        document.querySelectorAll("#${s.sid} .timed-el").forEach((el) => {
+          const at = ${s.start} + parseFloat(el.dataset.at || "0.4");
+          tl.fromTo(el, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, at);
+        });${subTweens}
         tl.to("#${s.sid} .scene-inner", { opacity: 0, duration: 0.35, ease: "power2.in" }, ${(s.start + s.dur - 0.35).toFixed(2)});`;
 }).join('\n');
 
@@ -267,21 +304,11 @@ const indexHtml = `<!doctype html>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
       :root {
-        --bg: #0b1020;
-        --panel: #101a33;
-        --line: #22304f;
-        --ink: #e7ecf7;
-        --muted: #9aa6c4;
-        --brand: #f59e0b;
-        --accent: #38bdf8;
-        --ok: #34d399;
+        --bg: #0b1020; --panel: #101a33; --line: #22304f;
+        --ink: #e7ecf7; --muted: #9aa6c4; --brand: #f59e0b; --accent: #38bdf8;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body {
-        width: 1920px; height: 1080px; overflow: hidden;
-        background: var(--bg); color: var(--ink);
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
       #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
       .scene { position: absolute; inset: 0; width: 1920px; height: 1080px; }
       .scene-inner { position: relative; width: 100%; height: 100%; }
@@ -300,89 +327,77 @@ const indexHtml = `<!doctype html>
         background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
         padding: 5px 15px; border-radius: 999px;
       }
-      .headline { position: absolute; left: 96px; right: 96px; top: 144px; height: 110px; display: flex; align-items: center; }
-      .headline h2 { font-size: 46px; line-height: 1.15; font-weight: 800; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,0.6); }
+      .headline { position: absolute; left: 96px; right: 96px; top: 144px; height: 104px; display: flex; align-items: center; }
+      .headline h2 { font-size: 44px; line-height: 1.15; font-weight: 800; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,0.6); }
       .presenter {
-        position: absolute; left: 96px; top: 278px; width: 360px; height: 480px;
+        position: absolute; left: 96px; top: 270px; width: 350px; height: 465px;
         border-radius: 20px; overflow: hidden; border: 3px solid var(--brand);
         background: #0d1426; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
       }
       .presenter img { width: 100%; height: 100%; object-fit: cover; display: block; }
-      .overlay-zone {
-        position: absolute; left: 500px; right: 96px; top: 278px; bottom: 180px;
-        display: flex; flex-direction: column; justify-content: flex-start; gap: 16px;
-      }
-      .card-stack { display: flex; flex-direction: column; gap: 14px; }
+      .overlay-zone { position: absolute; left: 486px; right: 96px; top: 270px; bottom: 180px; display: flex; flex-direction: column; gap: 10px; }
+      .card-stack { display: flex; flex-direction: column; gap: 10px; }
       .step-pill {
-        background: rgba(16, 26, 51, 0.9); border: 1px solid var(--accent);
-        border-left: 6px solid var(--brand); border-radius: 14px;
-        padding: 16px 24px; font-size: 28px; font-weight: 700; color: #fff;
+        background: rgba(16, 26, 51, 0.92); border: 1px solid var(--accent); border-left: 6px solid var(--brand);
+        border-radius: 14px; padding: 12px 20px; font-size: 24px; font-weight: 700; color: #fff;
         box-shadow: 0 12px 30px rgba(0,0,0,0.4);
       }
       .info-card {
-        background: rgba(16, 26, 51, 0.9); border: 1px solid var(--line);
-        border-radius: 16px; padding: 16px 24px; display: flex; flex-direction: column; gap: 4px;
-      }
-      .info-card b { font-size: 26px; color: var(--brand); }
-      .info-card span { font-size: 22px; color: var(--ink); }
-      .bfa-row { display: flex; align-items: center; gap: 14px; }
-      .bfa-box {
-        flex: 1; text-align: center; background: rgba(16, 26, 51, 0.92);
-        border: 2px solid var(--accent); border-radius: 14px; padding: 16px; font-size: 26px; font-weight: 800;
-      }
-      .bfa-arr { font-size: 30px; color: var(--brand); font-weight: 800; }
-      .svg-card {
         background: rgba(16, 26, 51, 0.92); border: 1px solid var(--line);
-        border-radius: 16px; padding: 14px 22px;
+        border-radius: 14px; padding: 11px 18px; display: flex; flex-direction: column; gap: 2px;
       }
-      .mini-title { font-size: 22px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
-      .jcurve { width: 100%; height: 96px; }
+      .info-card b { font-size: 22px; color: var(--brand); }
+      .info-card span { font-size: 18px; color: var(--ink); }
+      .bfa-row { display: flex; align-items: center; gap: 10px; }
+      .bfa-box { flex: 1; text-align: center; background: rgba(16, 26, 51, 0.92); border: 2px solid var(--accent); border-radius: 12px; padding: 10px; font-size: 22px; font-weight: 800; }
+      .bfa-arr { font-size: 24px; color: var(--brand); font-weight: 800; }
+      .logos-row { display: flex; gap: 8px; flex-wrap: wrap; }
+      .logo-chip { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; padding: 7px 14px; font-size: 18px; font-weight: 700; color: #fff; }
+      .gh-card { background: #0d1117; border: 1px solid #30363d; border-radius: 14px; padding: 10px 18px; }
+      .gh-head { font-size: 20px; font-weight: 800; color: #58a6ff; display: flex; justify-content: space-between; }
+      .gh-head span { color: var(--brand); }
+      .gh-bars { display: flex; gap: 8px; margin-top: 6px; }
+      .gh-bars span { background: #161b22; border: 1px solid #30363d; border-radius: 999px; padding: 3px 10px; font-size: 15px; color: #c9d1d9; }
+      .svg-card { background: rgba(16, 26, 51, 0.92); border: 1px solid var(--line); border-radius: 14px; padding: 12px 20px; }
+      .mini-title { font-size: 21px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+      .jcurve { width: 100%; height: 82px; }
       .formula-box {
-        background: rgba(16, 26, 51, 0.92); border: 2px solid var(--brand);
-        border-radius: 16px; padding: 16px 24px; font-size: 34px; font-weight: 800; color: #fff;
-        display: flex; align-items: center; gap: 16px;
+        background: rgba(16, 26, 51, 0.94); border: 2px solid var(--brand);
+        border-radius: 14px; padding: 14px 22px; font-size: 32px; font-weight: 800; color: #fff;
+        display: flex; align-items: center; gap: 14px;
       }
       .formula-box span { color: var(--brand); }
-      .formula-box small { margin-left: auto; font-size: 20px; color: var(--accent); font-weight: 600; }
-      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-      .col-box {
-        background: rgba(16, 26, 51, 0.92); border: 1px solid var(--line);
-        border-radius: 14px; padding: 16px 20px; display: flex; flex-direction: column; gap: 4px;
-      }
+      .formula-box small { margin-left: auto; font-size: 19px; color: var(--accent); font-weight: 600; }
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .col-box { background: rgba(16, 26, 51, 0.92); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; display: flex; flex-direction: column; gap: 4px; }
       .col-box.accent { border-color: var(--accent); }
-      .col-box b { font-size: 24px; color: var(--brand); }
-      .col-box span { font-size: 20px; color: var(--ink); }
-      .muted-sm { font-size: 20px; color: var(--muted); margin-top: 4px; }
-      .thumb-card {
-        display: flex; align-items: center; gap: 18px;
-        background: rgba(16, 26, 51, 0.92); border: 1px solid var(--line); border-radius: 16px; padding: 12px 18px;
-      }
-      .thumb-card img { width: 180px; height: 102px; object-fit: cover; border-radius: 10px; }
-      .thumb-card b { display: block; font-size: 24px; color: var(--brand); }
-      .thumb-card span { font-size: 20px; color: var(--ink); }
-      .cta-box {
-        background: var(--brand); color: #111; border-radius: 16px;
-        padding: 18px 26px; font-size: 30px; font-weight: 800; text-align: center;
-      }
+      .col-box b { font-size: 22px; color: var(--brand); }
+      .col-box span { font-size: 19px; color: var(--ink); }
+      .muted-sm { font-size: 19px; color: var(--muted); margin-top: 4px; }
+      .thumb-card { display: flex; align-items: center; gap: 16px; background: rgba(16, 26, 51, 0.92); border: 1px solid var(--line); border-radius: 14px; padding: 10px 16px; }
+      .thumb-card img { width: 165px; height: 94px; object-fit: cover; border-radius: 10px; }
+      .thumb-card b { display: block; font-size: 22px; color: var(--brand); }
+      .thumb-card span { font-size: 19px; color: var(--ink); }
+      .cta-box { background: var(--brand); color: #111; border-radius: 14px; padding: 16px 24px; font-size: 28px; font-weight: 800; text-align: center; }
       .lower-third {
-        position: absolute; left: 96px; bottom: 188px;
-        background: rgba(11, 18, 36, 0.94); border-left: 6px solid var(--brand);
-        border: 1px solid var(--line); border-left-width: 6px;
-        border-radius: 12px; padding: 12px 22px; max-width: 960px;
+        position: absolute; left: -390px; top: 482px; width: 350px;
+        background: rgba(11, 18, 36, 0.95); border: 1px solid var(--line); border-left: 6px solid var(--brand);
+        border-radius: 12px; padding: 10px 14px; z-index: 20;
       }
-      .lt-name { font-size: 24px; font-weight: 800; color: #fff; }
-      .lt-sub { font-size: 18px; color: var(--accent); margin-top: 2px; }
+      .lt-name { font-size: 18px; font-weight: 800; color: #fff; line-height: 1.2; }
+      .lt-sub { font-size: 14px; color: var(--accent); margin-top: 4px; line-height: 1.25; }
       .subtitles-zone {
-        position: absolute; left: 160px; right: 160px; bottom: 56px; height: 96px;
-        display: flex; align-items: center; justify-content: center; pointer-events: none;
+        position: absolute; left: 140px; right: 140px; bottom: 52px; height: 104px;
+        display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 30;
       }
       .sub-line {
         position: absolute; opacity: 0;
-        background: rgba(7, 11, 22, 0.92); border: 1px solid rgba(245, 158, 11, 0.45);
-        border-radius: 14px; padding: 14px 32px;
-        font-size: 32px; font-weight: 700; color: #ffffff; text-align: center;
-        box-shadow: 0 12px 32px rgba(0,0,0,0.65);
+        background: rgba(5, 8, 18, 0.78); border-radius: 12px; padding: 12px 28px;
+        font-size: 34px; font-weight: 800; color: #ffffff; text-align: center;
+        text-shadow: 0 3px 12px rgba(0, 0, 0, 0.95), 0 0 22px rgba(0, 0, 0, 0.85);
+        box-shadow: 0 10px 28px rgba(0,0,0,0.65);
       }
+      .sub-w { display: inline-block; color: #ffffff; transition: none; }
     </style>
   </head>
   <body>
@@ -414,4 +429,4 @@ await writeFile(
   join(ROOT, 'public/video/scenes.json'),
   JSON.stringify({ totalDuration, scenes: timelineScenes.map(s => ({ id: s.sid, start: s.start, label: `${s.id} · ${s.name}` })) }, null, 2)
 );
-console.log(`Built public/video/index.html v2 (${timelineScenes.length} scenes, totalDuration=${totalDuration}s)`);
+console.log(`Built public/video/index.html v3 (${timelineScenes.length} scenes, totalDuration=${totalDuration}s)`);
