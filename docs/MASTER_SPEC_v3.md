@@ -96,7 +96,7 @@ A video passes only when all are true:
 
 ## 9. Changelog
 
-- **v3.2.0 (app):** start board, prerequisites, feedback notes and bulk copy, OKRs with feedback checkmarks, script v3, version shown in menu. See `CHANGELOG.md`.
+- **v3.2.0 (app):** start board, prerequisites, feedback notes and bulk copy, OKRs with feedback checkmarks, script v3, version shown in menu. See `docs/CHANGELOG.md`.
 - **v3.1:** two paths (Delivery Pilot, Forward Deployed Engineer), own face and voice, landscape 1920×1080, teleprompter, per-path cuts, classroom, Eventbrite onsite training, mission and vision, onsite cities (Cambridge, London, Reading, Oxford) with community members as partners.
 - **v3:** pivot to the Skool intro video. Removed the Cloudflare Worker, journey, push and permissions pages. Added script workshop, storyboard, sample videos, the skill folder, and Fly.io deployment.
 - **v2:** chart-paper hybrid explainer spec (see reference copy).

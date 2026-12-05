@@ -69,7 +69,7 @@ Full steps, including making the sample frames and web copies, are in [`skills/s
 
 ## 📝 Status
 
-Version **3.2.0** (see [CHANGELOG.md](CHANGELOG.md)). 
+Version **3.2.0** (see [CHANGELOG.md](docs/CHANGELOG.md)). 
 
 
 Script, storyboard, samples and deploy are in place. Voiceover and the automated render are planned (see SETUP §4 and MASTER_SPEC_v3 §4). The video is not yet rendered.
