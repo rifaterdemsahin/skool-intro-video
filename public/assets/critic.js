@@ -32,10 +32,14 @@
     const pageKey = document.body.dataset.page || 'index';
     let idx = Math.max(0, PAGES.findIndex((p) => p.key === pageKey));
 
-    const strip = document.createElement('section');
+    const strip = document.createElement('details');
     strip.id = 'criticPageStrip';
-    strip.style.cssText = 'margin-top:24px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:14px 16px;';
-    main.appendChild(strip);
+    strip.open = localStorage.getItem('dp-critic-strip-open') === '1';
+    strip.style.cssText = 'margin-bottom:16px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:10px 16px;';
+    strip.addEventListener('toggle', () => {
+      localStorage.setItem('dp-critic-strip-open', strip.open ? '1' : '0');
+    });
+    main.prepend(strip);
 
     function render() {
       const p = PAGES[idx];
@@ -46,23 +50,27 @@
         : `<div style="margin-top:6px;color:var(--ok);font-size:13px"><b>✓ No blocking gaps</b></div>`;
 
       strip.innerHTML = `
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-            <span style="font-weight:800;font-size:14px">🎭 Critic Slide (${idx + 1}/${PAGES.length}):</span>
-            <a href="${p.href}" style="font-weight:700;text-decoration:none">${p.title}</a>
-            <span style="background:${color};color:#111;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800">${p.score}/100 · ${p.readiness}</span>
+        <summary style="list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="font-weight:800;font-size:13px">🎭 Readiness (${idx + 1}/${PAGES.length}):</span>
+            <a href="${p.href}" style="font-weight:700;text-decoration:none;font-size:13px">${p.title}</a>
+            <span style="background:${color};color:#111;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800">${p.score}/100 · ${p.readiness}</span>
+            ${hasGaps ? `<span style="background:rgba(248,113,113,0.18);color:var(--bad);border:1px solid rgba(248,113,113,0.5);border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800">🔴 ${p.gaps.length} gap(s)</span>` : ''}
           </div>
           <div style="display:flex;gap:6px;align-items:center">
-            <button type="button" class="btn" id="csPrev" style="padding:4px 10px;font-size:12px">◀ Prev</button>
-            <button type="button" class="btn" id="csNext" style="padding:4px 10px;font-size:12px">Next ▶</button>
-            <a class="btn primary" href="/critic" style="padding:4px 10px;font-size:12px;text-decoration:none">Full Critic &amp; EDL →</a>
+            <button type="button" class="btn" id="csPrev" style="padding:3px 9px;font-size:12px">◀</button>
+            <button type="button" class="btn" id="csNext" style="padding:3px 9px;font-size:12px">▶</button>
+            <a class="btn primary" href="/critic" style="padding:3px 9px;font-size:12px;text-decoration:none">Critic &amp; EDL</a>
+            <span class="stat" style="font-size:12px">▾</span>
           </div>
+        </summary>
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)">
+          <div class="stat" style="font-size:13px">${p.strengths} <b>Next:</b> ${p.next}</div>
+          ${gapsHtml}
         </div>
-        <div class="stat" style="font-size:13px;margin-top:6px">${p.strengths} <b>Next:</b> ${p.next}</div>
-        ${gapsHtml}
       `;
-      strip.querySelector('#csPrev').onclick = () => { idx = (idx - 1 + PAGES.length) % PAGES.length; render(); };
-      strip.querySelector('#csNext').onclick = () => { idx = (idx + 1) % PAGES.length; render(); };
+      strip.querySelector('#csPrev').onclick = (e) => { e.preventDefault(); e.stopPropagation(); idx = (idx - 1 + PAGES.length) % PAGES.length; render(); };
+      strip.querySelector('#csNext').onclick = (e) => { e.preventDefault(); e.stopPropagation(); idx = (idx + 1) % PAGES.length; render(); };
     }
     render();
   }
