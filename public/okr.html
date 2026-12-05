@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="app-version" content="{{APP_VERSION}}">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OKRs · Delivery Pilot intro video</title>
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/site.css?v={{APP_VERSION}}">
 </head>
 <body data-page="okr">
   <div id="nav"></div>
@@ -56,7 +57,7 @@
   </main>
   <footer>Saved in this browser. Progress values are yours to update.</footer>
 
-  <script src="/assets/nav.js"></script>
+  <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
   <script>
     const OBJECTIVES = [
       {

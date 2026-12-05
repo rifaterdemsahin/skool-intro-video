@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="app-version" content="{{APP_VERSION}}">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Prerequisites · Delivery Pilot intro video</title>
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/site.css?v={{APP_VERSION}}">
 </head>
 <body data-page="prerequisites">
   <div id="nav"></div>
@@ -92,7 +93,7 @@ curl -s https://skool-intro-video.fly.dev/healthz</code></pre>
   </main>
   <footer>Checks run against this server. Fly.io checks run from the browser.</footer>
 
-  <script src="/assets/nav.js"></script>
+  <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
   <script>
     const ITEMS = [
       'Install Node 20 or newer',

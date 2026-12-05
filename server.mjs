@@ -43,9 +43,11 @@ async function loadSeed(key) {
 
 async function readStore() {
   if (existsSync(DATA_FILE)) {
-    return JSON.parse(await readFile(DATA_FILE, 'utf8'));
+    const existing = JSON.parse(await readFile(DATA_FILE, 'utf8'));
+    existing.activity = existing.activity || [];
+    return existing;
   }
-  const store = {};
+  const store = { activity: [] };
   for (const key of DOCS_KEYS) {
     const seed = await loadSeed(key);
     store[key] = {
@@ -107,9 +109,13 @@ async function serveFile(res, baseDir, relPath) {
     return false;
   }
   if (!info.isFile()) return false;
-  const type = MIME[extname(target).toLowerCase()] || 'application/octet-stream';
+  const ext = extname(target).toLowerCase();
+  const type = MIME[ext] || 'application/octet-stream';
+  let body = await readFile(target);
+  // Stamp the app version into pages automatically (meta tag and ?v= asset links).
+  if (ext === '.html') body = Buffer.from(body.toString('utf8').replaceAll('{{APP_VERSION}}', APP_VERSION));
   res.writeHead(200, { 'content-type': type, 'cache-control': 'no-cache' });
-  res.end(await readFile(target));
+  res.end(body);
   return true;
 }
 
@@ -126,6 +132,28 @@ const server = createServer(async (req, res) => {
       if (!DOCS_KEYS.includes(doc)) return send(res, 400, { error: 'unknown doc' });
       const store = await readStore();
       return send(res, 200, { doc, versions: store[doc].versions });
+    }
+
+    if (path === '/api/activity' && req.method === 'GET') {
+      const store = await readStore();
+      return send(res, 200, { activity: [...store.activity].reverse().slice(0, 150) });
+    }
+
+    if (path === '/api/activity' && req.method === 'POST') {
+      let body;
+      try {
+        body = JSON.parse(await readBody(req, 64 * 1024));
+      } catch (err) {
+        return send(res, 400, { error: err.message });
+      }
+      const detail = String(body.detail || '').trim().slice(0, 1000);
+      if (!detail) return send(res, 400, { error: 'detail required' });
+      const store = await readStore();
+      const entry = { id: randomUUID(), at: new Date().toISOString(), action: String(body.action || 'edit').slice(0, 40), detail };
+      store.activity.push(entry);
+      store.activity = store.activity.slice(-300);
+      await writeStore(store);
+      return send(res, 201, entry);
     }
 
     if (path === '/api/scripts' && req.method === 'POST') {
@@ -148,6 +176,8 @@ const server = createServer(async (req, res) => {
         scenes,
       };
       store[doc].versions.push(version);
+      store.activity.push({ id: randomUUID(), at: version.createdAt, action: 'version saved', detail: `${doc}: ${version.label}` });
+      store.activity = store.activity.slice(-300);
       await writeStore(store);
       return send(res, 201, version);
     }

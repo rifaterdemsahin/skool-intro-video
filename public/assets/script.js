@@ -21,6 +21,36 @@
     $('notesCount').textContent = n + ' feedback note(s)';
   };
 
+  // ---------- activity log (your updates, stored on the server) ----------
+  let actBuf = [];
+  let actTimer = null;
+  async function flushActivity() {
+    clearTimeout(actTimer);
+    actTimer = null;
+    if (!actBuf.length) return;
+    const detail = actBuf.join('; ');
+    actBuf = [];
+    try {
+      await fetch('/api/activity', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'edit', detail }), keepalive: true });
+      loadActivity();
+    } catch (e) { /* offline: the next edit will retry with new text */ }
+  }
+  function logActivity(text) {
+    actBuf.push(text);
+    if (!actTimer) actTimer = setTimeout(flushActivity, 2500);
+  }
+  window.addEventListener('beforeunload', () => { if (actBuf.length) flushActivity(); });
+  async function loadActivity() {
+    try {
+      const { activity } = await (await fetch('/api/activity')).json();
+      $('activity').innerHTML = activity.length
+        ? activity.map(a => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><span class="stat">${new Date(a.at).toLocaleString()}</span> <span class="pill ${a.action === 'version saved' ? 'gold' : ''}">${esc(a.action)}</span><div style="margin-top:4px;font-size:14px">${esc(a.detail)}</div></div>`).join('')
+        : '<p class="stat">No updates yet.</p>';
+    } catch (e) {
+      $('activity').innerHTML = '<p class="stat flag">Could not load activity.</p>';
+    }
+  }
+
   // ---------- our script ----------
   async function loadOurs(keepSelection) {
     const res = await fetch('/api/scripts?doc=ours');
@@ -33,6 +63,7 @@
     meta = await fetch('/skills/skool-intro-video/example/script-ours.json').then(r => r.json()).catch(() => ({}));
     selectVersion(ours.selectedId, false);
     renderVersionSelect();
+    loadActivity();
   }
 
   function selectVersion(id, announce = true) {
@@ -46,7 +77,7 @@
     render();
     renderVersions();
     renderVersionSelect();
-    if (announce) setStatus(`Showing ${v.label}. Edits stay local until you save a version.`, 'ok');
+    if (announce) { setStatus(`Showing ${v.label}. Edits stay local until you save a version.`, 'ok'); logActivity(`opened ${v.label}`); }
   }
 
   function renderVersionSelect() {
@@ -96,12 +127,14 @@
     if (e.target.dataset.note) {
       notes.scenes[e.target.dataset.note] = e.target.value;
       saveNotes();
+      logActivity(`feedback note on ${e.target.dataset.note}`);
       return;
     }
     const card = e.target.closest('.scene');
     if (!card || !e.target.dataset.f) return;
     const s = scenes[Number(card.dataset.i)];
     s[e.target.dataset.f] = e.target.value;
+    logActivity(`edited ${s.id} ${e.target.dataset.f}`);
     if (e.target.dataset.f === 'vo') card.querySelector('label').innerHTML = `Voiceover <span class="stat">(${wordCount(s.vo)} words)</span>`;
     stats();
   });
@@ -111,6 +144,7 @@
     if (!btn) return;
     const i = Number(btn.closest('.scene').dataset.i);
     const act = btn.dataset.act;
+    logActivity(`${act === 'del' ? 'deleted' : act === 'dup' ? 'duplicated' : 'moved'} scene ${scenes[i].id} (${act})`);
     if (act === 'del') scenes.splice(i, 1);
     if (act === 'dup') scenes.splice(i + 1, 0, JSON.parse(JSON.stringify(scenes[i])));
     if (act === 'up' && i > 0) [scenes[i - 1], scenes[i]] = [scenes[i], scenes[i - 1]];
@@ -118,11 +152,12 @@
     render();
   });
 
-  $('generalNote').addEventListener('input', (e) => { notes.general = e.target.value; saveNotes(); });
+  $('generalNote').addEventListener('input', (e) => { notes.general = e.target.value; saveNotes(); logActivity('general feedback edited'); });
   $('versionSelect').addEventListener('change', (e) => selectVersion(e.target.value));
   $('addScene').onclick = () => {
     const n = scenes.length + 1;
     scenes.push({ id: `S${n}`, time: '', name: 'New scene', path: 'Core', framing: '', vo: '', onscreen: '', visual: '' });
+    logActivity(`added scene S${n}`);
     render();
   };
 
@@ -131,7 +166,7 @@
   }
 
   $('copyText').onclick = async () => {
-    try { await navigator.clipboard.writeText(versionsText()); setStatus('Copied script text.', 'ok'); }
+    try { await navigator.clipboard.writeText(versionsText()); setStatus('Copied script text.', 'ok'); logActivity('copied script text'); }
     catch { setStatus('Clipboard blocked by the browser.', 'err'); }
   };
 
@@ -145,11 +180,12 @@
       for (const s of withNotes) lines.push(`- **${s.id} ${s.name}** (${s.time}, ${s.path || 'Core'}): ${notes.scenes[s.id].trim()}`);
     }
     if (!notes.general.trim() && !withNotes.length) { setStatus('No feedback notes to copy yet.', 'err'); return; }
-    try { await navigator.clipboard.writeText(lines.join('\n')); setStatus('Feedback copied. Paste it to Claude.', 'ok'); }
+    try { await navigator.clipboard.writeText(lines.join('\n')); setStatus('Feedback copied. Paste it to Claude.', 'ok'); logActivity(`copied feedback (${withNotes.length} scene notes)`); flushActivity(); }
     catch { setStatus('Clipboard blocked by the browser.', 'err'); }
   };
 
   $('save').onclick = async () => {
+    await flushActivity();
     const label = $('label').value.trim() || `v${ours.versions.length + 1}`;
     const body = JSON.stringify({ label, notes: $('notes').value.trim(), scenes });
     $('save').disabled = true;

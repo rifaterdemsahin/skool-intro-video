@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="app-version" content="{{APP_VERSION}}">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Script · Delivery Pilot intro video</title>
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/site.css?v={{APP_VERSION}}">
 </head>
 <body data-page="script">
   <div id="nav"></div>
@@ -56,6 +57,10 @@
 
         <h2>🕘 Version history</h2>
         <div id="versions" class="grid"></div>
+
+        <h2>🧾 Your updates on this page</h2>
+        <p class="stat">Every edit, note, copy and version you make here is logged to the server, newest first.</p>
+        <div class="card" id="activity"><p class="stat">Loading…</p></div>
       </section>
 
       <aside class="sticky">
@@ -87,7 +92,7 @@
     </div>
   </div>
 
-  <script src="/assets/nav.js"></script>
-  <script src="/assets/script.js"></script>
+  <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
+  <script src="/assets/script.js?v={{APP_VERSION}}"></script>
 </body>
 </html>

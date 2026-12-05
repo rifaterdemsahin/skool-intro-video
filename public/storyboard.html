@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="app-version" content="{{APP_VERSION}}">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Storyboard · Delivery Pilot intro video</title>
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/site.css?v={{APP_VERSION}}">
 </head>
 <body data-page="storyboard">
   <div id="nav"></div>
@@ -66,7 +67,7 @@
   </main>
   <footer>Storyboard reflects the newest saved version. Timecodes are estimates from words at 150 wpm until you record.</footer>
 
-  <script src="/assets/nav.js"></script>
+  <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
   <script>
     const COLORS = ['#f59e0b', '#38bdf8', '#34d399', '#a78bfa', '#f472b6', '#fb923c', '#22d3ee', '#84cc16'];
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

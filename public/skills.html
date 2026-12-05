@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="app-version" content="{{APP_VERSION}}">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Skills · Delivery Pilot intro video</title>
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/site.css?v={{APP_VERSION}}">
 </head>
 <body data-page="skills">
   <div id="nav"></div>
@@ -30,6 +31,6 @@
     <h2>Where it's used</h2>
     <p>The site reads <code>example/script-*.json</code> to seed the Script workshop. Editing and saving versions there does not change the skill files; export the final script back into <code>example/</code> when you lock a version.</p>
   </main>
-  <script src="/assets/nav.js"></script>
+  <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
 </body>
 </html>

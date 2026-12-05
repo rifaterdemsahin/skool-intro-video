@@ -2,6 +2,12 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.6.0 · Automatic version stamp and activity log
+
+- **Version stamp is automatic:** the server fills `{{APP_VERSION}}` into every page. Asset links carry `?v=<version>`, so each release loads fresh files.
+- **Your updates are logged:** edits to scenes, feedback notes, added/moved/deleted scenes, copies, version opens and saves appear under *Your updates on this page* on the script page. Edits are batched every 2.5 seconds, and flushed before a save.
+- **Activity API:** `GET /api/activity` (latest 150) and `POST /api/activity` (`{action, detail}`). Stored with the script versions, capped at 300 entries.
+
 ## 3.5.1 · Fix stale script page
 
 - **Script page:** static files now revalidate on every load (`no-cache`), so a browser no longer runs an old `script.js` after a deploy. This fixes `Cannot read properties of null (reading 'value')`.
