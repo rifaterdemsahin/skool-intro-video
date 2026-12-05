@@ -10,49 +10,70 @@
   <div id="nav"></div>
   <main>
     <h1>✍️ Script workshop</h1>
-    <p class="lead">Edit the voiceover and on-screen text scene by scene. Save a version whenever you want a checkpoint; restore any earlier version later. Both scripts are versioned on the server.</p>
+    <p class="lead">Edit our script on the left. The competitor reference sits on the right for comparison. Save a version at each checkpoint, restore any version, and copy feedback for review.</p>
 
     <div class="toolbar">
-      <select id="doc" style="width:auto;min-width:300px">
-        <option value="ours">Ours: Delivery Pilot intro (editable)</option>
-        <option value="competitor">Competitor reference: AI Systems Society</option>
-      </select>
+      <label class="stat">Version
+        <select id="versionSelect" style="width:auto;min-width:260px"></select>
+      </label>
       <button class="btn" id="addScene">＋ Add scene</button>
-      <button class="btn" id="copyText">📋 Copy as text</button>
-      <button class="btn primary" id="teleprompt">🎤 Teleprompter</button>
+      <button class="btn" id="copyText">📋 Copy script text</button>
+      <button class="btn primary" id="copyFeedback">📝 Copy feedback</button>
+      <button class="btn" id="teleprompt">🎤 Teleprompter</button>
       <span class="status" id="status"></span>
     </div>
 
     <div class="card" style="margin-bottom:14px">
-      <div class="stat"><span id="docTitle"></span></div>
+      <div class="stat"><b id="docTitle"></b></div>
       <div class="stat" id="docFormat" style="margin-top:4px"></div>
-      <div class="stat" id="docSource" style="margin-top:4px"></div>
       <div class="toolbar">
         <span class="stat">Scenes: <b id="sceneCount">0</b></span>
-        <span class="stat">Words (VO): <b id="wordCount">0</b></span>
-        <span class="stat">Est. runtime @150 wpm: <b id="runtime">0s</b></span>
+        <span class="stat">Words: <b id="wordCount">0</b></span>
+        <span class="stat">Runtime @150 wpm: <b id="runtime">0s</b></span>
         <span class="stat flag" id="flags"></span>
+        <span class="stat" id="notesCount"></span>
       </div>
+      <label class="stat" style="display:block"><b>General feedback</b></label>
+      <textarea id="generalNote" placeholder="Direction, tone, pacing, anything missing…" style="min-height:48px"></textarea>
     </div>
 
-    <div id="scenes"></div>
+    <div class="split">
+      <section>
+        <h2 style="margin-top:0">Ours · editable</h2>
+        <div id="scenes"></div>
 
-    <div class="card" style="margin-top:18px">
-      <h3>Save a version</h3>
-      <div class="grid cols-2">
-        <div><label class="stat">Label</label><input type="text" id="label" placeholder="e.g. v2 — shorter hook"></div>
-        <div><label class="stat">What changed / notes</label><input type="text" id="notes" placeholder="e.g. cut S4, added proof placeholder"></div>
-      </div>
-      <div class="toolbar">
-        <button class="btn primary" id="save">💾 Save version</button>
-        <button class="btn" id="reset">↺ Reset editor to latest saved</button>
-      </div>
+        <div class="card" style="margin-top:18px">
+          <h3>Save a version</h3>
+          <div class="grid cols-2">
+            <div><label class="stat">Label</label><input type="text" id="label" placeholder="e.g. v4 — shorter hook"></div>
+            <div><label class="stat">What changed / notes</label><input type="text" id="notes" placeholder="e.g. cut S4, added proof"></div>
+          </div>
+          <div class="toolbar">
+            <button class="btn primary" id="save">💾 Save version</button>
+            <button class="btn" id="reset">↺ Discard edits (reload selected version)</button>
+          </div>
+        </div>
+
+        <h2>🕘 Version history</h2>
+        <div id="versions" class="grid"></div>
+      </section>
+
+      <aside class="sticky">
+        <h2 style="margin-top:0">Competitor reference · read only</h2>
+        <div class="toolbar">
+          <label class="stat">Version
+            <select id="compVersion" style="width:auto;min-width:200px"></select>
+          </label>
+        </div>
+        <div class="card" style="margin-bottom:12px">
+          <div class="stat"><b id="compTitle"></b></div>
+          <div class="stat" id="compFormat" style="margin-top:4px"></div>
+        </div>
+        <div id="compScenes"></div>
+      </aside>
     </div>
-
-    <h2>🕘 Version history</h2>
-    <div id="versions" class="grid"></div>
   </main>
-  <footer>Versions are stored on the server (Fly.io volume) and survive redeploys.</footer>
+  <footer>Versions are stored on the server (Fly.io volume). Notes are saved in this browser.</footer>
 
   <div id="tp" style="display:none;position:fixed;inset:0;background:#05080f;z-index:50;flex-direction:column;align-items:center;justify-content:center;padding:40px;text-align:center">
     <div class="stat" id="tpScene" style="font-size:20px"></div>
@@ -65,6 +86,7 @@
       <button class="btn danger" id="tpClose">Close (Esc)</button>
     </div>
   </div>
+
   <script src="/assets/nav.js"></script>
   <script src="/assets/script.js"></script>
 </body>

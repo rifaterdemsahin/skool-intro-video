@@ -2,6 +2,12 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.4.0 · Script workshop split view
+
+- **Split view:** our editable script on the left, the competitor reference on the right (read only, sticky, with its own version selector).
+- **Copy feedback:** per-scene feedback notes and general notes, copied as one block with the script version.
+- **Versioning:** a version selector at the top of the script page, plus the history list below.
+
 ## 3.3.0 · OKR page v1.2: collect and clear
 
 - **OKR page v1.2:** "Collect feedback" copies all notes as one block, then clears them. Notes stay if the copy fails.

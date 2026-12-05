@@ -1,86 +1,108 @@
-// Script workshop: edit scenes, save versions, restore versions.
+// Script workshop v2: our script (editable, versioned) beside the competitor reference (read only, versioned).
 (function () {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const WPM = 150;
+  const NOTE_KEY = 'dp-script-notes-v2';
 
-  let doc = $('doc').value;
+  let ours = { versions: [], selectedId: null };
   let scenes = [];
-  let versions = [];
   let meta = {};
+  let comp = { versions: [] };
+  let notes = JSON.parse(localStorage.getItem(NOTE_KEY) || '{"general":"","scenes":{}}');
+  notes.scenes = notes.scenes || {};
+  notes.general = notes.general || '';
 
-  const setStatus = (msg, cls = '') => {
-    const el = $('status');
-    el.textContent = msg;
-    el.className = 'status ' + cls;
+  const setStatus = (msg, cls = '') => { const el = $('status'); el.textContent = msg; el.className = 'status ' + cls; };
+  const wordCount = (t) => ((t || '').match(/\b[\w’'-]+\b/g) || []).length;
+  const saveNotes = () => {
+    localStorage.setItem(NOTE_KEY, JSON.stringify(notes));
+    const n = Object.values(notes.scenes).filter(v => v && v.trim()).length + (notes.general.trim() ? 1 : 0);
+    $('notesCount').textContent = n + ' feedback note(s)';
   };
 
-  async function loadDoc(key) {
-    setStatus('Loading…');
-    const res = await fetch(`/api/scripts?doc=${encodeURIComponent(key)}`);
+  // ---------- our script ----------
+  async function loadOurs(keepSelection) {
+    const res = await fetch('/api/scripts?doc=ours');
     if (!res.ok) throw new Error('load failed: ' + res.status);
     const data = await res.json();
-    versions = data.versions;
-    const latest = versions[versions.length - 1];
-    scenes = JSON.parse(JSON.stringify(latest.scenes));
-    meta = await fetch(`/skills/skool-intro-video/example/script-${key}.json`).then(r => r.json()).catch(() => ({}));
-    $('docTitle').textContent = meta.title || key;
-    $('docFormat').textContent = meta.format || '';
-    $('docSource').textContent = meta.source || '';
-    setStatus(`Loaded ${versions.length} version(s). Editing latest: ${latest.label}`, 'ok');
-    render();
-    renderVersions();
+    ours.versions = data.versions;
+    if (!keepSelection || !ours.versions.find(v => v.id === ours.selectedId)) {
+      ours.selectedId = ours.versions[ours.versions.length - 1].id;
+    }
+    meta = await fetch('/skills/skool-intro-video/example/script-ours.json').then(r => r.json()).catch(() => ({}));
+    selectVersion(ours.selectedId, false);
+    renderVersionSelect();
   }
 
-  function wordCount(text) {
-    return (text.match(/\b[\w’'-]+\b/g) || []).length;
+  function selectVersion(id, announce = true) {
+    const v = ours.versions.find(x => x.id === id);
+    if (!v) return;
+    ours.selectedId = id;
+    scenes = JSON.parse(JSON.stringify(v.scenes));
+    $('docTitle').textContent = meta.title || 'Our script';
+    $('docFormat').textContent = `${v.label} · ${new Date(v.createdAt).toLocaleString()} · ${meta.format || ''}`;
+    $('generalNote').value = notes.general;
+    render();
+    renderVersions();
+    renderVersionSelect();
+    if (announce) setStatus(`Showing ${v.label}. Edits stay local until you save a version.`, 'ok');
+  }
+
+  function renderVersionSelect() {
+    $('versionSelect').innerHTML = [...ours.versions].reverse().map(v =>
+      `<option value="${esc(v.id)}" ${v.id === ours.selectedId ? 'selected' : ''}>${esc(v.label)} · ${new Date(v.createdAt).toLocaleDateString()}</option>`).join('');
   }
 
   function stats() {
-    const words = scenes.reduce((n, s) => n + wordCount(s.vo || ''), 0);
-    const secs = Math.round((words / WPM) * 60);
+    const words = scenes.reduce((n, s) => n + wordCount(s.vo), 0);
     $('sceneCount').textContent = scenes.length;
     $('wordCount').textContent = words;
-    $('runtime').textContent = `${secs}s`;
-    const placeholders = scenes.filter(s => /\[(PROOF|MEMBER|BRACKET|RECORD|TODO)/i.test((s.vo || '') + (s.onscreen || '')) || /\[[^\]]*\]/.test(s.vo || '') || /\[[^\]]*\]/.test(s.onscreen || '')).length;
-    $('flags').textContent = placeholders ? `⚠ ${placeholders} scene(s) still have [placeholders] to fill` : '';
+    $('runtime').textContent = `${Math.round((words / WPM) * 60)}s`;
+    const ph = scenes.filter(s => /\[[^\]]*\]/.test((s.vo || '') + ' ' + (s.onscreen || ''))).length;
+    $('flags').textContent = ph ? `⚠ ${ph} scene(s) still have [placeholders]` : '';
   }
 
   function render() {
-    const editable = true; // both the ours and competitor scripts are iterable
     $('scenes').innerHTML = scenes.map((s, i) => `
       <div class="scene" data-i="${i}">
         <div class="scene-head">
-          <input type="text" data-f="id" value="${esc(s.id)}" style="max-width:80px" ${editable ? '' : 'disabled'}>
-          <input type="text" data-f="name" value="${esc(s.name)}" ${editable ? '' : 'disabled'}>
-          <input type="text" data-f="time" value="${esc(s.time)}" style="max-width:150px" ${editable ? '' : 'disabled'}>
-          <input type="text" data-f="path" value="${esc(s.path)}" placeholder="Path" style="min-width:200px" ${editable ? '' : 'disabled'}>
-          <input type="text" data-f="framing" value="${esc(s.framing)}" placeholder="Framing" style="max-width:170px" ${editable ? '' : 'disabled'}>
-          ${editable ?`<button class="btn" data-act="up" title="Move up">↑</button>
+          <input type="text" data-f="id" value="${esc(s.id)}" style="max-width:70px">
+          <input type="text" data-f="name" value="${esc(s.name)}">
+          <input type="text" data-f="time" value="${esc(s.time)}" style="max-width:130px">
+          <button class="btn" data-act="up" title="Move up">↑</button>
           <button class="btn" data-act="down" title="Move down">↓</button>
           <button class="btn" data-act="dup" title="Duplicate">⧉</button>
-          <button class="btn danger" data-act="del" title="Delete">🗑</button>` : ''}
+          <button class="btn danger" data-act="del" title="Delete">🗑</button>
         </div>
-        <label>Voiceover <span class="stat">(${wordCount(s.vo || '')} words)</span></label>
-        <textarea data-f="vo" ${editable ? '' : 'disabled'}>${esc(s.vo)}</textarea>
+        <div class="scene-head">
+          <input type="text" data-f="path" value="${esc(s.path)}" placeholder="Path" style="min-width:180px">
+          <input type="text" data-f="framing" value="${esc(s.framing)}" placeholder="Framing" style="max-width:170px">
+        </div>
+        <label>Voiceover <span class="stat">(${wordCount(s.vo)} words)</span></label>
+        <textarea data-f="vo">${esc(s.vo)}</textarea>
         <label>On-screen text</label>
-        <textarea data-f="onscreen" style="min-height:44px" ${editable ? '' : 'disabled'}>${esc(s.onscreen)}</textarea>
+        <textarea data-f="onscreen" style="min-height:44px">${esc(s.onscreen)}</textarea>
         <label>Visual / shot</label>
-        <textarea data-f="visual" style="min-height:44px" ${editable ? '' : 'disabled'}>${esc(s.visual)}</textarea>
+        <textarea data-f="visual" style="min-height:44px">${esc(s.visual)}</textarea>
+        <label>Feedback on this scene <span class="stat">(not saved into the script)</span></label>
+        <textarea class="scene-note" data-note="${esc(s.id)}" placeholder="Feedback for ${esc(s.id)}…" style="min-height:48px">${esc(notes.scenes[s.id] || '')}</textarea>
       </div>`).join('');
     stats();
+    saveNotes();
   }
 
-  // Inputs: keep the in-memory model in sync as you type.
   $('scenes').addEventListener('input', (e) => {
+    if (e.target.dataset.note) {
+      notes.scenes[e.target.dataset.note] = e.target.value;
+      saveNotes();
+      return;
+    }
     const card = e.target.closest('.scene');
-    if (!card) return;
+    if (!card || !e.target.dataset.f) return;
     const s = scenes[Number(card.dataset.i)];
     s[e.target.dataset.f] = e.target.value;
-    if (e.target.dataset.f === 'vo') {
-      const label = card.querySelector('label');
-      label.innerHTML = `Voiceover <span class="stat">(${wordCount(s.vo)} words)</span>`;
-    }
+    if (e.target.dataset.f === 'vo') card.querySelector('label').innerHTML = `Voiceover <span class="stat">(${wordCount(s.vo)} words)</span>`;
     stats();
   });
 
@@ -96,13 +118,98 @@
     render();
   });
 
+  $('generalNote').addEventListener('input', (e) => { notes.general = e.target.value; saveNotes(); });
+  $('versionSelect').addEventListener('change', (e) => selectVersion(e.target.value));
   $('addScene').onclick = () => {
     const n = scenes.length + 1;
-    scenes.push({ id: `S${n}`, time: '', name: 'New scene', vo: '', onscreen: '', visual: '' });
+    scenes.push({ id: `S${n}`, time: '', name: 'New scene', path: 'Core', framing: '', vo: '', onscreen: '', visual: '' });
     render();
   };
 
-  // Teleprompter: one scene at a time, large text, arrow keys to step.
+  function versionsText() {
+    return scenes.map(s => `${s.id} · ${s.time} · ${s.name}\nVO: ${s.vo}\nON-SCREEN: ${s.onscreen}\nVISUAL: ${s.visual}`).join('\n\n');
+  }
+
+  $('copyText').onclick = async () => {
+    try { await navigator.clipboard.writeText(versionsText()); setStatus('Copied script text.', 'ok'); }
+    catch { setStatus('Clipboard blocked by the browser.', 'err'); }
+  };
+
+  $('copyFeedback').onclick = async () => {
+    const v = ours.versions.find(x => x.id === ours.selectedId);
+    const lines = ['# Script feedback', `Script: ${v ? v.label : 'current'}`, `Scenes: ${scenes.length} · ${$('wordCount').textContent} words · ${$('runtime').textContent}`, ''];
+    if (notes.general.trim()) lines.push('## General', notes.general.trim(), '');
+    const withNotes = scenes.filter(s => (notes.scenes[s.id] || '').trim());
+    if (withNotes.length) {
+      lines.push('## Scenes');
+      for (const s of withNotes) lines.push(`- **${s.id} ${s.name}** (${s.time}, ${s.path || 'Core'}): ${notes.scenes[s.id].trim()}`);
+    }
+    if (!notes.general.trim() && !withNotes.length) { setStatus('No feedback notes to copy yet.', 'err'); return; }
+    try { await navigator.clipboard.writeText(lines.join('\n')); setStatus('Feedback copied. Paste it to Claude.', 'ok'); }
+    catch { setStatus('Clipboard blocked by the browser.', 'err'); }
+  };
+
+  $('save').onclick = async () => {
+    const label = $('label').value.trim() || `v${ours.versions.length + 1}`;
+    const body = JSON.stringify({ label, notes: $('notes').value.trim(), scenes });
+    $('save').disabled = true;
+    try {
+      const res = await fetch('/api/scripts?doc=ours', { method: 'POST', headers: { 'content-type': 'application/json' }, body });
+      if (!res.ok) throw new Error((await res.json()).error || res.status);
+      const created = await res.json();
+      $('label').value = '';
+      $('notes').value = '';
+      await loadOurs(false);
+      ours.selectedId = created.id;
+      selectVersion(created.id, false);
+      setStatus(`Saved as ${label}.`, 'ok');
+    } catch (err) {
+      setStatus('Save failed: ' + err.message, 'err');
+    } finally {
+      $('save').disabled = false;
+    }
+  };
+
+  $('reset').onclick = () => selectVersion(ours.selectedId);
+
+  function renderVersions() {
+    $('versions').innerHTML = [...ours.versions].reverse().map(v => `
+      <div class="card">
+        <div><span class="pill ${v.id === ours.selectedId ? 'green' : 'gold'}">${esc(v.label)}</span><span class="stat">${new Date(v.createdAt).toLocaleString()}</span></div>
+        <p class="stat" style="margin:8px 0">${esc(v.notes) || '<i>no notes</i>'}</p>
+        <p class="stat">${v.scenes.length} scenes · ${v.scenes.reduce((n, s) => n + wordCount(s.vo), 0)} words</p>
+        <button class="btn" data-restore="${esc(v.id)}">Open this version</button>
+      </div>`).join('');
+  }
+  $('versions').addEventListener('click', (e) => {
+    const id = e.target.dataset.restore;
+    if (id) selectVersion(id);
+  });
+
+  // ---------- competitor reference (right side) ----------
+  async function loadComp() {
+    const res = await fetch('/api/scripts?doc=competitor');
+    comp.versions = (await res.json()).versions;
+    const cmeta = await fetch('/skills/skool-intro-video/example/script-competitor.json').then(r => r.json()).catch(() => ({}));
+    $('compTitle').textContent = cmeta.title || 'Competitor reference';
+    $('compFormat').textContent = cmeta.format || '';
+    $('compVersion').innerHTML = [...comp.versions].reverse().map(v =>
+      `<option value="${esc(v.id)}">${esc(v.label)} · ${new Date(v.createdAt).toLocaleDateString()}</option>`).join('');
+    showComp(comp.versions[comp.versions.length - 1]);
+  }
+  function showComp(v) {
+    if (!v) return;
+    $('compScenes').innerHTML = v.scenes.map(s => `
+      <div class="scene">
+        <div class="scene-head"><span class="pill">${esc(s.id)}</span><b>${esc(s.name)}</b><span class="stat">${esc(s.time)}</span></div>
+        <p style="margin:6px 0">${esc(s.vo)}</p>
+        <div class="stat" style="font-size:13px">ON-SCREEN: ${esc(s.onscreen)}</div>
+        <div class="stat" style="font-size:13px;margin-top:4px">GAP FOR US: ${esc(s.visual)}</div>
+      </div>`).join('');
+  }
+  $('compVersion').addEventListener('change', (e) => showComp(comp.versions.find(v => v.id === e.target.value)));
+
+  // ---------- teleprompter (our script) ----------
   let tpIndex = 0;
   function showTeleprompter(i) {
     if (!scenes.length) return;
@@ -125,64 +232,7 @@
     if (e.key === 'Escape') $('tp').style.display = 'none';
   });
 
-  $('copyText').onclick = async () => {
-    const text = scenes.map(s => `${s.id} · ${s.time} · ${s.name}\nVO: ${s.vo}\nON-SCREEN: ${s.onscreen}\nVISUAL: ${s.visual}`).join('\n\n');
-    try {
-      await navigator.clipboard.writeText(text);
-      setStatus('Copied script text to clipboard.', 'ok');
-    } catch {
-      setStatus('Clipboard blocked by the browser.', 'err');
-    }
-  };
-
-  $('save').onclick = async () => {
-    const label = $('label').value.trim() || `v${versions.length + 1}`;
-    const notes = $('notes').value.trim();
-    $('save').disabled = true;
-    try {
-      const res = await fetch(`/api/scripts?doc=${encodeURIComponent(doc)}`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ label, notes, scenes }),
-      });
-      if (!res.ok) throw new Error((await res.json()).error || res.status);
-      $('label').value = '';
-      $('notes').value = '';
-      await loadDoc(doc);
-      setStatus(`Saved as ${label}.`, 'ok');
-    } catch (err) {
-      setStatus('Save failed: ' + err.message, 'err');
-    } finally {
-      $('save').disabled = false;
-    }
-  };
-
-  $('reset').onclick = () => loadDoc(doc);
-
-  function renderVersions() {
-    $('versions').innerHTML = [...versions].reverse().map((v) => `
-      <div class="card">
-        <div><span class="pill gold">${esc(v.label)}</span><span class="stat">${new Date(v.createdAt).toLocaleString()}</span></div>
-        <p class="stat" style="margin:8px 0">${esc(v.notes) || '<i>no notes</i>'}</p>
-        <p class="stat">${v.scenes.length} scenes · ${v.scenes.reduce((n, s) => n + wordCount(s.vo || ''), 0)} words</p>
-        <button class="btn" data-restore="${esc(v.id)}">Restore into editor</button>
-      </div>`).join('');
-  }
-
-  $('versions').addEventListener('click', (e) => {
-    const id = e.target.dataset.restore;
-    if (!id) return;
-    const v = versions.find(x => x.id === id);
-    if (!v) return;
-    scenes = JSON.parse(JSON.stringify(v.scenes));
-    render();
-    setStatus(`Restored ${v.label} into the editor. Save to keep it as the newest version.`, 'ok');
-  });
-
-  $('doc').addEventListener('change', (e) => {
-    doc = e.target.value;
-    loadDoc(doc).catch(err => setStatus(err.message, 'err'));
-  });
-
-  loadDoc(doc).catch(err => setStatus(err.message, 'err'));
+  Promise.all([loadOurs(false), loadComp()])
+    .then(() => setStatus(`Loaded ${ours.versions.length} version(s) of ours and ${comp.versions.length} of the competitor reference.`, 'ok'))
+    .catch(err => setStatus(err.message, 'err'));
 })();
