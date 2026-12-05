@@ -1,6 +1,6 @@
 {
   "name": "skool-intro-video",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "description": "Workspace for the Delivery Pilot Skool intro video: script workshop, storyboard, samples and skill folder. Deployed on Fly.io.",
   "type": "module",
   "main": "server.mjs",

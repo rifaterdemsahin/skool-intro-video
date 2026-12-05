@@ -24,7 +24,7 @@
     const link = nav.querySelector('a[href="/okr"]');
     if (!link) return;
     let notes = {};
-    try { notes = JSON.parse(localStorage.getItem('dp-okr-notes-v1') || '{}'); } catch (e) {}
+    try { notes = JSON.parse(localStorage.getItem('dp-okr-notes-v2') || '{}'); } catch (e) {}
     const items = Object.values(notes.items || {}).filter(v => v && v.trim()).length;
     const general = notes.general && notes.general.trim() ? 1 : 0;
     const total = items + general;

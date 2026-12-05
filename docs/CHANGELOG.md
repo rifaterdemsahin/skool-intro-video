@@ -2,6 +2,14 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.3.0 · OKR page v1.2: collect and clear
+
+- **OKR page v1.2:** "Collect feedback" copies all notes as one block, then clears them. Notes stay if the copy fails.
+- **Feedback rounds:** the page counts rounds collected in this browser.
+- **Statuses updated:** O1.KR1 (script v3 exists) and O3.KR2 (script versions saved) are In progress. Everything else stays Not started until footage is shot.
+- **Round 1 applied:** the Round 1 notes are now in script v3, and the old v1 notes are removed from the browser.
+- **Menu badge:** counts the notes waiting to be collected.
+
 ## 3.2.0 · Start board, feedback loop, OKRs
 
 - **Prerequisites** page: live checks, setup checklist, tabbed commands, tool matrix (menu: ✅).
