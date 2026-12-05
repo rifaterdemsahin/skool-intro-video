@@ -58,9 +58,17 @@
         <span class="src" id="srcBadge"></span>
         <span class="stat" id="shotText"></span>
       </div>
+      <div class="grid cols-3" style="margin:10px 0">
+        <div class="card"><span class="pill gold">Feeling</span><p id="feelText" style="margin:6px 0"></p></div>
+        <div class="card"><span class="pill blue">Audio</span><p id="audioText" style="margin:6px 0"></p></div>
+        <div class="card"><span class="pill green">Motion</span><p id="motionText" style="margin:6px 0"></p></div>
+      </div>
       <p style="font-size:18px;line-height:1.5;margin:8px 0" id="voText"></p>
       <div class="stat" id="promptText" style="font-size:13px"></div>
     </div>
+
+    <h2>How to read a frame</h2>
+    <div class="card"><p class="stat">Each frame is a mood board, not a final shot. It shows the feeling the viewer should leave with, the audio and motion that carry it, and the script line. Change any of those in <code>skills/skool-intro-video/src/previs.py</code>, then regenerate.</p></div>
 
     <h2>Keys</h2>
     <p class="stat">← Back · → Forward · Space Play or pause · Home First · End Last</p>
@@ -103,6 +111,9 @@
       b.textContent = label; b.style.background = color; b.style.color = '#111';
       document.getElementById('shotText').textContent = `${f.id} · ${f.time} · ${f.name} · ${f.framing || ''}`;
       document.getElementById('voText').textContent = f.vo;
+      document.getElementById('feelText').textContent = f.feel || '';
+      document.getElementById('audioText').textContent = f.audio || '';
+      document.getElementById('motionText').textContent = f.motion || '';
       document.getElementById('promptText').textContent = f.prompt ? `Prompt: ${f.prompt}` : '';
       document.getElementById('counter').textContent = `Frame ${i + 1} / ${frames.length}`;
       document.getElementById('clock').textContent = `At ${clock(elapsedAt(i))} of ${clock(elapsedAt(frames.length))}`;

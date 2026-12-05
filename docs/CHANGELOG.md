@@ -2,6 +2,13 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.14.0 · Mood boards focused on feeling
+
+- **Feeling, audio and motion** for every scene: what the viewer should feel, the audio that carries it, and the motion. Shown on the previs page.
+- **Six mood-board frames generated** (S1, S3, S4, S5, S6, S9) with DeepInfra FLUX-1-schnell, at 1280×720 PNG, in `public/previs/generated/`. Estimated spend $0.06 (planning estimate; check the DeepInfra dashboard for the real charge).
+- **Footage** S8, S10 and S11 are existing footage stills. S2 and S7 still need your footage.
+- **Generator fix:** images save as PNG at the scene path.
+
 ## 3.13.0 · Previs player and frame plan
 
 - **Previs page** (menu: 🎬 Previs): one frame per scene in the format layout, with its script line, back and forward buttons, play, keyboard keys, and a scene strip.

@@ -35,15 +35,30 @@ FOOTAGE = {
 # Scenes that show you on camera: they need your footage, not a generated face.
 PRESENTER_SCENES = {'S2', 'S7'}
 
-STYLE = ('clean editorial 2D illustration, dark navy background #0b1020, amber #f59e0b and cyan #38bdf8 accents, '
+STYLE = ('cinematic editorial 2D illustration, mood-led, dark navy background #0b1020, amber #f59e0b and cyan #38bdf8 accents, '
          'wide 16:9 composition, lots of empty space for captions, no text, no logos, no real people, no faces')
 PROMPTS = {
-    'S1': 'a glowing doorway opening onto a bright horizon, a path of small lights leading forward',
-    'S3': 'a city skyline with new towers rising, new job icons and resource crates appearing from distant unknown places',
-    'S4': 'a split scene: on the left a single small office with one desk, on the right a large enterprise building',
-    'S5': 'an AI bot secured inside a glass shield, a small business storefront, bot gears being tuned',
-    'S6': 'a contractor badge, a network of connected people nodes, a briefcase and a rising arrow of contracts',
-    'S9': 'a bright meetup room with people in silhouette around a table, map pin markers for four UK cities',
+    'S1': 'a doorway of warm light opening onto a horizon, a feeling of curiosity and of being in the right place',
+    'S3': 'a bright horizon with a skyline of new towers, distant doors releasing light, a feeling of hope and possibility',
+    'S4': 'a crossroads with two calm paths, one toward a small workshop and one toward a large tower, a feeling of choice and respect',
+    'S5': 'a bot sealed inside a glass shield beside a small shop, a feeling of control and steady capability',
+    'S6': 'a rising arrow of connected contract badges and network nodes, a feeling of momentum and opportunity',
+    'S9': 'a warm meetup room with silhouettes around a table and map-pin lights for four UK cities, a feeling of belonging',
+}
+
+# The feeling each scene should leave with the viewer, plus the audio and motion that carry it.
+FEELING = {
+    'S1': {'feel': 'curious, a little urgent: "I am in the right place"', 'audio': 'warm low pulse, rising synth, slow build', 'motion': 'slow push-in, one light sweep'},
+    'S2': {'feel': 'trust, warmth, direct', 'audio': 'soft piano over room tone, no swell', 'motion': 'eye-level, steady, minimal cuts'},
+    'S3': {'feel': 'hope, expansion, possibility', 'audio': 'ambient pads that open up gradually', 'motion': 'horizon pan, skyline reveal'},
+    'S4': {'feel': 'choice, clarity, respect', 'audio': 'two-note motif that splits left and right', 'motion': 'split-screen wipe'},
+    'S5': {'feel': 'grounded, capable, in control', 'audio': 'steady pulse, tight percussion', 'motion': 'deliberate screen-to-face cuts'},
+    'S6': {'feel': 'ambition, momentum, opportunity', 'audio': 'rising build, brighter synth', 'motion': 'fast card reveals, arrow moves up'},
+    'S7': {'feel': 'calm, honest, no pressure', 'audio': 'near silence or quiet piano, no swell', 'motion': 'still frame, no zoom'},
+    'S8': {'feel': 'focused, growing, hands-on', 'audio': 'light keyboard clicks under a steady beat', 'motion': 'screen capture, slow scroll'},
+    'S9': {'feel': 'belonging, warmth, human', 'audio': 'room chatter and light ambience', 'motion': 'handheld pan across the room'},
+    'S10': {'feel': 'together, steady weekly rhythm', 'audio': 'gentle groove, calendar chime', 'motion': 'cards slide in, check marks appear'},
+    'S11': {'feel': 'invitation, relief, ready to start', 'audio': 'resolving chord, end-card hit', 'motion': 'end card holds 4 s, button pulses'},
 }
 
 
@@ -61,7 +76,8 @@ def build_manifest(scenes):
             'framing': s.get('framing', ''), 'stage': f"{sid} · {s['name']}",
             'title': s.get('onscreen', ''), 'vo': s['vo'], 'visual': s.get('visual', ''),
         }
-        gen_img = f'generated/{sid}.jpg'
+        entry.update(FEELING.get(sid, {'feel': '', 'audio': '', 'motion': ''}))
+        gen_img = f'generated/{sid}.png'
         if sid in FOOTAGE:
             entry.update(source='footage', image=FOOTAGE[sid], prompt=None)
         elif sid in PRESENTER_SCENES:
@@ -107,7 +123,7 @@ def generate(items, dry_run):
         img = res['images'][0]
         if img.startswith('data:'):
             img = img.split(',', 1)[1]
-        (OUT / f['image']).write_bytes(base64.b64decode(img))
+        (OUT / f'generated/{f["id"]}.png').write_bytes(base64.b64decode(img))
         spent += COST_PER_IMAGE_USD
         print('generated', f['id'])
     build_manifest(load_scenes())

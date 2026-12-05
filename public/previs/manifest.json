@@ -12,9 +12,12 @@
       "title": "Self-learning journey for the new AI world",
       "vo": "Transform yourself with a self-learning journey built for the new AI world. If you want to make money, save money, build a customer base, or be recognised for your AI skills, you're in the right place.",
       "visual": "Face, centred. Subtle push-in. Dark navy lower-third bar. Ray kurtzwell predictions in the background. AGI and Brain Computer Interface",
-      "source": "pending",
-      "image": null,
-      "prompt": "a glowing doorway opening onto a bright horizon, a path of small lights leading forward, clean editorial 2D illustration, dark navy background #0b1020, amber #f59e0b and cyan #38bdf8 accents, wide 16:9 composition, lots of empty space for captions, no text, no logos, no real people, no faces"
+      "feel": "curious, a little urgent: \"I am in the right place\"",
+      "audio": "warm low pulse, rising synth, slow build",
+      "motion": "slow push-in, one light sweep",
+      "source": "generated",
+      "image": "generated/S1.png",
+      "prompt": "a doorway of warm light opening onto a horizon, a feeling of curiosity and of being in the right place, cinematic editorial 2D illustration, mood-led, dark navy background #0b1020, amber #f59e0b and cyan #38bdf8 accents, wide 16:9 composition, lots of empty space for captions, no text, no logos, no real people, no faces"
     },
     {
       "id": "S2",
@@ -26,6 +29,9 @@
       "title": "Rifat Erdem Sahin · Founder, Delivery Pilot",
       "vo": "I'm Rifat Erdem Sahin from Cambridge UK. Delivery Pilot is a community that builds AI systems, fixes them, and makes them simple enough for you to adapt. We collect real-life feedback from our members and mix it with the online audience. I have worked in Microsoft,IBM,Accenture,CapGemini, Goldman Sachs. I have more 600 + repos in Github. I do enjoy the creative process and sharing it with others. I realise the new comers and joiners have an issue getting on with the new economy. I feel the pain and wanna do something about it. This is not a hard sell community our goal is to make it easier for people to help themselves transform my self learning.  We also provide partnerships from the commuity to help you with the roadmap on your journey.",
       "visual": "Face. Name lower-third appears at 0:08. Cambridge UK background",
+      "feel": "trust, warmth, direct",
+      "audio": "soft piano over room tone, no swell",
+      "motion": "eye-level, steady, minimal cuts",
       "source": "presenter",
       "image": null,
       "prompt": null
@@ -40,9 +46,12 @@
       "title": "MISSION · VISION · With AI: new jobs and new resources unlocked",
       "vo": "We are not tied to one frontier lab. We show different ways of working. We believe the future is bright, with more jobs rather than fewer. With AI, new jobs and new resources will be unlocked, and pilots will get these resources from places that are not known yet. My passion is self-learning, and I want to help the community get there. We show our work to each other, to motivate ourselves and help others.",
       "visual": "Face at left third; two text cards slide in on the right, one per line. Cut to a city-skyline B-roll for the 'future' line.",
-      "source": "pending",
-      "image": null,
-      "prompt": "a city skyline with new towers rising, new job icons and resource crates appearing from distant unknown places, clean editorial 2D illustration, dark navy background #0b1020, amber #f59e0b and cyan #38bdf8 accents, wide 16:9 composition, lots of empty space for captions, no text, no logos, no real people, no faces"
+      "feel": "hope, expansion, possibility",
+      "audio": "ambient pads that open up gradually",
+      "motion": "horizon pan, skyline reveal",
+      "source": "generated",
+      "image": "generated/S3.png",
+      "prompt": "a bright horizon with a skyline of new towers, distant doors releasing light, a feeling of hope and possibility, cinematic editorial 2D illustration, mood-led, dark navy background #0b1020, amber #f59e0b and cyan #38bdf8 accents, wide 16:9 composition, lots of empty space for captions, no text, no logos, no real people, no faces"
     },
     {
       "id": "S4",
@@ -54,9 +63,12 @@
       "title": "TWO PATHS · One-person company or enterprise · Find your ikigai",
       "vo": "Either you run a one-person company, or you work for a large enterprise. Welcome. This is not only for people who want to run a business. It is about freedom, and about reality. If running a business is for you, go for it. We won't push you to be a business owner if that isn't you. Everyone has a different ikigai, and we help you find yours on the journey.",
       "visual": "Split screen at the end of the line: two cards, left and right, with a divider that draws down the centre.",
-      "source": "pending",
-      "image": null,
-      "prompt": "a split scene: on the left a single small office with one desk, on the right a large enterprise building, clean editorial 2D illustration, dark navy background #0b1020, amber #f59e0b and cyan #38bdf8 accents, wide 16:9 composition, lots of empty space for captions, no text, no logos, no real people, no faces"
+      "feel": "choice, clarity, respect",
+      "audio": "two-note motif that splits left and right",
+      "motion": "split-screen wipe",
+      "source": "generated",
+      "image": "generated/S4.png",
+      "prompt": "a crossroads with two calm paths, one toward a small workshop and one toward a large tower, a feeling of choice and respect, cinematic editorial 2D illustration, mood-led, dark navy background #0b1020, amber #f59e0b and cyan #38bdf8 accents, wide 16:9 composition, lots of empty space for captions, no text, no logos, no real people, no faces"
     },
     {
       "id": "S5",
@@ -68,9 +80,12 @@
       "title": "PATH A · Secure, adapt and train your bots",
       "vo": "Delivery Pilot is for business owners. The bots running your business need to be secured, adapted and trained over time. We share our wins in the community and learn from each other. We help you set up bots to manage, market and sell the way you want in a changing world. We won't give you the secrets. We'll show you how to find them yourself. We don't impose one way of doing business. We motivate self-learning. Focus on completing the business agent courses.",
       "visual": "Face left, screen recording of the Delivery Pilot roadmap page right [record it].",
-      "source": "pending",
-      "image": null,
-      "prompt": "an AI bot secured inside a glass shield, a small business storefront, bot gears being tuned, clean editorial 2D illustration, dark navy background #0b1020, amber #f59e0b and cyan #38bdf8 accents, wide 16:9 composition, lots of empty space for captions, no text, no logos, no real people, no faces"
+      "feel": "grounded, capable, in control",
+      "audio": "steady pulse, tight percussion",
+      "motion": "deliberate screen-to-face cuts",
+      "source": "generated",
+      "image": "generated/S5.png",
+      "prompt": "a bot sealed inside a glass shield beside a small shop, a feeling of control and steady capability, cinematic editorial 2D illustration, mood-led, dark navy background #0b1020, amber #f59e0b and cyan #38bdf8 accents, wide 16:9 composition, lots of empty space for captions, no text, no logos, no real people, no faces"
     },
     {
       "id": "S6",
@@ -82,9 +97,12 @@
       "title": "PATH B · Recruiter calls · 30k LinkedIn network · about 1% of contractors · 40+ contracts delivered",
       "vo": "I've ridden the tech waves before. My LinkedIn network is about 30,000 people. I'm one of about 1 percent of contractors globally who have delivered 40-plus contracts. That's why we help you get recruiter calls, and give you tools to close enterprise customers, such as live overlay tools. We're not selling one role. There are many new roles, like the forward deployed engineer, possible in the new world. Focus on getting certifications.",
       "visual": "Face left; a three-column card on the right: CONTRACT / BUSINESS / EMPLOYEE, each card lights up as it's named.",
-      "source": "pending",
-      "image": null,
-      "prompt": "a contractor badge, a network of connected people nodes, a briefcase and a rising arrow of contracts, clean editorial 2D illustration, dark navy background #0b1020, amber #f59e0b and cyan #38bdf8 accents, wide 16:9 composition, lots of empty space for captions, no text, no logos, no real people, no faces"
+      "feel": "ambition, momentum, opportunity",
+      "audio": "rising build, brighter synth",
+      "motion": "fast card reveals, arrow moves up",
+      "source": "generated",
+      "image": "generated/S6.png",
+      "prompt": "a rising arrow of connected contract badges and network nodes, a feeling of momentum and opportunity, cinematic editorial 2D illustration, mood-led, dark navy background #0b1020, amber #f59e0b and cyan #38bdf8 accents, wide 16:9 composition, lots of empty space for captions, no text, no logos, no real people, no faces"
     },
     {
       "id": "S7",
@@ -96,6 +114,9 @@
       "title": "No hard sales · No promises · A journey together",
       "vo": "No hard sales. No promises. This is a self-learning journey. I'm not promising to build you ten thousand businesses, and I know that isn't for everyone. This is a journey, and we're looking for long-term friends to grow with. This community is about learning from each other rather than competing with each other. Become part of us, and reach out to others on the same journey.",
       "visual": "Face, plain background. Calm, no music swell. No testimonials on this scene.",
+      "feel": "calm, honest, no pressure",
+      "audio": "near silence or quiet piano, no swell",
+      "motion": "still frame, no zoom",
       "source": "presenter",
       "image": null,
       "prompt": null
@@ -110,6 +131,9 @@
       "title": "CLASSROOM · No-code and coded basics · No single-vendor dependence",
       "vo": "These are the building blocks for a future job or business. We teach the basics, in no-code and coded versions, so you're ready to run your business, fix it, and not depend on one frontier vendor.",
       "visual": "Face left; course cards stacked right, with assignment checkboxes ticking.",
+      "feel": "focused, growing, hands-on",
+      "audio": "light keyboard clicks under a steady beat",
+      "motion": "screen capture, slow scroll",
       "source": "footage",
       "image": "footage/S8-classroom.jpg",
       "prompt": null
@@ -124,9 +148,12 @@
       "title": "ONSITE · Cambridge · London · Reading · Oxford · Eventbrite",
       "vo": "Onsite, we meet weekly on Eventbrite, mostly on Wednesdays, in Cambridge, London, Reading and Oxford. We expect you to become part of the community and help others on their journey. All the content is created by the community, and I start it with the projects I'm working on right now to light the fire.",
       "visual": "UK map with Cambridge lit first, then London, Reading and Oxford. Dotted path extends outward. Eventbrite shown as plain text, not a logo file.",
-      "source": "pending",
-      "image": null,
-      "prompt": "a bright meetup room with people in silhouette around a table, map pin markers for four UK cities, clean editorial 2D illustration, dark navy background #0b1020, amber #f59e0b and cyan #38bdf8 accents, wide 16:9 composition, lots of empty space for captions, no text, no logos, no real people, no faces"
+      "feel": "belonging, warmth, human",
+      "audio": "room chatter and light ambience",
+      "motion": "handheld pan across the room",
+      "source": "generated",
+      "image": "generated/S9.png",
+      "prompt": "a warm meetup room with silhouettes around a table and map-pin lights for four UK cities, a feeling of belonging, cinematic editorial 2D illustration, mood-led, dark navy background #0b1020, amber #f59e0b and cyan #38bdf8 accents, wide 16:9 composition, lots of empty space for captions, no text, no logos, no real people, no faces"
     },
     {
       "id": "S10",
@@ -138,6 +165,9 @@
       "title": "Roadmap · Sunday live · Free courses for all students",
       "vo": "Our focus is learning from each other. It's not me motivating you. You learn for yourself, from others. We record cohorts and are as transparent as we can. We meet live every Sunday, and we give out free courses for all students. Start with the roadmap, then post your phase.",
       "visual": "Face; two badges pop in: ROADMAP and FREE FOR STUDENTS.",
+      "feel": "together, steady weekly rhythm",
+      "audio": "gentle groove, calendar chime",
+      "motion": "cards slide in, check marks appear",
       "source": "footage",
       "image": "footage/S10-sunday.jpg",
       "prompt": null
@@ -152,6 +182,9 @@
       "title": "Not get-rich-fast · Students always free · Sign up and request access",
       "vo": "We are not a ten-thousand-a-month company, and this is not 'I did it, so you can do it'. This is not a get-rich-fast offer. It's an evolving community where we grow at the same speed, and we build the content together from your feedback. Students are always free. Sign up and request access.",
       "visual": "End card: Delivery Pilot mark on navy, link and button, hold 4 seconds.",
+      "feel": "invitation, relief, ready to start",
+      "audio": "resolving chord, end-card hit",
+      "motion": "end card holds 4 s, button pulses",
       "source": "footage",
       "image": "footage/S11-app.jpg",
       "prompt": null
