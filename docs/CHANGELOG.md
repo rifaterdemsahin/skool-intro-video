@@ -2,6 +2,11 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.6.1 · Visual/shot changes in versions
+
+- **Save records changes:** saving a version lists every field changed against the selected version, including the new visual/shot text, in the version notes.
+- **Activity shows the text:** visual/shot and other edits in the activity log include the new text.
+
 ## 3.6.0 · Automatic version stamp and activity log
 
 - **Version stamp is automatic:** the server fills `{{APP_VERSION}}` into every page. Asset links carry `?v=<version>`, so each release loads fresh files.

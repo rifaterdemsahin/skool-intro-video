@@ -134,7 +134,8 @@
     if (!card || !e.target.dataset.f) return;
     const s = scenes[Number(card.dataset.i)];
     s[e.target.dataset.f] = e.target.value;
-    logActivity(`edited ${s.id} ${e.target.dataset.f}`);
+    const f = e.target.dataset.f;
+    logActivity(`edited ${s.id} ${f}: "${String(e.target.value).slice(0, 120)}"`);
     if (e.target.dataset.f === 'vo') card.querySelector('label').innerHTML = `Voiceover <span class="stat">(${wordCount(s.vo)} words)</span>`;
     stats();
   });
@@ -184,10 +185,32 @@
     catch { setStatus('Clipboard blocked by the browser.', 'err'); }
   };
 
+  // Field-level changes against the selected version, so visual/shot and other edits are recorded in the version.
+  function changesSinceSelected() {
+    const base = ours.versions.find(v => v.id === ours.selectedId);
+    if (!base) return [];
+    const fields = ['time', 'name', 'path', 'framing', 'vo', 'onscreen', 'visual'];
+    const out = [];
+    const baseById = Object.fromEntries(base.scenes.map(s => [s.id, s]));
+    const curIds = new Set(scenes.map(s => s.id));
+    for (const s of scenes) {
+      const b = baseById[s.id];
+      if (!b) { out.push(`${s.id} added`); continue; }
+      for (const f of fields) {
+        if ((b[f] || '') !== (s[f] || '')) out.push(f === 'visual' ? `${s.id} visual/shot → "${(s[f] || '').slice(0, 160)}"` : `${s.id} ${f}`);
+      }
+    }
+    for (const b of base.scenes) if (!curIds.has(b.id)) out.push(`${b.id} removed`);
+    return out;
+  }
+
   $('save').onclick = async () => {
     await flushActivity();
     const label = $('label').value.trim() || `v${ours.versions.length + 1}`;
-    const body = JSON.stringify({ label, notes: $('notes').value.trim(), scenes });
+    const changes = changesSinceSelected();
+    const userNotes = $('notes').value.trim();
+    const autoNotes = changes.length ? `Changes: ${changes.join('; ')}` : '';
+    const body = JSON.stringify({ label, notes: [userNotes, autoNotes].filter(Boolean).join(' · '), scenes });
     $('save').disabled = true;
     try {
       const res = await fetch('/api/scripts?doc=ours', { method: 'POST', headers: { 'content-type': 'application/json' }, body });
