@@ -47,9 +47,13 @@ async function readStore() {
   if (existsSync(DATA_FILE)) {
     const existing = JSON.parse(await readFile(DATA_FILE, 'utf8'));
     existing.activity = existing.activity || [];
+    existing.currentPage = existing.currentPage || { path: '/review', label: '📝 Review', note: '', updatedAt: new Date().toISOString() };
     return existing;
   }
-  const store = { activity: [] };
+  const store = {
+    activity: [],
+    currentPage: { path: '/review', label: '📝 Review', note: '', updatedAt: new Date().toISOString() },
+  };
   for (const key of DOCS_KEYS) {
     const seed = await loadSeed(key);
     store[key] = {
@@ -139,6 +143,29 @@ const server = createServer(async (req, res) => {
     if (path === '/api/activity' && req.method === 'GET') {
       const store = await readStore();
       return send(res, 200, { activity: [...store.activity].reverse().slice(0, 150) });
+    }
+
+    if (path === '/api/current-page' && req.method === 'GET') {
+      const store = await readStore();
+      return send(res, 200, store.currentPage);
+    }
+
+    if (path === '/api/current-page' && req.method === 'POST') {
+      let body;
+      try {
+        body = JSON.parse(await readBody(req, 16 * 1024));
+      } catch (err) {
+        return send(res, 400, { error: err.message });
+      }
+      const p = String(body.path || '/').slice(0, 120);
+      const label = String(body.label || p).slice(0, 80);
+      const note = String(body.note || '').slice(0, 240);
+      const store = await readStore();
+      store.currentPage = { path: p, label, note, updatedAt: new Date().toISOString() };
+      store.activity.push({ id: randomUUID(), at: store.currentPage.updatedAt, action: 'current page', detail: `${label} (${p})` });
+      store.activity = store.activity.slice(-300);
+      await writeStore(store);
+      return send(res, 200, store.currentPage);
     }
 
     if (path === '/api/activity' && req.method === 'POST') {

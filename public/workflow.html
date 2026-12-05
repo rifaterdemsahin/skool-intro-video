@@ -29,6 +29,10 @@
   <main>
     <h1>🔄 Production Workflow</h1>
     <p class="lead">How this Skool intro video is designed, previsualised with AI frames and Kokoro voiceover, reviewed, recorded, and shipped — shown as UML diagrams and step-by-step stages.</p>
+    <div class="card" id="wfWhere" style="border-left:4px solid var(--ok);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <span>📍 <b>Current workflow step:</b> <span id="wfWhereText">loading…</span></span>
+      <a class="btn primary" id="wfWhereLink" href="/review" style="text-decoration:none">Go to current page →</a>
+    </div>
 
     <div class="toolbar" role="tablist">
       <button class="btn primary" data-uml="activity" id="tab-activity">UML Activity Diagram (End-to-End)</button>
@@ -248,6 +252,11 @@ flowchart LR
       document.getElementById('tab-' + k).addEventListener('click', () => showDiagram(k));
     });
     showDiagram('activity');
+    fetch('/api/current-page').then(r => r.json()).then(cp => {
+      if (!cp || !cp.path) return;
+      document.getElementById('wfWhereText').textContent = `${cp.label} (${cp.path})`;
+      document.getElementById('wfWhereLink').href = cp.path;
+    }).catch(() => {});
   </script>
 </body>
 </html>

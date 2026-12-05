@@ -71,8 +71,51 @@
     <header class="nav"><div class="nav-inner">
       <a class="brand" href="/">🚀 Delivery Pilot · Intro video</a>
       ${groupHtml}
+      <a class="link" id="whereNowPill" href="/review" title="Jump to the marked current workflow page" style="border-color:var(--ok);color:var(--ok);font-size:12px">📍 Here: …</a>
+      <button type="button" class="nav-drop-btn" id="markHereBtn" title="Mark this page as your current workflow step" style="border-color:var(--line);font-size:12px">📌 Mark current</button>
       <a class="link" href="https://www.skool.com/delivery-pilot-8938" target="_blank" rel="noopener">Skool ↗</a>
     </div></header>`;
+
+  const allItems = groups.flatMap((g) => g.items);
+  const currentMeta = allItems.find((i) => i.key === page) || { href: location.pathname, label: document.title.split('·')[0].trim() };
+
+  function applyCurrentPageUI(cp) {
+    if (!cp || !cp.path) return;
+    const pillEl = document.getElementById('whereNowPill');
+    const markBtn = document.getElementById('markHereBtn');
+    const herePath = location.pathname + (location.search === '?view=play' ? '?view=play' : '');
+    const isHere = cp.path === herePath || (cp.path === location.pathname && !location.search);
+    if (pillEl) {
+      pillEl.href = cp.path;
+      pillEl.textContent = `📍 Here: ${cp.label}`;
+      pillEl.title = cp.note ? `${cp.label} — ${cp.note}` : `Current workflow page: ${cp.path}`;
+    }
+    if (markBtn) {
+      markBtn.textContent = isHere ? '📍 Current step ✓' : '📌 Mark current';
+      markBtn.style.borderColor = isHere ? 'var(--ok)' : 'var(--line)';
+      markBtn.style.color = isHere ? 'var(--ok)' : 'var(--muted)';
+    }
+    nav.querySelectorAll('.nav-menu a').forEach((a) => {
+      const href = a.getAttribute('href');
+      a.dataset.orig = a.dataset.orig || a.textContent;
+      a.textContent = href === cp.path ? `${a.dataset.orig} 📍` : a.dataset.orig;
+    });
+  }
+
+  fetch('/api/current-page').then((r) => r.json()).then(applyCurrentPageUI).catch(() => {});
+
+  document.getElementById('markHereBtn')?.addEventListener('click', async () => {
+    const herePath = location.pathname + (location.search === '?view=play' ? '?view=play' : '');
+    const payload = { path: herePath, label: currentMeta.label };
+    try {
+      const res = await fetch('/api/current-page', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) applyCurrentPageUI(await res.json());
+    } catch {}
+  });
 
   nav.querySelectorAll('.nav-drop-btn').forEach((btn) => {
     btn.addEventListener('click', (e) => {
