@@ -2,6 +2,10 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.17.0 · Script v11, friendly tone
+
+- **Script v11:** every voice-over line rewritten in a friendly, warm tone. Facts, claims and scene order are the same as v10. Length is about 291 s (728 words), which is under the 7-minute maximum. The S3 and S6 claims are kept as you wrote them.
+
 ## 3.16.0 · Previs feedback, full screen and music slots
 
 - **Feedback per scene** with a notes box, saved in the browser. **Copy all feedback** copies every scene note and the general note as one block.
