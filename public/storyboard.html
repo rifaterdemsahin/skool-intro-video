@@ -18,6 +18,10 @@
       <div class="stat" id="timeNote" style="margin-top:8px"></div>
     </div>
 
+    <h2>Start board</h2>
+    <p class="stat">One card per scene. The picture is a reference frame from the walkthrough at the nearest moment, not a final shot. Amber cards still have placeholders.</p>
+    <div class="grid cols-3" id="board"></div>
+
     <h2>Shot list</h2>
     <div class="toolbar">
       <label class="stat">Cut:
@@ -83,6 +87,25 @@
         return `<div title="${esc(s.id)} ${esc(s.name)}" style="width:${w}%;background:${COLORS[i % COLORS.length]};color:#111;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden">${esc(s.id)}</div>`;
       }).join('');
       document.getElementById('timeNote').textContent = `${scenes.length} of ${allScenes.length} scenes · ~${total}s`;
+      document.getElementById('board').innerHTML = scenes.map((s, i) => {
+        const frameN = Math.min(13, Math.floor((i * 13) / scenes.length) + 1);
+        const hasPlaceholder = /\[[^\]]*\]/.test(s.vo + ' ' + s.onscreen);
+        const color = COLORS[i % COLORS.length];
+        return `
+        <div class="card" style="border-top:4px solid ${color}${hasPlaceholder ? ';box-shadow:0 0 0 1px #f59e0b inset' : ''}">
+          <img src="/storyboard/walk_${String(frameN).padStart(2, '0')}.jpg" alt="reference frame" style="width:100%;border-radius:10px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover">
+          <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <span class="pill" style="background:${color};color:#111">${esc(s.id)}</span>
+            <b>${esc(s.name)}</b>
+            <span class="stat">${esc(s.time)}</span>
+          </div>
+          <div style="margin-top:6px"><span class="pill ${/Path A/.test(s.path) ? 'gold' : /Path B/.test(s.path) ? 'blue' : ''}">${esc(s.path)}</span> <span class="stat">${esc(s.framing)}</span></div>
+          <p style="margin:10px 0 6px;font-size:14px">${esc(s.vo)}</p>
+          <div class="stat" style="font-size:13px">ON-SCREEN: ${esc(s.onscreen)}</div>
+          <div class="stat" style="font-size:13px;margin-top:4px">SHOT: ${esc(s.visual)}</div>
+          ${hasPlaceholder ? '<div class="flag" style="margin-top:6px;font-size:13px">⚠ has placeholder to resolve</div>' : ''}
+        </div>`;
+      }).join('');
       document.getElementById('rows').innerHTML = scenes.map((s, i) => `
         <tr>
           <td><span class="pill" style="background:${COLORS[i % COLORS.length]};color:#111">${esc(s.id)}</span><br><b>${esc(s.name)}</b></td>
