@@ -1,8 +1,8 @@
 {
   "doc": "ours",
-  "title": "Delivery Pilot — Skool intro video (ours) · v13 · vision",
+  "title": "Delivery Pilot — Skool intro video (ours) · v14 · Delivery Pilots",
   "format": "1920x1080 landscape. Face cam (own face and own voice), screen and B-roll overlays. ~150 wpm. A 9:16 cut is optional later.",
-  "source": "Target is a 7-minute video (about 420 s). Claims are Rifat's own: AI unlocks new jobs and resources; pilots get resources from unknown places; ~30k LinkedIn network; about 1% of contractors globally with 40+ contracts delivered. v11: friendly tone; same facts and claims as v10. v12: feedback from the previs page applied to S8 to S11. v13: vision line in S3 on abundance and humans focusing on creativity and value.",
+  "source": "Target is a 7-minute video (about 420 s). Claims are Rifat's own: AI unlocks new jobs and resources; pilots get resources from unknown places; ~30k LinkedIn network; about 1% of contractors globally with 40+ contracts delivered. v14: S1 stronger Skool hook, S2 classroom/skills-gap visual, S3 why we call them Delivery Pilots, S5/S6/S7/S11 previs feedback.",
   "scenes": [
     {
       "id": "S1",
@@ -30,8 +30,8 @@
       "name": "Mission and vision",
       "path": "Core",
       "framing": "Face + B-roll",
-      "vo": "We're not tied to one frontier lab. We show you different ways of working. We believe the future is bright, with more jobs rather than fewer. We expect humans to advance and reach abundance, while AI and robotics take on the admin. We become more creative and focus on delivering value. With AI, new jobs and new resources will unlock, and pilots will find these resources in places we don't know yet. I'm passionate about self-learning, and I'd love to help you get there. We share our work with each other, to keep each other motivated.",
-      "onscreen": "MISSION · VISION · With AI: new jobs and new resources unlocked",
+      "vo": "We're not tied to one frontier lab. We show you different ways of working. We believe the future is bright, with more jobs rather than fewer. That's why we call ourselves Delivery Pilots: as AI takes over continuous integration and routine admin, we stay focused on delivering value—like pilots who travel vast distances to bring back new resources and create abundance. With AI, new jobs and new resources will unlock, and pilots will find them in places we don't know yet. For the future, we need more people with the courage to become pilots—so we don't end up with an autocratic order, and so doing this work stays meaningful for all of us. I'm passionate about self-learning, and I'd love to help you get there. We share our work with each other, to keep each other motivated.",
+      "onscreen": "WHY DELIVERY PILOTS · AI runs the pipeline · Pilots deliver value & abundance",
       "visual": "Face at left third; two text cards slide in on the right, one per line. Cut to a city-skyline B-roll for the 'future' line."
     },
     {

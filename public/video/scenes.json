@@ -1,5 +1,5 @@
 {
-  "totalDuration": 240.43,
+  "totalDuration": 262.03,
   "scenes": [
     {
       "id": "s1",
@@ -18,42 +18,42 @@
     },
     {
       "id": "s4",
-      "start": 76.17,
+      "start": 97.77,
       "label": "S4 · Two paths"
     },
     {
       "id": "s5",
-      "start": 95.68,
+      "start": 117.28,
       "label": "S5 · Path A: Delivery Pilot"
     },
     {
       "id": "s6",
-      "start": 122.46,
+      "start": 144.06,
       "label": "S6 · Path B: Forward Deployed Engineer"
     },
     {
       "id": "s7",
-      "start": 154.38,
+      "start": 175.98,
       "label": "S7 · No hard sales"
     },
     {
       "id": "s8",
-      "start": 173.29,
+      "start": 194.89,
       "label": "S8 · Classroom"
     },
     {
       "id": "s9",
-      "start": 184.43,
+      "start": 206.03,
       "label": "S9 · Onsite and community"
     },
     {
       "id": "s10",
-      "start": 201.88,
+      "start": 223.48,
       "label": "S10 · Roadmap, Sunday live and free courses"
     },
     {
       "id": "s11",
-      "start": 217.41,
+      "start": 239.01,
       "label": "S11 · CTA"
     }
   ]

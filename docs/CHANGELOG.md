@@ -2,6 +2,13 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.24.0 · Delivery Pilots meaning, HyperFrames player, Workflow & Sanity
+
+- **Script v14:** S3 now explains why we call them **Delivery Pilots**—as AI takes over continuous integration and routine admin, humans focus on delivering value, bringing resources across vast distances to create abundance. Also includes S1 Skool hook, S2 classroom/skills-gap visual, S5, S6, S7 (`$10,000/month`), and S11 feedback.
+- **Previs Kokoro autoplay:** Added Kokoro VO MP3 assets (`S1`–`S11`) and auto-play on `/previs`.
+- **HyperFrames + `/player`:** Added `public/video/` HyperFrames composition, `/player` interactive player, and `skool-intro-v1.mp4` render.
+- **New pages:** `/workflow` (UML diagrams), `/sanity` (automated asset & pacing check + editorial review), and updated `/prerequisites` (Kokoro + Docker, DeepInfra, local `mflux`).
+
 ## 3.23.0 · Tools page and Kokoro set-up
 
 - **Tools page** (menu: 🧰 Tools) explains where everything is installed, how to start and stop Docker and Kokoro, how to test, and troubleshooting.
