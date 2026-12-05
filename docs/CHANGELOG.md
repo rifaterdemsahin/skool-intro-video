@@ -2,6 +2,10 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.21.0 · Music as inspiration only
+
+- **Music card** no longer has a player. It shows each frame's mood, and links to free libraries to browse for inspiration: YouTube Audio Library, Incompetech, Pixabay, Mixkit, Free Music Archive, Freesound. Nothing is played, downloaded or stored.
+
 ## 3.20.0 · Notes beside the frame in full screen
 
 - **Full screen** now shows a tall notes column on the left: scene notes, general notes, and **Copy all feedback**. Notes stay in sync with the notes below the player.

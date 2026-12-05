@@ -91,12 +91,15 @@
     <div class="card" style="margin-top:14px">
       <h3 style="margin-top:0">🎵 Music for this scene</h3>
       <p class="stat" id="musicMood"></p>
-      <audio id="musicAudio" controls preload="none" style="width:100%;margin:8px 0"></audio>
       <p class="stat" id="musicHelp"></p>
-      <p class="stat">Find a free track, then save it as <code id="musicPath"></code> in <code>public/previs/music/</code>. Check the licence and any credit line before you use it. Free sources:
-        <a href="https://pixabay.com/music/" target="_blank" rel="noopener">Pixabay Music</a> ·
+      <p class="stat">Inspiration only: listen on these sites and note what fits this frame. Nothing is played or saved here. Check the licence before you use any track.</p>
+      <p class="stat">Free libraries to browse:
         <a href="https://www.youtube.com/audiolibrary" target="_blank" rel="noopener">YouTube Audio Library</a> ·
-        <a href="https://freemusicarchive.org/" target="_blank" rel="noopener">Free Music Archive</a>
+        <a href="https://incompetech.com/music/royalty-free/" target="_blank" rel="noopener">Incompetech</a> ·
+        <a href="https://pixabay.com/music/" target="_blank" rel="noopener">Pixabay Music</a> ·
+        <a href="https://mixkit.co/free-stock-music/" target="_blank" rel="noopener">Mixkit</a> ·
+        <a href="https://freemusicarchive.org/" target="_blank" rel="noopener">Free Music Archive</a> ·
+        <a href="https://freesound.org/" target="_blank" rel="noopener">Freesound</a>
       </p>
     </div>
 
@@ -165,13 +168,9 @@
       document.getElementById('fsId').textContent = `${f.id} · ${f.name}`;
       const mood = (f.audio || '').split(',')[0].trim();
       const q = encodeURIComponent(mood || 'calm');
-      document.getElementById('musicMood').innerHTML = `Mood: <b>${esc(f.feel || '')}</b> · Sound: ${esc(f.audio || '')}. Search: <a href="https://pixabay.com/music/search/${q}/" target="_blank" rel="noopener">Pixabay</a> · <a href="https://freemusicarchive.org/search?quicksearch=${q}" target="_blank" rel="noopener">Free Music Archive</a>`;
-      const audio = document.getElementById('musicAudio');
-      const path = `/previs/music/${f.id}.mp3`;
-      document.getElementById('musicPath').textContent = `${f.id}.mp3`;
-      audio.src = `${path}?v={{APP_VERSION}}`;
-      document.getElementById('musicHelp').textContent = '';
-      audio.onerror = () => { document.getElementById('musicHelp').textContent = `No track yet. Save one as ${f.id}.mp3 in public/previs/music/.`; };
+      document.getElementById('musicMood').innerHTML = `Mood: <b>${esc(f.feel || '')}</b> · Sound: ${esc(f.audio || '')}`;
+      const tag = esc(mood || 'calm');
+      document.getElementById('musicHelp').innerHTML = `Inspiration for "${tag}": <a href="https://pixabay.com/music/search/${q}/" target="_blank" rel="noopener">Pixabay</a> · <a href="https://mixkit.co/free-stock-music/" target="_blank" rel="noopener">Mixkit</a> · <a href="https://freemusicarchive.org/search?quicksearch=${q}" target="_blank" rel="noopener">Free Music Archive</a> · <a href="https://freesound.org/search/?q=${q}" target="_blank" rel="noopener">Freesound</a>`;
       document.getElementById('counter').textContent = `Frame ${i + 1} / ${frames.length}`;
       history.replaceState(null, '', '#' + f.id);
       document.getElementById('clock').textContent = `At ${clock(elapsedAt(i))} of ${clock(elapsedAt(frames.length))}`;
