@@ -33,6 +33,16 @@
     <h1>📝 Video Review Tool</h1>
     <p class="lead">Watch the rendered HyperFrames v2 draft (<code>skool-intro-v2.mp4</code>), jump by scene, and leave timecoded feedback notes.</p>
 
+    <div class="toolbar" style="margin:0 0 12px">
+      <label class="stat">Render version
+        <select id="vsel" style="width:auto;min-width:220px">
+          <option value="v2" data-src="/video/renders/skool-intro-v2.mp4">v2 · Animated subtitles + motion graphics (current)</option>
+          <option value="v1" data-src="/video/renders/skool-intro-v1.mp4">v1 · Initial Kokoro + previs render</option>
+        </select>
+      </label>
+      <button class="btn" id="implementedBtn" title="Archive current notes as implemented and clear active notes">✅ Mark Implemented &amp; Clear Notes</button>
+    </div>
+
     <div class="rev-grid">
       <div class="rev-left">
         <video id="vid" controls preload="metadata" playsinline src="/video/renders/skool-intro-v2.mp4?v={{APP_VERSION}}"></video>
@@ -71,6 +81,10 @@
           </div>
         </div>
         <p class="stat">Shortcuts: <b>N</b> new note · <b>G</b> general note · <b>Space/K</b> play/pause · <b>J/L</b> ±5s · <b>,/.</b> ±1 frame · <b>⌘/Ctrl+Enter</b> save</p>
+        <details class="card" id="histBox">
+          <summary style="cursor:pointer;font-weight:700">🕘 Implemented Review History</summary>
+          <div id="histList" style="margin-top:10px;display:flex;flex-direction:column;gap:8px"></div>
+        </details>
       </div>
 
       <aside class="card" style="display:flex;flex-direction:column;gap:12px">
@@ -107,7 +121,11 @@
 
   <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
   <script>
-    const KEY = 'dp-review-notes-v1';
+    const KEY_PREFIX = 'dp-review-notes-';
+    const HIST_KEY = 'dp-review-history-v1';
+    const vsel = document.getElementById('vsel');
+    let VERSION = vsel.value;
+    const notesKey = () => KEY_PREFIX + VERSION;
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const fmt = (s) => {
       const m = Math.floor(s / 60);
@@ -123,8 +141,50 @@
     let total = 262;
     let stampT = 0;
     let editingId = null;
-    let notes = JSON.parse(localStorage.getItem(KEY) || '[]');
-    const save = () => localStorage.setItem(KEY, JSON.stringify(notes));
+    let notes = JSON.parse(localStorage.getItem(notesKey()) || localStorage.getItem('dp-review-notes-v1') || '[]');
+    let history = JSON.parse(localStorage.getItem(HIST_KEY) || '[]');
+    const save = () => localStorage.setItem(notesKey(), JSON.stringify(notes));
+    const saveHist = () => localStorage.setItem(HIST_KEY, JSON.stringify(history));
+
+    function renderHistory() {
+      const box = document.getElementById('histList');
+      if (!history.length) {
+        box.innerHTML = '<div class="stat">No implemented review rounds archived yet.</div>';
+        return;
+      }
+      box.innerHTML = history.map(h => `
+        <div style="background:#0d1426;border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:8px;padding:10px">
+          <div class="stat"><b>${esc(h.version)}</b> · implemented ${new Date(h.at).toLocaleString()} · ${h.count} notes</div>
+          <ul style="margin:6px 0 0 18px;font-size:13px">${(h.items || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        </div>`).join('');
+    }
+
+    vsel.addEventListener('change', () => {
+      VERSION = vsel.value;
+      const opt = vsel.selectedOptions[0];
+      vid.src = `${opt.dataset.src}?v={{APP_VERSION}}`;
+      notes = JSON.parse(localStorage.getItem(notesKey()) || '[]');
+      renderList();
+      drawTimeline();
+      updateNow();
+    });
+
+    document.getElementById('implementedBtn').addEventListener('click', () => {
+      const items = notes.map(n => `[${n.noTc ? 'GENERAL' : fmt(n.t)}] ${String(n.scene || '').toUpperCase()}: ${n.text}`);
+      history.unshift({ version: VERSION, at: new Date().toISOString(), count: notes.length, items });
+      saveHist();
+      fetch('/api/activity', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'review implemented', detail: `${VERSION}: ${notes.length} notes implemented & cleared` }),
+      }).catch(() => {});
+      notes = [];
+      localStorage.removeItem('dp-review-notes-v1');
+      save();
+      renderList();
+      drawTimeline();
+      renderHistory();
+    });
 
     function sceneAt(t) {
       let cur = scenes[0] || { id: 's1', label: 'S1', start: 0 };
@@ -286,6 +346,7 @@
       });
       drawTimeline();
       renderList();
+      renderHistory();
       updateNow();
     });
   </script>
