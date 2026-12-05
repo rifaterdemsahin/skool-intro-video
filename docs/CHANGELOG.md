@@ -2,6 +2,12 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.23.0 · Tools page and Kokoro set-up
+
+- **Tools page** (menu: 🧰 Tools) explains where everything is installed, how to start and stop Docker and Kokoro, how to test, and troubleshooting.
+- **Kokoro text-to-speech** runs in Docker on port 8880, with the model, images and VM disk on the Samsung drive. Scripts in `tools/kokoro/`: `start.sh`, `stop.sh`, `test.sh`, `env.sh`.
+- **Docker** runs through Colima. Docker Desktop was not installed, because it needs an admin password.
+
 ## 3.22.0 · PDF storyboard sheets
 
 - **⬇ PDF: this frame** prints the frame you are on (for example `/previs#S5`) as one landscape page. **⬇ PDF: all frames** prints one page per frame.
