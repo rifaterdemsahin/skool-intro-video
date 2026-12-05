@@ -68,7 +68,7 @@
       </div>
     </details>
 
-    <h2>2. Stage-by-Stage Critic &amp; Gaps</h2>
+    <h2>2. Stage-by-Stage Critic &amp; Gaps <span class="ok-pill" style="margin-left:8px">✅ Implemented in Render v4</span></h2>
     <div class="stage-cols">
       <div class="stage-card pre">
         <div class="toolbar" style="margin:0;justify-content:space-between">
@@ -220,8 +220,11 @@
         ];
         frames.forEach(f => {
           const tc = startMap[f.id] != null ? fmt(startMap[f.id]) : f.time;
-          const gaps = (PROD_GAPS[f.id] || ['🔴 Own VO needed']).join(', ');
-          lines.push(`- [${tc}] ${f.id} · ${f.name} (${f.framing || ''}): Gaps=[${gaps}] | Motion: ${f.motion || ''} | Audio: ${f.audio || ''}`);
+          const allItems = PROD_GAPS[f.id] || ['🔴 Own VO needed'];
+          const openGaps = allItems.filter(g => !g.startsWith('✓') && !g.startsWith('✅'));
+          const doneItems = allItems.filter(g => g.startsWith('✓') || g.startsWith('✅'));
+          const doneNote = doneItems.length ? ` | Implemented: [${doneItems.join(', ')}]` : '';
+          lines.push(`- [${tc}] ${f.id} · ${f.name} (${f.framing || ''}): OpenGaps=[${openGaps.join(', ')}]${doneNote} | Motion: ${f.motion || ''} | Audio: ${f.audio || ''}`);
         });
         lines.push('', `Deliverables for v${nextVer} (Render v4): resolve the red gaps above, run hyperframes check --json (0 errors), render skool-intro-v4.mp4, update /player and /review, commit, push, and deploy.`);
         return lines.join('\n');
@@ -327,7 +330,11 @@
       const startMap = {};
       (sc.scenes || []).forEach(x => { startMap[x.id.toUpperCase()] = x.start; });
       document.getElementById('edlRows').innerHTML = (mf.frames || []).map(f => {
-        const gaps = (PROD_GAPS[f.id] || ['🔴 Own VO needed']).map(g => `<span class="gap-pill" style="margin:2px 4px 2px 0">${esc(g)}</span>`).join('');
+        const items = PROD_GAPS[f.id] || ['🔴 Own VO needed'];
+        const gaps = items.map(g => {
+          const isDone = g.startsWith('✓') || g.startsWith('✅');
+          return `<span class="${isDone ? 'ok-pill' : 'gap-pill'}" style="margin:2px 4px 2px 0">${esc(g)}</span>`;
+        }).join('');
         const tc = startMap[f.id] != null ? fmt(startMap[f.id]) : f.time;
         return `<tr>
           <td><div class="edl-tc">${esc(tc)}</div><b><a href="/review">${esc(f.id)} · ${esc(f.name)}</a></b><div class="stat">${esc(f.framing || '')}</div></td>
@@ -345,8 +352,11 @@
         ];
         frames.forEach(f => {
           const tc = startMap[f.id] != null ? fmt(startMap[f.id]) : f.time;
-          const gaps = (PROD_GAPS[f.id] || ['🔴 Own VO needed']).join(', ');
-          lines.push(`- [${tc}] ${f.id} · ${f.name} (${f.framing || ''}): Gaps=[${gaps}] | Motion: ${f.motion || ''} | Audio: ${f.audio || ''}`);
+          const allItems = PROD_GAPS[f.id] || ['🔴 Own VO needed'];
+          const openGaps = allItems.filter(g => !g.startsWith('✓') && !g.startsWith('✅'));
+          const doneItems = allItems.filter(g => g.startsWith('✓') || g.startsWith('✅'));
+          const doneNote = doneItems.length ? ` | Implemented: [${doneItems.join(', ')}]` : '';
+          lines.push(`- [${tc}] ${f.id} · ${f.name} (${f.framing || ''}): OpenGaps=[${openGaps.join(', ')}]${doneNote} | Motion: ${f.motion || ''} | Audio: ${f.audio || ''}`);
         });
         lines.push('', `Deliverables for v${nextVer} (Render v4): resolve the red gaps above, run hyperframes check --json (0 errors), render skool-intro-v4.mp4, update /player and /review, commit, push, and deploy.`);
         return lines.join('\n');
