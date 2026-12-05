@@ -110,7 +110,7 @@
     const frame = document.getElementById('frame');
     const canvas = document.getElementById('draw');
     const ctx = canvas.getContext('2d');
-    const status = (m, c = '') => { const el = document.getElementById('status'); el.textContent = m; el.className = 'status ' + c; };
+    const showStatus = (m, c = '') => { const el = document.getElementById('status'); el.textContent = m; el.className = 'status ' + c; };
 
     function data() { const id = scenes[idx] ? scenes[idx].id : 'none'; drawings[id] = drawings[id] || { items: [] }; return drawings[id]; }
     function save() { localStorage.setItem(KEY, JSON.stringify(drawings)); }
