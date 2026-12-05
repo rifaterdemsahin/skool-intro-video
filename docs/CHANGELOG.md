@@ -2,6 +2,11 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.11.0 · Format layout from the S1 sketch
+
+- **Layout:** stage band on top; title full width under it (y 21–34%); your picture as a tall column bottom-left (x 2–25%, y 43–97%); visual beside it (x 28–95%, y 37–89%); caption under the visual.
+- **Source:** the S1 drawing feedback (pen, box and note marks) from the format drawing tool.
+
 ## 3.10.0 · Format drawing tool
 
 - **Drawing tool** on the format page: pen, box and numbered notes over the 1920×1080 frame, with undo and clear. Each scene keeps its own drawing in this browser.
