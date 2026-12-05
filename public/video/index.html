@@ -14,141 +14,114 @@
         --muted: #9aa6c4;
         --brand: #f59e0b;
         --accent: #38bdf8;
+        --ok: #34d399;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body {
-        width: 1920px;
-        height: 1080px;
-        overflow: hidden;
-        background: var(--bg);
-        color: var(--ink);
+        width: 1920px; height: 1080px; overflow: hidden;
+        background: var(--bg); color: var(--ink);
         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       }
-      #root {
-        position: relative;
-        width: 1920px;
-        height: 1080px;
-        overflow: hidden;
-        background: radial-gradient(circle at 70% 25%, #131f3d 0%, #0b1020 75%);
-      }
-      .scene {
-        position: absolute;
-        inset: 0;
-        width: 1920px;
-        height: 1080px;
-      }
-      .scene-inner {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        padding: 54px 96px;
-      }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+      .scene { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+      .scene-inner { position: relative; width: 100%; height: 100%; }
+      .bg-wrap { position: absolute; inset: 0; overflow: hidden; }
+      .bg-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .bg-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,16,32,0.82) 0%, rgba(11,16,32,0.58) 50%, rgba(11,16,32,0.88) 100%); }
       .stage-bar {
-        position: absolute;
-        left: 96px;
-        right: 96px;
-        top: 54px;
-        height: 76px;
-        display: flex;
-        align-items: center;
-        gap: 18px;
-        padding: 0 28px;
-        background: rgba(16, 26, 51, 0.92);
-        border: 1px solid var(--line);
-        border-radius: 16px;
+        position: absolute; left: 96px; right: 96px; top: 52px; height: 72px;
+        display: flex; align-items: center; gap: 18px; padding: 0 26px;
+        background: rgba(16, 26, 51, 0.88); border: 1px solid var(--line); border-radius: 16px;
       }
-      .tag {
-        background: var(--brand);
-        color: #111;
-        font-weight: 800;
-        font-size: 24px;
-        padding: 6px 18px;
-        border-radius: 999px;
-      }
-      .stage-name {
-        font-weight: 700;
-        font-size: 28px;
-        color: var(--ink);
-      }
+      .tag { background: var(--brand); color: #111; font-weight: 800; font-size: 22px; padding: 5px 16px; border-radius: 999px; }
+      .stage-name { font-weight: 700; font-size: 26px; color: var(--ink); }
       .path-pill {
-        margin-left: auto;
-        font-size: 22px;
-        font-weight: 700;
-        color: var(--accent);
-        background: rgba(56, 189, 248, 0.12);
-        border: 1px solid rgba(56, 189, 248, 0.35);
-        padding: 6px 16px;
-        border-radius: 999px;
+        margin-left: auto; font-size: 20px; font-weight: 700; color: var(--accent);
+        background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
+        padding: 5px 15px; border-radius: 999px;
       }
-      .headline {
-        position: absolute;
-        left: 96px;
-        right: 96px;
-        top: 152px;
-        height: 120px;
-        display: flex;
-        align-items: center;
-      }
-      .headline h2 {
-        font-size: 46px;
-        line-height: 1.18;
-        font-weight: 800;
-        color: #ffffff;
-        letter-spacing: -0.02em;
-      }
-      .visual-box {
-        position: absolute;
-        left: 520px;
-        top: 288px;
-        width: 1304px;
-        height: 536px;
-        border-radius: 20px;
-        overflow: hidden;
-        border: 2px solid var(--line);
-        background: #070b16;
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      }
-      .visual-img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-      }
+      .headline { position: absolute; left: 96px; right: 96px; top: 144px; height: 110px; display: flex; align-items: center; }
+      .headline h2 { font-size: 46px; line-height: 1.15; font-weight: 800; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,0.6); }
       .presenter {
-        position: absolute;
-        left: 96px;
-        top: 324px;
-        width: 384px;
-        height: 500px;
-        border-radius: 20px;
-        overflow: hidden;
-        border: 3px solid var(--brand);
-        background: #0d1426;
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        position: absolute; left: 96px; top: 278px; width: 360px; height: 480px;
+        border-radius: 20px; overflow: hidden; border: 3px solid var(--brand);
+        background: #0d1426; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
       }
-      .presenter img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
+      .presenter img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .overlay-zone {
+        position: absolute; left: 500px; right: 96px; top: 278px; bottom: 180px;
+        display: flex; flex-direction: column; justify-content: flex-start; gap: 16px;
       }
-      .caption-bar {
-        position: absolute;
-        left: 96px;
-        right: 96px;
-        bottom: 48px;
-        min-height: 112px;
-        background: rgba(11, 18, 36, 0.94);
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        padding: 16px 26px;
-        display: flex;
-        align-items: center;
+      .card-stack { display: flex; flex-direction: column; gap: 14px; }
+      .step-pill {
+        background: rgba(16, 26, 51, 0.9); border: 1px solid var(--accent);
+        border-left: 6px solid var(--brand); border-radius: 14px;
+        padding: 16px 24px; font-size: 28px; font-weight: 700; color: #fff;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.4);
       }
-      .caption-bar p {
-        font-size: 20px;
-        line-height: 1.32;
-        color: var(--ink);
+      .info-card {
+        background: rgba(16, 26, 51, 0.9); border: 1px solid var(--line);
+        border-radius: 16px; padding: 16px 24px; display: flex; flex-direction: column; gap: 4px;
+      }
+      .info-card b { font-size: 26px; color: var(--brand); }
+      .info-card span { font-size: 22px; color: var(--ink); }
+      .bfa-row { display: flex; align-items: center; gap: 14px; }
+      .bfa-box {
+        flex: 1; text-align: center; background: rgba(16, 26, 51, 0.92);
+        border: 2px solid var(--accent); border-radius: 14px; padding: 16px; font-size: 26px; font-weight: 800;
+      }
+      .bfa-arr { font-size: 30px; color: var(--brand); font-weight: 800; }
+      .svg-card {
+        background: rgba(16, 26, 51, 0.92); border: 1px solid var(--line);
+        border-radius: 16px; padding: 14px 22px;
+      }
+      .mini-title { font-size: 22px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+      .jcurve { width: 100%; height: 96px; }
+      .formula-box {
+        background: rgba(16, 26, 51, 0.92); border: 2px solid var(--brand);
+        border-radius: 16px; padding: 16px 24px; font-size: 34px; font-weight: 800; color: #fff;
+        display: flex; align-items: center; gap: 16px;
+      }
+      .formula-box span { color: var(--brand); }
+      .formula-box small { margin-left: auto; font-size: 20px; color: var(--accent); font-weight: 600; }
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .col-box {
+        background: rgba(16, 26, 51, 0.92); border: 1px solid var(--line);
+        border-radius: 14px; padding: 16px 20px; display: flex; flex-direction: column; gap: 4px;
+      }
+      .col-box.accent { border-color: var(--accent); }
+      .col-box b { font-size: 24px; color: var(--brand); }
+      .col-box span { font-size: 20px; color: var(--ink); }
+      .muted-sm { font-size: 20px; color: var(--muted); margin-top: 4px; }
+      .thumb-card {
+        display: flex; align-items: center; gap: 18px;
+        background: rgba(16, 26, 51, 0.92); border: 1px solid var(--line); border-radius: 16px; padding: 12px 18px;
+      }
+      .thumb-card img { width: 180px; height: 102px; object-fit: cover; border-radius: 10px; }
+      .thumb-card b { display: block; font-size: 24px; color: var(--brand); }
+      .thumb-card span { font-size: 20px; color: var(--ink); }
+      .cta-box {
+        background: var(--brand); color: #111; border-radius: 16px;
+        padding: 18px 26px; font-size: 30px; font-weight: 800; text-align: center;
+      }
+      .lower-third {
+        position: absolute; left: 96px; bottom: 188px;
+        background: rgba(11, 18, 36, 0.94); border-left: 6px solid var(--brand);
+        border: 1px solid var(--line); border-left-width: 6px;
+        border-radius: 12px; padding: 12px 22px; max-width: 960px;
+      }
+      .lt-name { font-size: 24px; font-weight: 800; color: #fff; }
+      .lt-sub { font-size: 18px; color: var(--accent); margin-top: 2px; }
+      .subtitles-zone {
+        position: absolute; left: 160px; right: 160px; bottom: 56px; height: 96px;
+        display: flex; align-items: center; justify-content: center; pointer-events: none;
+      }
+      .sub-line {
+        position: absolute; opacity: 0;
+        background: rgba(7, 11, 22, 0.92); border: 1px solid rgba(245, 158, 11, 0.45);
+        border-radius: 14px; padding: 14px 32px;
+        font-size: 32px; font-weight: 700; color: #ffffff; text-align: center;
+        box-shadow: 0 12px 32px rgba(0,0,0,0.65);
       }
     </style>
   </head>
@@ -164,167 +137,381 @@
     >
       <section id="s1" class="scene clip" data-start="0" data-duration="10.08" data-track-index="0" style="z-index:10">
         <div class="scene-inner">
+          <div class="bg-wrap"><img class="bg-img" src="assets/images/S1.png" alt="S1" /><div class="bg-scrim"></div></div>
           <div class="stage-bar">
             <span class="tag">S1</span>
             <span class="stage-name">Hook</span>
             <span class="path-pill">Core</span>
           </div>
           <div class="headline"><h2>Delivery Pilot Skool · Build AI skills or automate your business</h2></div>
-          <div class="visual-box">
-            <img class="visual-img" src="assets/images/S1.png" alt="S1" />
-          </div>
           <div class="presenter"><img src="assets/images/presenter-1.png" alt="Presenter" /></div>
-          <div class="caption-bar"><p>Stop scrolling. If you want to build real AI skills, land enterprise work, or automate your business without the hype—welcome to the Delivery Pilot Skool community.</p></div>
+          <div class="overlay-zone">
+            
+        <div class="card-stack" data-anim="stagger">
+          <div class="anim-item step-pill">1 · Make Money with AI</div>
+          <div class="anim-item step-pill">2 · Save Money &amp; Time</div>
+          <div class="anim-item step-pill">3 · Build a Customer Base</div>
+          <div class="anim-item step-pill">4 · Get Recognised for AI Skills</div>
+        </div>
+          </div>
+          <div class="subtitles-zone">
+            <div id="s1-sub-0" class="sub-line">Stop scrolling. If you want to build real AI skills,</div>
+          <div id="s1-sub-1" class="sub-line">land enterprise work, or automate your business without the hype—welcome</div>
+          <div id="s1-sub-2" class="sub-line">to the Delivery Pilot Skool community.</div>
+          </div>
         </div>
       </section>
       <section id="s2" class="scene clip" data-start="10.08" data-duration="44.06" data-track-index="0" style="z-index:11">
         <div class="scene-inner">
+          <div class="bg-wrap"><img class="bg-img" src="assets/images/S2.png" alt="S2" /><div class="bg-scrim"></div></div>
           <div class="stage-bar">
             <span class="tag">S2</span>
             <span class="stage-name">Who</span>
             <span class="path-pill">Core</span>
           </div>
           <div class="headline"><h2>Rifat Erdem Sahin · Founder, Delivery Pilot</h2></div>
-          <div class="visual-box">
-            <img class="visual-img" src="assets/images/S2.png" alt="S2" />
-          </div>
           <div class="presenter"><img src="assets/images/presenter-1.png" alt="Presenter" /></div>
-          <div class="caption-bar"><p>Hi, I&#39;m Rifat Erdem Sahin, from Cambridge, UK. Delivery Pilot is a friendly community where we build AI systems, fix them, and make them simple enough for you to adapt. We gather real-life feedback from our members and mix it with the online audience. I&#39;ve worked at Microsoft, IBM, Accenture, Capgemini and Goldman Sachs, and I have over 600 repos on GitHub. I love the creative process, and I love sharing it. I know newcomers can find the new economy hard to get into, and I want to help. This is not a hard-sell community. Our goal is to make it easier for you to help yourself and grow through self-learning. We also connect you with partners in the community who can help with your roadmap.</p></div>
+          <div class="overlay-zone">
+            
+        <div class="lower-third anim-item">
+          <div class="lt-name">Rifat Erdem Sahin · Founder, Delivery Pilot</div>
+          <div class="lt-sub">linkedin.com/in/rifaterdemsahin · 600+ GitHub Repos · Cambridge, UK</div>
+        </div>
+        <div class="card-stack" data-anim="stagger">
+          <div class="anim-item info-card"><b>🖥️ Delivery Pilot Community</b><span>skool.com/delivery-pilot-8938 · Classroom &amp; Digital Board</span></div>
+          <div class="anim-item bfa-row">
+            <span class="bfa-box">🔨 BUILD</span><span class="bfa-arr">→</span>
+            <span class="bfa-box">🔧 FIX</span><span class="bfa-arr">→</span>
+            <span class="bfa-box">🔄 ADAPT</span>
+          </div>
+          <div class="anim-item info-card"><b>🌉 Closing the Skills Gap</b><span>Newcomers → Confident AI Builders</span></div>
+        </div>
+          </div>
+          <div class="subtitles-zone">
+            <div id="s2-sub-0" class="sub-line">Hi, I&#39;m Rifat Erdem Sahin, from Cambridge, UK. Delivery Pilot</div>
+          <div id="s2-sub-1" class="sub-line">is a friendly community where we build AI systems, fix</div>
+          <div id="s2-sub-2" class="sub-line">them, and make them simple enough for you to adapt.</div>
+          <div id="s2-sub-3" class="sub-line">We gather real-life feedback from our members and mix it</div>
+          <div id="s2-sub-4" class="sub-line">with the online audience. I&#39;ve worked at Microsoft, IBM, Accenture,</div>
+          <div id="s2-sub-5" class="sub-line">Capgemini and Goldman Sachs, and I have over 600 repos</div>
+          <div id="s2-sub-6" class="sub-line">on GitHub. I love the creative process, and I love</div>
+          <div id="s2-sub-7" class="sub-line">sharing it. I know newcomers can find the new economy</div>
+          <div id="s2-sub-8" class="sub-line">hard to get into, and I want to help. This</div>
+          <div id="s2-sub-9" class="sub-line">is not a hard-sell community. Our goal is to make</div>
+          <div id="s2-sub-10" class="sub-line">it easier for you to help yourself and grow through</div>
+          <div id="s2-sub-11" class="sub-line">self-learning. We also connect you with partners in the community</div>
+          <div id="s2-sub-12" class="sub-line">who can help with your roadmap.</div>
+          </div>
         </div>
       </section>
       <section id="s3" class="scene clip" data-start="54.14" data-duration="43.63" data-track-index="0" style="z-index:12">
         <div class="scene-inner">
+          <div class="bg-wrap"><img class="bg-img" src="assets/images/S3.png" alt="S3" /><div class="bg-scrim"></div></div>
           <div class="stage-bar">
             <span class="tag">S3</span>
             <span class="stage-name">Mission and vision</span>
             <span class="path-pill">Core</span>
           </div>
           <div class="headline"><h2>WHY DELIVERY PILOTS · AI runs the pipeline · Pilots deliver value &amp; abundance</h2></div>
-          <div class="visual-box">
-            <img class="visual-img" src="assets/images/S3.png" alt="S3" />
-          </div>
           <div class="presenter"><img src="assets/images/presenter-1.png" alt="Presenter" /></div>
-          <div class="caption-bar"><p>We&#39;re not tied to one frontier lab. We show you different ways of working. We believe the future is bright, with more jobs rather than fewer. That&#39;s why we call ourselves Delivery Pilots: as AI takes over continuous integration and routine admin, we stay focused on delivering value—like pilots who travel vast distances to bring back new resources and create abundance. With AI, new jobs and new resources will unlock, and pilots will find them in places we don&#39;t know yet. For the future, we need more people with the courage to become pilots—so we don&#39;t end up with an autocratic order, and so doing this work stays meaningful for all of us. I&#39;m passionate about self-learning, and I&#39;d love to help you get there. We share our work with each other, to keep each other motivated.</p></div>
+          <div class="overlay-zone">
+            
+        <div class="lower-third anim-item">
+          <div class="lt-name">DELIVERY PILOT</div>
+          <div class="lt-sub">Integration = putting code together · Delivery = creating meaningful value</div>
+        </div>
+        <div class="card-stack" data-anim="stagger">
+          <div class="anim-item svg-card">
+            <div class="mini-title">📈 More Jobs · The AI J-Curve</div>
+            <svg viewBox="0 0 360 110" class="jcurve">
+              <path d="M 15 65 Q 75 98 135 80 T 340 16" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="340" cy="16" r="7" fill="#f59e0b"/>
+            </svg>
+          </div>
+          <div class="anim-item formula-box">UNKNOWN <span>→</span> KNOWN <small>New Resources &amp; Abundance</small></div>
+          <div class="anim-item info-card"><b>✈️ Courage &amp; Freedom</b><span>More Pilots = Less Autocratic Order · GitHub &amp; Web Pages Built</span></div>
+        </div>
+          </div>
+          <div class="subtitles-zone">
+            <div id="s3-sub-0" class="sub-line">We&#39;re not tied to one frontier lab. We show you</div>
+          <div id="s3-sub-1" class="sub-line">different ways of working. We believe the future is bright,</div>
+          <div id="s3-sub-2" class="sub-line">with more jobs rather than fewer. That&#39;s why we call</div>
+          <div id="s3-sub-3" class="sub-line">ourselves Delivery Pilots: as AI takes over continuous integration and</div>
+          <div id="s3-sub-4" class="sub-line">routine admin, we stay focused on delivering value—like pilots who</div>
+          <div id="s3-sub-5" class="sub-line">travel vast distances to bring back new resources and create</div>
+          <div id="s3-sub-6" class="sub-line">abundance. With AI, new jobs and new resources will unlock,</div>
+          <div id="s3-sub-7" class="sub-line">and pilots will find them in places we don&#39;t know</div>
+          <div id="s3-sub-8" class="sub-line">yet. For the future, we need more people with the</div>
+          <div id="s3-sub-9" class="sub-line">courage to become pilots—so we don&#39;t end up with an</div>
+          <div id="s3-sub-10" class="sub-line">autocratic order, and so doing this work stays meaningful for</div>
+          <div id="s3-sub-11" class="sub-line">all of us. I&#39;m passionate about self-learning, and I&#39;d love</div>
+          <div id="s3-sub-12" class="sub-line">to help you get there. We share our work with</div>
+          <div id="s3-sub-13" class="sub-line">each other, to keep each other motivated.</div>
+          </div>
         </div>
       </section>
       <section id="s4" class="scene clip" data-start="97.77" data-duration="19.51" data-track-index="0" style="z-index:13">
         <div class="scene-inner">
+          <div class="bg-wrap"><img class="bg-img" src="assets/images/S4.png" alt="S4" /><div class="bg-scrim"></div></div>
           <div class="stage-bar">
             <span class="tag">S4</span>
             <span class="stage-name">Two paths</span>
             <span class="path-pill">Core</span>
           </div>
           <div class="headline"><h2>TWO PATHS · One-person company or enterprise · Find your ikigai</h2></div>
-          <div class="visual-box">
-            <img class="visual-img" src="assets/images/S4.png" alt="S4" />
-          </div>
           <div class="presenter"><img src="assets/images/presenter-1.png" alt="Presenter" /></div>
-          <div class="caption-bar"><p>Maybe you run a one-person company, or maybe you work for a large enterprise. Either way, welcome! This isn&#39;t only for people who want to run a business. It&#39;s about freedom, and about what&#39;s real for you. If running a business feels right, go for it. If it isn&#39;t for you, that&#39;s completely fine. Everyone has a different ikigai, and we&#39;ll help you find yours along the way.</p></div>
+          <div class="overlay-zone">
+            
+        <div class="lower-third anim-item">
+          <div class="lt-name">IKIGAI</div>
+          <div class="lt-sub">What you love × What you're good at × What the world needs × What pays</div>
+        </div>
+        <div class="card-stack" data-anim="stagger">
+          <div class="anim-item two-col">
+            <div class="col-box"><b>Employee</b><span>1 Customer (Your Employer)</span></div>
+            <div class="col-box accent"><b>1-Person Company</b><span>Multiple Customers</span></div>
+          </div>
+          <div class="anim-item svg-card" style="display:flex;align-items:center;gap:18px">
+            <svg viewBox="0 0 120 120" width="92" height="92">
+              <circle cx="60" cy="36" r="24" fill="rgba(245,158,11,0.32)" stroke="#f59e0b" stroke-width="2"/>
+              <circle cx="60" cy="84" r="24" fill="rgba(56,189,248,0.32)" stroke="#38bdf8" stroke-width="2"/>
+              <circle cx="36" cy="60" r="24" fill="rgba(52,211,153,0.32)" stroke="#34d399" stroke-width="2"/>
+              <circle cx="84" cy="60" r="24" fill="rgba(248,113,113,0.32)" stroke="#f87171" stroke-width="2"/>
+            </svg>
+            <div><b>AI Makes Ikigai Easier</b><div class="muted-sm">Find your own path without pressure</div></div>
+          </div>
+        </div>
+          </div>
+          <div class="subtitles-zone">
+            <div id="s4-sub-0" class="sub-line">Maybe you run a one-person company, or maybe you work</div>
+          <div id="s4-sub-1" class="sub-line">for a large enterprise. Either way, welcome! This isn&#39;t only</div>
+          <div id="s4-sub-2" class="sub-line">for people who want to run a business. It&#39;s about</div>
+          <div id="s4-sub-3" class="sub-line">freedom, and about what&#39;s real for you. If running a</div>
+          <div id="s4-sub-4" class="sub-line">business feels right, go for it. If it isn&#39;t for</div>
+          <div id="s4-sub-5" class="sub-line">you, that&#39;s completely fine. Everyone has a different ikigai, and</div>
+          <div id="s4-sub-6" class="sub-line">we&#39;ll help you find yours along the way.</div>
+          </div>
         </div>
       </section>
       <section id="s5" class="scene clip" data-start="117.28" data-duration="26.78" data-track-index="0" style="z-index:14">
         <div class="scene-inner">
+          <div class="bg-wrap"><img class="bg-img" src="assets/images/S5.png" alt="S5" /><div class="bg-scrim"></div></div>
           <div class="stage-bar">
             <span class="tag">S5</span>
             <span class="stage-name">Path A: Delivery Pilot</span>
             <span class="path-pill">Path A · Business owners</span>
           </div>
           <div class="headline"><h2>PATH A · Secure, adapt and train your bots</h2></div>
-          <div class="visual-box">
-            <img class="visual-img" src="assets/images/S5.png" alt="S5" />
-          </div>
           <div class="presenter"><img src="assets/images/presenter-1.png" alt="Presenter" /></div>
-          <div class="caption-bar"><p>Delivery Pilot is not just for business owners—it&#39;s for anyone building with AI. The bots running your business or workflow need to be secured, adapted and trained over time, and we help with that. We share our wins and learn from each other. We&#39;ll help you set up bots to manage, market and sell the way you want, in a changing world. We won&#39;t hand you the secrets. We&#39;ll show you how to find them yourself. There&#39;s no single way to run a business here. You can start with the business agent courses.</p></div>
+          <div class="overlay-zone">
+            
+        <div class="card-stack" data-anim="stagger">
+          <div class="anim-item step-pill">🛡️ Secure Your Bots</div>
+          <div class="anim-item step-pill">🔄 Adapt Over Time</div>
+          <div class="anim-item step-pill">🎯 Train to Market &amp; Sell</div>
+          <div class="anim-item thumb-card">
+            <img src="assets/images/S8-classroom.jpg" alt="Skool Business Agent Courses"/>
+            <div><b>Skool Business Agent Courses</b><span>Classroom modules for builders &amp; owners</span></div>
+          </div>
+        </div>
+          </div>
+          <div class="subtitles-zone">
+            <div id="s5-sub-0" class="sub-line">Delivery Pilot is not just for business owners—it&#39;s for anyone</div>
+          <div id="s5-sub-1" class="sub-line">building with AI. The bots running your business or workflow</div>
+          <div id="s5-sub-2" class="sub-line">need to be secured, adapted and trained over time, and</div>
+          <div id="s5-sub-3" class="sub-line">we help with that. We share our wins and learn</div>
+          <div id="s5-sub-4" class="sub-line">from each other. We&#39;ll help you set up bots to</div>
+          <div id="s5-sub-5" class="sub-line">manage, market and sell the way you want, in a</div>
+          <div id="s5-sub-6" class="sub-line">changing world. We won&#39;t hand you the secrets. We&#39;ll show</div>
+          <div id="s5-sub-7" class="sub-line">you how to find them yourself. There&#39;s no single way</div>
+          <div id="s5-sub-8" class="sub-line">to run a business here. You can start with the</div>
+          <div id="s5-sub-9" class="sub-line">business agent courses.</div>
+          </div>
         </div>
       </section>
       <section id="s6" class="scene clip" data-start="144.06" data-duration="31.92" data-track-index="0" style="z-index:15">
         <div class="scene-inner">
+          <div class="bg-wrap"><img class="bg-img" src="assets/images/S6.png" alt="S6" /><div class="bg-scrim"></div></div>
           <div class="stage-bar">
             <span class="tag">S6</span>
             <span class="stage-name">Path B: Forward Deployed Engineer</span>
             <span class="path-pill">Path B · Forward Deployed Engineers</span>
           </div>
           <div class="headline"><h2>PATH B · Recruiter calls · 30k LinkedIn network · about 1% of contractors · 40+ contracts delivered</h2></div>
-          <div class="visual-box">
-            <img class="visual-img" src="assets/images/S6.png" alt="S6" />
-          </div>
           <div class="presenter"><img src="assets/images/presenter-1.png" alt="Presenter" /></div>
-          <div class="caption-bar"><p>I&#39;ve ridden the tech waves before. My LinkedIn network is about 30,000 people, and I&#39;m one of about 1 percent of contractors worldwide who have delivered 40-plus contracts. That&#39;s why we help you get recruiter calls, and give you tools to win enterprise customers, like live overlay tools. I&#39;ve used AI agents to build this myself—humans and automations working together. And there isn&#39;t just one role to aim for. Many new roles are opening up, such as the forward deployed engineer. Focus on getting certifications, and we&#39;ll help you find your path.</p></div>
+          <div class="overlay-zone">
+            
+        <div class="lower-third anim-item">
+          <div class="lt-name">FORWARD DEPLOYED ENGINEER</div>
+          <div class="lt-sub">Embedded AI engineer closing enterprise deals · gateway.deliverypilot.net</div>
+        </div>
+        <div class="card-stack" data-anim="stagger">
+          <div class="anim-item info-card"><b>🎓 Ultimate IT Contractor (Udemy) + LinkedIn</b><span>30,000+ Network · Top 1% · 40+ Contracts Delivered</span></div>
+          <div class="anim-item two-col">
+            <div class="col-box"><b>📞 Recruiter Calls</b><span>Enterprise pipeline B-roll</span></div>
+            <div class="col-box accent"><b>🥽 Live Overlay HUD</b><span>Real-time call practice</span></div>
+          </div>
+          <div class="anim-item step-pill">🌐 gateway.deliverypilot.net · Humans + Agents</div>
+        </div>
+          </div>
+          <div class="subtitles-zone">
+            <div id="s6-sub-0" class="sub-line">I&#39;ve ridden the tech waves before. My LinkedIn network is</div>
+          <div id="s6-sub-1" class="sub-line">about 30,000 people, and I&#39;m one of about 1 percent</div>
+          <div id="s6-sub-2" class="sub-line">of contractors worldwide who have delivered 40-plus contracts. That&#39;s why</div>
+          <div id="s6-sub-3" class="sub-line">we help you get recruiter calls, and give you tools</div>
+          <div id="s6-sub-4" class="sub-line">to win enterprise customers, like live overlay tools. I&#39;ve used</div>
+          <div id="s6-sub-5" class="sub-line">AI agents to build this myself—humans and automations working together.</div>
+          <div id="s6-sub-6" class="sub-line">And there isn&#39;t just one role to aim for. Many</div>
+          <div id="s6-sub-7" class="sub-line">new roles are opening up, such as the forward deployed</div>
+          <div id="s6-sub-8" class="sub-line">engineer. Focus on getting certifications, and we&#39;ll help you find</div>
+          <div id="s6-sub-9" class="sub-line">your path.</div>
+          </div>
         </div>
       </section>
       <section id="s7" class="scene clip" data-start="175.98" data-duration="18.91" data-track-index="0" style="z-index:16">
         <div class="scene-inner">
+          <div class="bg-wrap"><img class="bg-img" src="assets/images/S7.png" alt="S7" /><div class="bg-scrim"></div></div>
           <div class="stage-bar">
             <span class="tag">S7</span>
             <span class="stage-name">No hard sales</span>
             <span class="path-pill">Core</span>
           </div>
           <div class="headline"><h2>No hard sales · No promises · A journey together</h2></div>
-          <div class="visual-box">
-            <img class="visual-img" src="assets/images/S7.png" alt="S7" />
-          </div>
           <div class="presenter"><img src="assets/images/presenter-1.png" alt="Presenter" /></div>
-          <div class="caption-bar"><p>No hard sales, and no promises. This is a self-learning journey. I can&#39;t promise to build you a ten-thousand-dollar-a-month business, and I know this isn&#39;t for everyone. It&#39;s a journey, and I&#39;m looking for long-term friends to grow with. Here, we learn from each other, not compete with each other. Come and join us, and reach out to others on the same journey.</p></div>
+          <div class="overlay-zone">
+            
+        <div class="card-stack" data-anim="stagger">
+          <div class="anim-item info-card"><b>🤝 Real Community, Zero Hype</b><span>Long-term friends learning together</span></div>
+          <div class="anim-item step-pill">✕ No Hard Sales · No $10,000/month Promise</div>
+        </div>
+          </div>
+          <div class="subtitles-zone">
+            <div id="s7-sub-0" class="sub-line">No hard sales, and no promises. This is a self-learning</div>
+          <div id="s7-sub-1" class="sub-line">journey. I can&#39;t promise to build you a ten-thousand-dollar-a-month business,</div>
+          <div id="s7-sub-2" class="sub-line">and I know this isn&#39;t for everyone. It&#39;s a journey,</div>
+          <div id="s7-sub-3" class="sub-line">and I&#39;m looking for long-term friends to grow with. Here,</div>
+          <div id="s7-sub-4" class="sub-line">we learn from each other, not compete with each other.</div>
+          <div id="s7-sub-5" class="sub-line">Come and join us, and reach out to others on</div>
+          <div id="s7-sub-6" class="sub-line">the same journey.</div>
+          </div>
         </div>
       </section>
       <section id="s8" class="scene clip" data-start="194.89" data-duration="11.14" data-track-index="0" style="z-index:17">
         <div class="scene-inner">
+          <div class="bg-wrap"><img class="bg-img" src="assets/images/S8-classroom.jpg" alt="S8" /><div class="bg-scrim"></div></div>
           <div class="stage-bar">
             <span class="tag">S8</span>
             <span class="stage-name">Classroom</span>
             <span class="path-pill">Core</span>
           </div>
           <div class="headline"><h2>CLASSROOM · No-code and coded basics · No single-vendor dependence</h2></div>
-          <div class="visual-box">
-            <img class="visual-img" src="assets/images/S8-classroom.jpg" alt="S8" />
-          </div>
           <div class="presenter"><img src="assets/images/presenter-1.png" alt="Presenter" /></div>
-          <div class="caption-bar"><p>These are the building blocks for a future job or business. The more pilots there are, the less authoritarian the system becomes. We teach the basics, in no-code and coded versions, so you&#39;re ready to run your business and fix it when it needs fixing. You won&#39;t have to depend on one frontier vendor.</p></div>
+          <div class="overlay-zone">
+            
+        <div class="card-stack" data-anim="stagger">
+          <div class="anim-item two-col">
+            <div class="col-box"><b>🧩 No-Code Basics</b><span>Fast automation foundations</span></div>
+            <div class="col-box accent"><b>💻 Coded Versions</b><span>Own &amp; fix your stack</span></div>
+          </div>
+          <div class="anim-item step-pill">🔓 No Single-Vendor Dependence</div>
+        </div>
+          </div>
+          <div class="subtitles-zone">
+            <div id="s8-sub-0" class="sub-line">These are the building blocks for a future job or</div>
+          <div id="s8-sub-1" class="sub-line">business. The more pilots there are, the less authoritarian the</div>
+          <div id="s8-sub-2" class="sub-line">system becomes. We teach the basics, in no-code and coded</div>
+          <div id="s8-sub-3" class="sub-line">versions, so you&#39;re ready to run your business and fix</div>
+          <div id="s8-sub-4" class="sub-line">it when it needs fixing. You won&#39;t have to depend</div>
+          <div id="s8-sub-5" class="sub-line">on one frontier vendor.</div>
+          </div>
         </div>
       </section>
       <section id="s9" class="scene clip" data-start="206.03" data-duration="17.45" data-track-index="0" style="z-index:18">
         <div class="scene-inner">
+          <div class="bg-wrap"><img class="bg-img" src="assets/images/S9.png" alt="S9" /><div class="bg-scrim"></div></div>
           <div class="stage-bar">
             <span class="tag">S9</span>
             <span class="stage-name">Onsite and community</span>
             <span class="path-pill">Core</span>
           </div>
           <div class="headline"><h2>ONSITE · Cambridge · London · Reading · Oxford · Eventbrite</h2></div>
-          <div class="visual-box">
-            <img class="visual-img" src="assets/images/S9.png" alt="S9" />
-          </div>
           <div class="presenter"><img src="assets/images/presenter-1.png" alt="Presenter" /></div>
-          <div class="caption-bar"><p>Onsite, we meet weekly on Eventbrite, mostly on Wednesdays, in Cambridge, London, Reading and Oxford. Come along, meet people, and help each other on the journey. The community creates the content, and I kick things off with the projects I&#39;m working on right now, to light the fire. We record the onsite meetings and share them in the community.</p></div>
+          <div class="overlay-zone">
+            
+        <div class="card-stack" data-anim="stagger">
+          <div class="anim-item step-pill">📍 Cambridge · London · Reading · Oxford</div>
+          <div class="anim-item info-card"><b>🔴 REC · Onsite &amp; Sunday Cohorts Recorded</b><span>Watch anytime in the community</span></div>
+          <div class="anim-item info-card"><b>📝 Active Community Feed</b><span>Complete assignments · Comment · Post &amp; show your work</span></div>
+        </div>
+          </div>
+          <div class="subtitles-zone">
+            <div id="s9-sub-0" class="sub-line">Onsite, we meet weekly on Eventbrite, mostly on Wednesdays, in</div>
+          <div id="s9-sub-1" class="sub-line">Cambridge, London, Reading and Oxford. Come along, meet people, and</div>
+          <div id="s9-sub-2" class="sub-line">help each other on the journey. The community creates the</div>
+          <div id="s9-sub-3" class="sub-line">content, and I kick things off with the projects I&#39;m</div>
+          <div id="s9-sub-4" class="sub-line">working on right now, to light the fire. We record</div>
+          <div id="s9-sub-5" class="sub-line">the onsite meetings and share them in the community.</div>
+          </div>
         </div>
       </section>
       <section id="s10" class="scene clip" data-start="223.48" data-duration="15.53" data-track-index="0" style="z-index:19">
         <div class="scene-inner">
+          <div class="bg-wrap"><img class="bg-img" src="assets/images/S10-sunday.jpg" alt="S10" /><div class="bg-scrim"></div></div>
           <div class="stage-bar">
             <span class="tag">S10</span>
             <span class="stage-name">Roadmap, Sunday live and free courses</span>
             <span class="path-pill">Core</span>
           </div>
           <div class="headline"><h2>Roadmap · Sunday live · Free courses for all students</h2></div>
-          <div class="visual-box">
-            <img class="visual-img" src="assets/images/S10-sunday.jpg" alt="S10" />
-          </div>
           <div class="presenter"><img src="assets/images/presenter-1.png" alt="Presenter" /></div>
-          <div class="caption-bar"><p>Our focus is learning from each other. It&#39;s like a real-time strategy game, where you learn from others. You&#39;re not just playing the game, you&#39;re trading knowledge with others. I&#39;m not here to motivate you. You learn for yourself, from others. We record cohorts and share as openly as we can. We meet live every Sunday, and every student gets free courses. Start with the roadmap, then post your phase, and say hello.</p></div>
+          <div class="overlay-zone">
+            
+        <div class="card-stack" data-anim="stagger">
+          <div class="anim-item step-pill">🎮 Real-Time Strategy · Trade Knowledge</div>
+          <div class="anim-item step-pill">📅 Sunday Live Cohorts (Recorded)</div>
+          <div class="anim-item step-pill">🎓 Free Courses for All Students</div>
+        </div>
+          </div>
+          <div class="subtitles-zone">
+            <div id="s10-sub-0" class="sub-line">Our focus is learning from each other. It&#39;s like a</div>
+          <div id="s10-sub-1" class="sub-line">real-time strategy game, where you learn from others. You&#39;re not</div>
+          <div id="s10-sub-2" class="sub-line">just playing the game, you&#39;re trading knowledge with others. I&#39;m</div>
+          <div id="s10-sub-3" class="sub-line">not here to motivate you. You learn for yourself, from</div>
+          <div id="s10-sub-4" class="sub-line">others. We record cohorts and share as openly as we</div>
+          <div id="s10-sub-5" class="sub-line">can. We meet live every Sunday, and every student gets</div>
+          <div id="s10-sub-6" class="sub-line">free courses. Start with the roadmap, then post your phase,</div>
+          <div id="s10-sub-7" class="sub-line">and say hello.</div>
+          </div>
         </div>
       </section>
       <section id="s11" class="scene clip" data-start="239.01" data-duration="23.02" data-track-index="0" style="z-index:20">
         <div class="scene-inner">
+          <div class="bg-wrap"><img class="bg-img" src="assets/images/S11-app.jpg" alt="S11" /><div class="bg-scrim"></div></div>
           <div class="stage-bar">
             <span class="tag">S11</span>
             <span class="stage-name">CTA</span>
             <span class="path-pill">Core</span>
           </div>
           <div class="headline"><h2>Not get-rich-fast · Students always free · Sign up and request access</h2></div>
-          <div class="visual-box">
-            <img class="visual-img" src="assets/images/S11-app.jpg" alt="S11" />
-          </div>
           
-          <div class="caption-bar"><p>We&#39;re not a ten-thousand-a-month company, and this isn&#39;t &#39;I did it, so you can do it&#39;. This isn&#39;t a get-rich-fast offer. We accept the reality of the change, and we understand we are all in this together. It&#39;s an evolving community, where we grow at the same pace and build the content together from your feedback. Students are always free. Sign up and request access. See you in the community. I hope to learn from you too. Bye for now!</p></div>
+          <div class="overlay-zone">
+            
+        <div class="card-stack" data-anim="stagger">
+          <div class="anim-item step-pill">⚠️ Not a $10,000/month Get-Rich-Fast Offer</div>
+          <div class="anim-item info-card"><b>🌊 Dramatic Change Is Here</b><span>We accept reality &amp; grow together</span></div>
+          <div class="anim-item cta-box">🎓 Students Always Free · skool.com/delivery-pilot-8938</div>
+        </div>
+          </div>
+          <div class="subtitles-zone">
+            <div id="s11-sub-0" class="sub-line">We&#39;re not a ten-thousand-a-month company, and this isn&#39;t &#39;I did</div>
+          <div id="s11-sub-1" class="sub-line">it, so you can do it&#39;. This isn&#39;t a get-rich-fast</div>
+          <div id="s11-sub-2" class="sub-line">offer. We accept the reality of the change, and we</div>
+          <div id="s11-sub-3" class="sub-line">understand we are all in this together. It&#39;s an evolving</div>
+          <div id="s11-sub-4" class="sub-line">community, where we grow at the same pace and build</div>
+          <div id="s11-sub-5" class="sub-line">the content together from your feedback. Students are always free.</div>
+          <div id="s11-sub-6" class="sub-line">Sign up and request access. See you in the community.</div>
+          <div id="s11-sub-7" class="sub-line">I hope to learn from you too. Bye for now!</div>
+          </div>
         </div>
       </section>
       <audio id="aud-s1" class="clip" data-start="0" data-duration="9.48" data-track-index="1" data-volume="0.95" src="assets/audio/S1.mp3"></audio>
@@ -344,69 +531,264 @@
       const tl = gsap.timeline({ paused: true });
 
         // S1: 0s -> 10.08s
-        tl.fromTo("#s1 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 0);
-        tl.fromTo("#s1 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 0.10);
-        tl.fromTo("#s1 .visual-img", { scale: 1.0 }, { scale: 1.06, duration: 10.08, ease: "none" }, 0);
+        tl.fromTo("#s1 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+        tl.fromTo("#s1 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.10);
+        tl.fromTo("#s1 .bg-img", { scale: 1.0 }, { scale: 1.08, duration: 10.08, ease: "none" }, 0);
+        tl.fromTo("#s1 .anim-item", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.55, ease: "power3.out" }, 0.35);
+        tl.fromTo("#s1-sub-0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 0);
+        tl.to("#s1-sub-0", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 3.47);
+        tl.fromTo("#s1-sub-1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 3.65);
+        tl.to("#s1-sub-1", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 7.12);
+        tl.fromTo("#s1-sub-2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 7.3);
+        tl.to("#s1-sub-2", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 9.31);
         tl.to("#s1 .scene-inner", { opacity: 0, duration: 0.35, ease: "power2.in" }, 9.73);
 
         // S2: 10.08s -> 54.14s
-        tl.fromTo("#s2 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 10.08);
-        tl.fromTo("#s2 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 10.18);
-        tl.fromTo("#s2 .visual-img", { scale: 1.0 }, { scale: 1.06, duration: 44.06, ease: "none" }, 10.08);
+        tl.fromTo("#s2 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 10.08);
+        tl.fromTo("#s2 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 10.18);
+        tl.fromTo("#s2 .bg-img", { scale: 1.0 }, { scale: 1.08, duration: 44.06, ease: "none" }, 10.08);
+        tl.fromTo("#s2 .anim-item", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.55, ease: "power3.out" }, 10.43);
+        tl.fromTo("#s2-sub-0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 10.08);
+        tl.to("#s2-sub-0", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 13.35);
+        tl.fromTo("#s2-sub-1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 13.53);
+        tl.to("#s2-sub-1", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 16.80);
+        tl.fromTo("#s2-sub-2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 16.98);
+        tl.to("#s2-sub-2", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 20.25);
+        tl.fromTo("#s2-sub-3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 20.43);
+        tl.to("#s2-sub-3", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 23.70);
+        tl.fromTo("#s2-sub-4", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 23.88);
+        tl.to("#s2-sub-4", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 27.15);
+        tl.fromTo("#s2-sub-5", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 27.33);
+        tl.to("#s2-sub-5", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 30.60);
+        tl.fromTo("#s2-sub-6", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 30.78);
+        tl.to("#s2-sub-6", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 34.05);
+        tl.fromTo("#s2-sub-7", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 34.23);
+        tl.to("#s2-sub-7", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 37.50);
+        tl.fromTo("#s2-sub-8", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 37.68);
+        tl.to("#s2-sub-8", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 40.95);
+        tl.fromTo("#s2-sub-9", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 41.13);
+        tl.to("#s2-sub-9", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 44.40);
+        tl.fromTo("#s2-sub-10", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 44.58);
+        tl.to("#s2-sub-10", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 47.85);
+        tl.fromTo("#s2-sub-11", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 48.03);
+        tl.to("#s2-sub-11", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 51.30);
+        tl.fromTo("#s2-sub-12", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 51.48);
+        tl.to("#s2-sub-12", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 53.37);
         tl.to("#s2 .scene-inner", { opacity: 0, duration: 0.35, ease: "power2.in" }, 53.79);
 
         // S3: 54.14s -> 97.77s
-        tl.fromTo("#s3 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 54.14);
-        tl.fromTo("#s3 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 54.24);
-        tl.fromTo("#s3 .visual-img", { scale: 1.0 }, { scale: 1.06, duration: 43.63, ease: "none" }, 54.14);
+        tl.fromTo("#s3 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 54.14);
+        tl.fromTo("#s3 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 54.24);
+        tl.fromTo("#s3 .bg-img", { scale: 1.0 }, { scale: 1.08, duration: 43.63, ease: "none" }, 54.14);
+        tl.fromTo("#s3 .anim-item", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.55, ease: "power3.out" }, 54.49);
+        tl.fromTo("#s3-sub-0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 54.14);
+        tl.to("#s3-sub-0", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 57.10);
+        tl.fromTo("#s3-sub-1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 57.28);
+        tl.to("#s3-sub-1", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 60.24);
+        tl.fromTo("#s3-sub-2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 60.42);
+        tl.to("#s3-sub-2", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 63.38);
+        tl.fromTo("#s3-sub-3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 63.56);
+        tl.to("#s3-sub-3", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 66.52);
+        tl.fromTo("#s3-sub-4", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 66.7);
+        tl.to("#s3-sub-4", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 69.66);
+        tl.fromTo("#s3-sub-5", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 69.84);
+        tl.to("#s3-sub-5", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 72.80);
+        tl.fromTo("#s3-sub-6", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 72.98);
+        tl.to("#s3-sub-6", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 75.94);
+        tl.fromTo("#s3-sub-7", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 76.12);
+        tl.to("#s3-sub-7", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 79.08);
+        tl.fromTo("#s3-sub-8", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 79.26);
+        tl.to("#s3-sub-8", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 82.22);
+        tl.fromTo("#s3-sub-9", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 82.4);
+        tl.to("#s3-sub-9", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 85.36);
+        tl.fromTo("#s3-sub-10", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 85.54);
+        tl.to("#s3-sub-10", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 88.50);
+        tl.fromTo("#s3-sub-11", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 88.68);
+        tl.to("#s3-sub-11", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 91.64);
+        tl.fromTo("#s3-sub-12", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 91.82);
+        tl.to("#s3-sub-12", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 94.78);
+        tl.fromTo("#s3-sub-13", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 94.96);
+        tl.to("#s3-sub-13", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 96.98);
         tl.to("#s3 .scene-inner", { opacity: 0, duration: 0.35, ease: "power2.in" }, 97.42);
 
         // S4: 97.77s -> 117.28s
-        tl.fromTo("#s4 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 97.77);
-        tl.fromTo("#s4 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 97.87);
-        tl.fromTo("#s4 .visual-img", { scale: 1.0 }, { scale: 1.06, duration: 19.51, ease: "none" }, 97.77);
+        tl.fromTo("#s4 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 97.77);
+        tl.fromTo("#s4 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 97.87);
+        tl.fromTo("#s4 .bg-img", { scale: 1.0 }, { scale: 1.08, duration: 19.51, ease: "none" }, 97.77);
+        tl.fromTo("#s4 .anim-item", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.55, ease: "power3.out" }, 98.12);
+        tl.fromTo("#s4-sub-0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 97.77);
+        tl.to("#s4-sub-0", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 100.37);
+        tl.fromTo("#s4-sub-1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 100.55);
+        tl.to("#s4-sub-1", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 103.15);
+        tl.fromTo("#s4-sub-2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 103.33);
+        tl.to("#s4-sub-2", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 105.93);
+        tl.fromTo("#s4-sub-3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 106.11);
+        tl.to("#s4-sub-3", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 108.71);
+        tl.fromTo("#s4-sub-4", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 108.89);
+        tl.to("#s4-sub-4", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 111.49);
+        tl.fromTo("#s4-sub-5", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 111.67);
+        tl.to("#s4-sub-5", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 114.27);
+        tl.fromTo("#s4-sub-6", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 114.45);
+        tl.to("#s4-sub-6", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 116.49);
         tl.to("#s4 .scene-inner", { opacity: 0, duration: 0.35, ease: "power2.in" }, 116.93);
 
         // S5: 117.28s -> 144.06s
-        tl.fromTo("#s5 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 117.28);
-        tl.fromTo("#s5 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 117.38);
-        tl.fromTo("#s5 .visual-img", { scale: 1.0 }, { scale: 1.06, duration: 26.78, ease: "none" }, 117.28);
+        tl.fromTo("#s5 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 117.28);
+        tl.fromTo("#s5 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 117.38);
+        tl.fromTo("#s5 .bg-img", { scale: 1.0 }, { scale: 1.08, duration: 26.78, ease: "none" }, 117.28);
+        tl.fromTo("#s5 .anim-item", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.55, ease: "power3.out" }, 117.63);
+        tl.fromTo("#s5-sub-0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 117.28);
+        tl.to("#s5-sub-0", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 119.92);
+        tl.fromTo("#s5-sub-1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 120.1);
+        tl.to("#s5-sub-1", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 122.74);
+        tl.fromTo("#s5-sub-2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 122.92);
+        tl.to("#s5-sub-2", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 125.56);
+        tl.fromTo("#s5-sub-3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 125.74);
+        tl.to("#s5-sub-3", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 128.38);
+        tl.fromTo("#s5-sub-4", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 128.56);
+        tl.to("#s5-sub-4", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 131.20);
+        tl.fromTo("#s5-sub-5", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 131.38);
+        tl.to("#s5-sub-5", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 134.02);
+        tl.fromTo("#s5-sub-6", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 134.2);
+        tl.to("#s5-sub-6", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 136.84);
+        tl.fromTo("#s5-sub-7", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 137.02);
+        tl.to("#s5-sub-7", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 139.66);
+        tl.fromTo("#s5-sub-8", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 139.84);
+        tl.to("#s5-sub-8", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 142.48);
+        tl.fromTo("#s5-sub-9", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 142.66);
+        tl.to("#s5-sub-9", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 143.32);
         tl.to("#s5 .scene-inner", { opacity: 0, duration: 0.35, ease: "power2.in" }, 143.71);
 
         // S6: 144.06s -> 175.98s
-        tl.fromTo("#s6 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 144.06);
-        tl.fromTo("#s6 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 144.16);
-        tl.fromTo("#s6 .visual-img", { scale: 1.0 }, { scale: 1.06, duration: 31.92, ease: "none" }, 144.06);
+        tl.fromTo("#s6 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 144.06);
+        tl.fromTo("#s6 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 144.16);
+        tl.fromTo("#s6 .bg-img", { scale: 1.0 }, { scale: 1.08, duration: 31.92, ease: "none" }, 144.06);
+        tl.fromTo("#s6 .anim-item", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.55, ease: "power3.out" }, 144.41);
+        tl.fromTo("#s6-sub-0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 144.06);
+        tl.to("#s6-sub-0", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 147.28);
+        tl.fromTo("#s6-sub-1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 147.46);
+        tl.to("#s6-sub-1", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 150.68);
+        tl.fromTo("#s6-sub-2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 150.86);
+        tl.to("#s6-sub-2", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 154.08);
+        tl.fromTo("#s6-sub-3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 154.26);
+        tl.to("#s6-sub-3", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 157.48);
+        tl.fromTo("#s6-sub-4", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 157.66);
+        tl.to("#s6-sub-4", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 160.88);
+        tl.fromTo("#s6-sub-5", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 161.06);
+        tl.to("#s6-sub-5", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 164.28);
+        tl.fromTo("#s6-sub-6", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 164.46);
+        tl.to("#s6-sub-6", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 167.68);
+        tl.fromTo("#s6-sub-7", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 167.86);
+        tl.to("#s6-sub-7", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 171.08);
+        tl.fromTo("#s6-sub-8", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 171.26);
+        tl.to("#s6-sub-8", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 174.48);
+        tl.fromTo("#s6-sub-9", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 174.66);
+        tl.to("#s6-sub-9", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 175.28);
         tl.to("#s6 .scene-inner", { opacity: 0, duration: 0.35, ease: "power2.in" }, 175.63);
 
         // S7: 175.98s -> 194.89s
-        tl.fromTo("#s7 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 175.98);
-        tl.fromTo("#s7 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 176.08);
-        tl.fromTo("#s7 .visual-img", { scale: 1.0 }, { scale: 1.06, duration: 18.91, ease: "none" }, 175.98);
+        tl.fromTo("#s7 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 175.98);
+        tl.fromTo("#s7 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 176.08);
+        tl.fromTo("#s7 .bg-img", { scale: 1.0 }, { scale: 1.08, duration: 18.91, ease: "none" }, 175.98);
+        tl.fromTo("#s7 .anim-item", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.55, ease: "power3.out" }, 176.33);
+        tl.fromTo("#s7-sub-0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 175.98);
+        tl.to("#s7-sub-0", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 178.71);
+        tl.fromTo("#s7-sub-1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 178.89);
+        tl.to("#s7-sub-1", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 181.62);
+        tl.fromTo("#s7-sub-2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 181.8);
+        tl.to("#s7-sub-2", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 184.53);
+        tl.fromTo("#s7-sub-3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 184.71);
+        tl.to("#s7-sub-3", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 187.44);
+        tl.fromTo("#s7-sub-4", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 187.62);
+        tl.to("#s7-sub-4", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 190.35);
+        tl.fromTo("#s7-sub-5", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 190.53);
+        tl.to("#s7-sub-5", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 193.26);
+        tl.fromTo("#s7-sub-6", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 193.44);
+        tl.to("#s7-sub-6", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 194.13);
         tl.to("#s7 .scene-inner", { opacity: 0, duration: 0.35, ease: "power2.in" }, 194.54);
 
         // S8: 194.89s -> 206.03s
-        tl.fromTo("#s8 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 194.89);
-        tl.fromTo("#s8 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 194.99);
-        tl.fromTo("#s8 .visual-img", { scale: 1.0 }, { scale: 1.06, duration: 11.14, ease: "none" }, 194.89);
+        tl.fromTo("#s8 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 194.89);
+        tl.fromTo("#s8 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 194.99);
+        tl.fromTo("#s8 .bg-img", { scale: 1.0 }, { scale: 1.08, duration: 11.14, ease: "none" }, 194.89);
+        tl.fromTo("#s8 .anim-item", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.55, ease: "power3.out" }, 195.24);
+        tl.fromTo("#s8-sub-0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 194.89);
+        tl.to("#s8-sub-0", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 196.66);
+        tl.fromTo("#s8-sub-1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 196.84);
+        tl.to("#s8-sub-1", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 198.61);
+        tl.fromTo("#s8-sub-2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 198.79);
+        tl.to("#s8-sub-2", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 200.56);
+        tl.fromTo("#s8-sub-3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 200.74);
+        tl.to("#s8-sub-3", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 202.51);
+        tl.fromTo("#s8-sub-4", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 202.69);
+        tl.to("#s8-sub-4", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 204.46);
+        tl.fromTo("#s8-sub-5", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 204.64);
+        tl.to("#s8-sub-5", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 205.26);
         tl.to("#s8 .scene-inner", { opacity: 0, duration: 0.35, ease: "power2.in" }, 205.68);
 
         // S9: 206.03s -> 223.48s
-        tl.fromTo("#s9 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 206.03);
-        tl.fromTo("#s9 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 206.13);
-        tl.fromTo("#s9 .visual-img", { scale: 1.0 }, { scale: 1.06, duration: 17.45, ease: "none" }, 206.03);
+        tl.fromTo("#s9 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 206.03);
+        tl.fromTo("#s9 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 206.13);
+        tl.fromTo("#s9 .bg-img", { scale: 1.0 }, { scale: 1.08, duration: 17.45, ease: "none" }, 206.03);
+        tl.fromTo("#s9 .anim-item", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.55, ease: "power3.out" }, 206.38);
+        tl.fromTo("#s9-sub-0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 206.03);
+        tl.to("#s9-sub-0", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 208.71);
+        tl.fromTo("#s9-sub-1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 208.89);
+        tl.to("#s9-sub-1", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 211.57);
+        tl.fromTo("#s9-sub-2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 211.75);
+        tl.to("#s9-sub-2", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 214.43);
+        tl.fromTo("#s9-sub-3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 214.61);
+        tl.to("#s9-sub-3", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 217.29);
+        tl.fromTo("#s9-sub-4", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 217.47);
+        tl.to("#s9-sub-4", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 220.15);
+        tl.fromTo("#s9-sub-5", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 220.33);
+        tl.to("#s9-sub-5", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 222.72);
         tl.to("#s9 .scene-inner", { opacity: 0, duration: 0.35, ease: "power2.in" }, 223.13);
 
         // S10: 223.48s -> 239.01s
-        tl.fromTo("#s10 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 223.48);
-        tl.fromTo("#s10 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 223.58);
-        tl.fromTo("#s10 .visual-img", { scale: 1.0 }, { scale: 1.06, duration: 15.53, ease: "none" }, 223.48);
+        tl.fromTo("#s10 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 223.48);
+        tl.fromTo("#s10 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 223.58);
+        tl.fromTo("#s10 .bg-img", { scale: 1.0 }, { scale: 1.08, duration: 15.53, ease: "none" }, 223.48);
+        tl.fromTo("#s10 .anim-item", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.55, ease: "power3.out" }, 223.83);
+        tl.fromTo("#s10-sub-0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 223.48);
+        tl.to("#s10-sub-0", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 225.35);
+        tl.fromTo("#s10-sub-1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 225.53);
+        tl.to("#s10-sub-1", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 227.40);
+        tl.fromTo("#s10-sub-2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 227.58);
+        tl.to("#s10-sub-2", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 229.45);
+        tl.fromTo("#s10-sub-3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 229.63);
+        tl.to("#s10-sub-3", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 231.50);
+        tl.fromTo("#s10-sub-4", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 231.68);
+        tl.to("#s10-sub-4", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 233.55);
+        tl.fromTo("#s10-sub-5", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 233.73);
+        tl.to("#s10-sub-5", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 235.60);
+        tl.fromTo("#s10-sub-6", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 235.78);
+        tl.to("#s10-sub-6", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 237.65);
+        tl.fromTo("#s10-sub-7", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 237.83);
+        tl.to("#s10-sub-7", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 238.45);
         tl.to("#s10 .scene-inner", { opacity: 0, duration: 0.35, ease: "power2.in" }, 238.66);
 
         // S11: 239.01s -> 262.03s
-        tl.fromTo("#s11 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 239.01);
-        tl.fromTo("#s11 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 239.11);
-        tl.fromTo("#s11 .visual-img", { scale: 1.0 }, { scale: 1.06, duration: 23.02, ease: "none" }, 239.01);
+        tl.fromTo("#s11 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 239.01);
+        tl.fromTo("#s11 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 239.11);
+        tl.fromTo("#s11 .bg-img", { scale: 1.0 }, { scale: 1.08, duration: 23.02, ease: "none" }, 239.01);
+        tl.fromTo("#s11 .anim-item", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.55, ease: "power3.out" }, 239.36);
+        tl.fromTo("#s11-sub-0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 239.01);
+        tl.to("#s11-sub-0", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 241.63);
+        tl.fromTo("#s11-sub-1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 241.81);
+        tl.to("#s11-sub-1", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 244.43);
+        tl.fromTo("#s11-sub-2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 244.61);
+        tl.to("#s11-sub-2", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 247.23);
+        tl.fromTo("#s11-sub-3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 247.41);
+        tl.to("#s11-sub-3", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 250.03);
+        tl.fromTo("#s11-sub-4", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 250.21);
+        tl.to("#s11-sub-4", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 252.83);
+        tl.fromTo("#s11-sub-5", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 253.01);
+        tl.to("#s11-sub-5", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 255.63);
+        tl.fromTo("#s11-sub-6", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 255.81);
+        tl.to("#s11-sub-6", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 258.43);
+        tl.fromTo("#s11-sub-7", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 258.61);
+        tl.to("#s11-sub-7", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 261.23);
         tl.to("#s11 .scene-inner", { opacity: 0, duration: 0.35, ease: "power2.in" }, 261.68);
       window.__timelines["main"] = tl;
       tl.seek(0);

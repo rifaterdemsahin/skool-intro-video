@@ -43,6 +43,7 @@
         { href: '/prerequisites', label: '✅ Prerequisites', key: 'prerequisites' },
         { href: '/tools', label: '🧰 Tools', key: 'tools' },
         { href: '/skills', label: '🧩 Skills', key: 'skills' },
+        { href: 'https://github.com/rifaterdemsahin/skool-intro-video', label: '🐙 GitHub Repo ↗', key: 'github', external: true },
       ],
     },
   ];
@@ -57,7 +58,7 @@
   const groupHtml = groups.map((g) => {
     const isActiveGroup = g.items.some((i) => i.key === page);
     const itemsHtml = g.items
-      .map((l) => `<a href="${l.href}" class="${l.key === page ? 'active' : ''}">${l.label}</a>`)
+      .map((l) => `<a href="${l.href}" class="${l.key === page ? 'active' : ''}"${l.external ? ' target="_blank" rel="noopener"' : ''}>${l.label}</a>`)
       .join('');
     return `
       <div class="nav-group" data-group="${g.id}">

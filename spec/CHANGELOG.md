@@ -2,6 +2,13 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.25.0 · HyperFrames v2 render, animated subtitles & 28-point review feedback
+
+- **Animated subtitles:** Replaced the static bottom caption box with timed, animated subtitles across all 11 scenes.
+- **Motion graphics & lower-thirds:** Added concept lower-thirds (`Delivery Pilot`, `Ikigai`, `Forward Deployed Engineer`, Rifat + LinkedIn) and scene-specific animated graphics (4-step hook, Build→Fix→Adapt, AI J-curve, `UNKNOWN → KNOWN`, Gattaca freedom/pilots, Employee vs 1-Person Company, Ikigai Venn, Secure/Adapt/Train + Skool Classroom, Udemy/LinkedIn/HUD/`gateway.deliverypilot.net`, Onsite/Sunday `REC`, and CTA).
+- **Render v2:** Rendered `public/video/renders/skool-intro-v2.mp4` and wired it into `/player` and `/review`.
+- **Reusable `spec/` & grouped menu:** Moved `docs/` and `skills/` into `spec/` and grouped top navigation into 4 logical dropdowns.
+
 ## 3.24.0 · Delivery Pilots meaning, HyperFrames player, Workflow & Sanity
 
 - **Script v14:** S3 now explains why we call them **Delivery Pilots**—as AI takes over continuous integration and routine admin, humans focus on delivering value, bringing resources across vast distances to create abundance. Also includes S1 Skool hook, S2 classroom/skills-gap visual, S5, S6, S7 (`$10,000/month`), and S11 feedback.
