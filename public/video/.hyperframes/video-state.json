@@ -1,0 +1,296 @@
+{
+  "version": 1,
+  "historyId": "8ec9bf53-d336-44a4-8319-610d796c3f15",
+  "currentRevision": "ef0aef41-c1dc-433f-8943-838043fb4445",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/97/97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013"
+    },
+    "CLAUDE.md": {
+      "hash": "97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/97/97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013"
+    },
+    "assets/audio/S1.mp3": {
+      "hash": "ab1261862846d660ca8a49c3710ab9e3c41a2815e1d73d87ba9355c8be5bfb35",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/ab/ab1261862846d660ca8a49c3710ab9e3c41a2815e1d73d87ba9355c8be5bfb35"
+    },
+    "assets/audio/S10.mp3": {
+      "hash": "a28c620bae9cfd2ea13dfb8b78ab6c7ad5077c8529847eab5f2b18bdf9190104",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/a2/a28c620bae9cfd2ea13dfb8b78ab6c7ad5077c8529847eab5f2b18bdf9190104"
+    },
+    "assets/audio/S11.mp3": {
+      "hash": "ecf2fdde50c8cae4ae4a5eb521c493fb6413ad6b503766c4a40c489dfd2ecc19",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/ec/ecf2fdde50c8cae4ae4a5eb521c493fb6413ad6b503766c4a40c489dfd2ecc19"
+    },
+    "assets/audio/S2.mp3": {
+      "hash": "7ea03a5525c13a512e2aefdf6551e109e88352d8da09f551e600433e02d8f895",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/7e/7ea03a5525c13a512e2aefdf6551e109e88352d8da09f551e600433e02d8f895"
+    },
+    "assets/audio/S3.mp3": {
+      "hash": "783beb1c9d31dc945bdd1314d4ee62bd03117e839e31e101b8e67720df9d9d4c",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/78/783beb1c9d31dc945bdd1314d4ee62bd03117e839e31e101b8e67720df9d9d4c"
+    },
+    "assets/audio/S4.mp3": {
+      "hash": "bcfbe6775adb6fe86b91bcd5e95cb58acf56f9779cef6162c58001434def6bc4",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/bc/bcfbe6775adb6fe86b91bcd5e95cb58acf56f9779cef6162c58001434def6bc4"
+    },
+    "assets/audio/S5.mp3": {
+      "hash": "f7903e4f0836c02d283117ba6abb5f418a177f0a32a276a440cde5d039c1c185",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/f7/f7903e4f0836c02d283117ba6abb5f418a177f0a32a276a440cde5d039c1c185"
+    },
+    "assets/audio/S6.mp3": {
+      "hash": "e0d0c3a24b3468e8e881701492653a9823f475d27906ba7ecb6af806cb245167",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/e0/e0d0c3a24b3468e8e881701492653a9823f475d27906ba7ecb6af806cb245167"
+    },
+    "assets/audio/S7.mp3": {
+      "hash": "cdf283c5c739180269b932fadd2ea55413597fff19274dbadb613eb32f77b366",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/cd/cdf283c5c739180269b932fadd2ea55413597fff19274dbadb613eb32f77b366"
+    },
+    "assets/audio/S8.mp3": {
+      "hash": "5606132313e336359d291ffe65b41ef1251ac48a10b94259ff8e3f2b49d23815",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/56/5606132313e336359d291ffe65b41ef1251ac48a10b94259ff8e3f2b49d23815"
+    },
+    "assets/audio/S9.mp3": {
+      "hash": "2447ce9cbe169053dad4d1d7b112b6aeaf04b9103f88e768e1c6a36879f8963f",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/24/2447ce9cbe169053dad4d1d7b112b6aeaf04b9103f88e768e1c6a36879f8963f"
+    },
+    "assets/images/S1.png": {
+      "hash": "907913549a5368d451becb429d0f0a97efc1575b0dd060654c7676a5a2b8ab5c",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/90/907913549a5368d451becb429d0f0a97efc1575b0dd060654c7676a5a2b8ab5c"
+    },
+    "assets/images/S10-sunday.jpg": {
+      "hash": "bb7847c0ba17cfe86314ec6517b1d33079ff388cd6996bda4b51112474005158",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/bb/bb7847c0ba17cfe86314ec6517b1d33079ff388cd6996bda4b51112474005158"
+    },
+    "assets/images/S11-app.jpg": {
+      "hash": "ce34e6910e6e30fcaa4f73463ec0dbd51c0057d12da47c1bd7633ff3609009c8",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/ce/ce34e6910e6e30fcaa4f73463ec0dbd51c0057d12da47c1bd7633ff3609009c8"
+    },
+    "assets/images/S2.png": {
+      "hash": "d5089d0155eb9e299ac8a86efceac758e4f718834db5446e8a1655ff0ad5f37e",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/d5/d5089d0155eb9e299ac8a86efceac758e4f718834db5446e8a1655ff0ad5f37e"
+    },
+    "assets/images/S3.png": {
+      "hash": "4f0e8e2582c706fd558cc4d1a49fbc0015daf63046a78a00b796f2052820d038",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/4f/4f0e8e2582c706fd558cc4d1a49fbc0015daf63046a78a00b796f2052820d038"
+    },
+    "assets/images/S4.png": {
+      "hash": "a4054e359a7a7ddc611cf5a0d8a419fa3ebdbaec1ece28bb44bd32bee392500b",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/a4/a4054e359a7a7ddc611cf5a0d8a419fa3ebdbaec1ece28bb44bd32bee392500b"
+    },
+    "assets/images/S5.png": {
+      "hash": "76d9f0bd4116c9bb1e4ee12963af57ece3d825f6f621345e86fb3260f3509b03",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/76/76d9f0bd4116c9bb1e4ee12963af57ece3d825f6f621345e86fb3260f3509b03"
+    },
+    "assets/images/S6.png": {
+      "hash": "90b082587bc1546d42d0ab7dc882ba87ec797ac02c25bbab7588f7a46162611c",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/90/90b082587bc1546d42d0ab7dc882ba87ec797ac02c25bbab7588f7a46162611c"
+    },
+    "assets/images/S7.png": {
+      "hash": "d083a0e6691d9b7a5a008475298a22c469b6a8e2d29f388bbb959f097853b5b7",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/d0/d083a0e6691d9b7a5a008475298a22c469b6a8e2d29f388bbb959f097853b5b7"
+    },
+    "assets/images/S8-classroom.jpg": {
+      "hash": "88c010f1ccda918dfcf95c20f764a210ca087e15e0b0eb5d082c717825e22b0e",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/88/88c010f1ccda918dfcf95c20f764a210ca087e15e0b0eb5d082c717825e22b0e"
+    },
+    "assets/images/S9.png": {
+      "hash": "b5a2971655c0aa319c8d821384bb38bf412ea3fcccfbdd5128721bc739993b71",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/b5/b5a2971655c0aa319c8d821384bb38bf412ea3fcccfbdd5128721bc739993b71"
+    },
+    "assets/images/presenter-1.png": {
+      "hash": "9f1bc09f3efd5b3bee24088b070ae836c2c28df4272aeb85a4baa69a2ddd7583",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/9f/9f1bc09f3efd5b3bee24088b070ae836c2c28df4272aeb85a4baa69a2ddd7583"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "23a3132ced6a4a34063b2efd9e0ca216cd5365785c4e5f60fc0d8007a1756145",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/23/23a3132ced6a4a34063b2efd9e0ca216cd5365785c4e5f60fc0d8007a1756145"
+    },
+    "meta.json": {
+      "hash": "573c3fba4c84a2c2af9553a0d6d331a557ac0e7a32b54635c2107a1e9b37a6c9",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/57/573c3fba4c84a2c2af9553a0d6d331a557ac0e7a32b54635c2107a1e9b37a6c9"
+    },
+    "package.json": {
+      "hash": "ff0107a9313d816d3995f3ab714670d12da04e727a3b3a3ba52f7d86434dbebb",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/ff/ff0107a9313d816d3995f3ab714670d12da04e727a3b3a3ba52f7d86434dbebb"
+    },
+    "player.html": {
+      "hash": "4e3561008dda9958871eb9c61455f4c368b11e6241ebb0f66a1458b5826320ce",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/4e/4e3561008dda9958871eb9c61455f4c368b11e6241ebb0f66a1458b5826320ce"
+    },
+    "scenes.json": {
+      "hash": "4cd48d19282b4e29e727a200d1d465d3f399721d039033d2b9c3fcbb9790a823",
+      "content": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/4c/4cd48d19282b4e29e727a200d1d465d3f399721d039033d2b9c3fcbb9790a823"
+    }
+  },
+  "revisions": {
+    "d8299d87-bb4d-4a43-83d5-ba64534156b6": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796508515721,
+      "endedAt": 1796508515722,
+      "files": {
+        "index.html": {
+          "before": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/55/5555da5be87d5a93a2039d7f287c9bed37a81cb71f876065a1c65f7b2d7502f0",
+          "after": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/e3/e3f66d3d9da769a8525e706f633a4652ad012912c02aedd432fd3a998efab168"
+        }
+      }
+    },
+    "3f5552e2-354f-4905-b58a-04e1674c9716": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796508785867,
+      "endedAt": 1796508785871,
+      "files": {
+        "assets/audio/S3.mp3": {
+          "before": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/53/53bd7d98b62b74a38ba5aec4318e1e32cc1697950592842d265ff046ab96dbba",
+          "after": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/a3/a32d0b0061826d82a67ca41f00ac1e8d159402fa6e8055129fd603b26f2060ea"
+        },
+        "index.html": {
+          "before": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/e3/e3f66d3d9da769a8525e706f633a4652ad012912c02aedd432fd3a998efab168",
+          "after": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/f5/f53e87856408e0520220a8d96193bc800bd6ba06f63bf87f6e1146d74e160eb5"
+        },
+        "scenes.json": {
+          "before": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/e3/e38551f456842d2bb8b62e209b1dee76b43fbc25375ec9f78a9c417fd5d7deee",
+          "after": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/19/197104b9615a1be23e35c9ba8a245062c1bd061a6ae8fa414a46a6d7f028e43f"
+        }
+      }
+    },
+    "ef0aef41-c1dc-433f-8943-838043fb4445": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796508852495,
+      "endedAt": 1796508852498,
+      "files": {
+        "assets/audio/S3.mp3": {
+          "before": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/a3/a32d0b0061826d82a67ca41f00ac1e8d159402fa6e8055129fd603b26f2060ea",
+          "after": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/78/783beb1c9d31dc945bdd1314d4ee62bd03117e839e31e101b8e67720df9d9d4c"
+        },
+        "index.html": {
+          "before": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/f5/f53e87856408e0520220a8d96193bc800bd6ba06f63bf87f6e1146d74e160eb5",
+          "after": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/23/23a3132ced6a4a34063b2efd9e0ca216cd5365785c4e5f60fc0d8007a1756145"
+        },
+        "scenes.json": {
+          "before": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/19/197104b9615a1be23e35c9ba8a245062c1bd061a6ae8fa414a46a6d7f028e43f",
+          "after": "/Users/rifaterdemsahin/.cache/hyperframes/history/8ec9bf53-d336-44a4-8319-610d796c3f15/blobs/4c/4cd48d19282b4e29e727a200d1d465d3f399721d039033d2b9c3fcbb9790a823"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "d8299d87-bb4d-4a43-83d5-ba64534156b6",
+      "id": "33ca28da-e5bf-4cb4-9cfe-dd81a5f882f4"
+    },
+    "revisions": {
+      "d8299d87-bb4d-4a43-83d5-ba64534156b6": [
+        {
+          "id": "33ca28da-e5bf-4cb4-9cfe-dd81a5f882f4",
+          "scope": "project",
+          "report": "/Users/rifaterdemsahin/projects/skool-intro-video/public/video/.hyperframes/artifacts/checks/33ca28da-e5bf-4cb4-9cfe-dd81a5f882f4.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796508530381,
+          "contentHash": "b7d3328ab7d5722bf09a4e29badb1a406aa8f64e75cea429ed0a7bccf041195a",
+          "revision": "d8299d87-bb4d-4a43-83d5-ba64534156b6",
+          "inputFingerprint": "d86f51caa5f7ff140d62a458ee46cf1739cc3e36d8bf2afe7346346c4eed4c0e",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "065a0e69-f57b-42c0-a69e-f5ac7daddc13",
+        "scope": "project",
+        "report": "/Users/rifaterdemsahin/projects/skool-intro-video/public/video/.hyperframes/artifacts/checks/065a0e69-f57b-42c0-a69e-f5ac7daddc13.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796508484899,
+        "contentHash": "b88224fd6485b093a95211eb219adb3098c6506910815256b4c9378913332eb1",
+        "revision": null,
+        "inputFingerprint": "8afaf1c1ea18edf8167be71b827df76fbf52a256ad28621894bcc2e86ec88ecf",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "7abc75c2-8066-4f4b-bf18-19de6007569f",
+      "completedAt": 1796508908281,
+      "output": "/Users/rifaterdemsahin/projects/skool-intro-video/public/video/renders/skool-intro-v1.mp4",
+      "status": "completed",
+      "revision": "ef0aef41-c1dc-433f-8943-838043fb4445"
+    },
+    "retainedRevisions": [
+      "ef0aef41-c1dc-433f-8943-838043fb4445",
+      "d8299d87-bb4d-4a43-83d5-ba64534156b6"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

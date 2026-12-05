@@ -1,6 +1,6 @@
 {
   "model": "black-forest-labs/FLUX-1-schnell",
-  "budget_usd": 2,
+  "budget_usd": 2.0,
   "frames": [
     {
       "id": "S1",

@@ -8,8 +8,7 @@ ENV NODE_ENV=production \
 
 COPY server.mjs package.json ./
 COPY public ./public
-COPY docs ./docs
-COPY skills ./skills
+COPY spec ./spec
 
 RUN mkdir -p /data && chown -R node:node /data /app
 USER node

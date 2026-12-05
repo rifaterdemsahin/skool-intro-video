@@ -412,7 +412,7 @@
     if (e.key === 'Escape') $('tp').style.display = 'none';
   });
 
-  fetch('/docs/reviews/script-review-v3.md')
+  fetch('/spec/reviews/script-review-v3.md')
     .then(r => r.ok ? r.text() : Promise.reject(r.status))
     .then(md => { $('review').innerHTML = window.marked ? marked.parse(md) : '<pre>' + esc(md) + '</pre>'; })
     .catch(() => { $('review').innerHTML = '<p class="stat flag">Could not load the review.</p>'; });

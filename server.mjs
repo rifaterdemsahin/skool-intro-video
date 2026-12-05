@@ -9,8 +9,8 @@ import { randomUUID } from 'node:crypto';
 
 const ROOT = resolve(fileURLToPath(new URL('.', import.meta.url)));
 const PUBLIC = join(ROOT, 'public');
-const DOCS = join(ROOT, 'docs');
-const SKILLS = join(ROOT, 'skills');
+const SPEC = join(ROOT, 'spec');
+const SKILLS = join(SPEC, 'skills');
 const SEED_DIR = join(SKILLS, 'skool-intro-video', 'example');
 const DATA_DIR = process.env.DATA_DIR || join(ROOT, 'data');
 const DATA_FILE = join(DATA_DIR, 'scripts.json');
@@ -185,8 +185,13 @@ const server = createServer(async (req, res) => {
     }
 
     if (path === '/' || path === '') return serveFile(res, PUBLIC, 'index.html') || send(res, 404, 'not found', 'text/plain');
+    if (path.startsWith('/spec/')) {
+      if (await serveFile(res, SPEC, path.slice('/spec/'.length))) return;
+      return send(res, 404, 'not found', 'text/plain');
+    }
     if (path.startsWith('/docs/')) {
-      if (await serveFile(res, DOCS, path.slice('/docs/'.length))) return;
+      const sub = path.slice('/docs/'.length).replace('MASTER_SPEC_v3.md', 'MASTER_SPEC.md');
+      if (await serveFile(res, SPEC, sub)) return;
       return send(res, 404, 'not found', 'text/plain');
     }
     if (path.startsWith('/skills/')) {

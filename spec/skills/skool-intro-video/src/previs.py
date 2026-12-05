@@ -18,8 +18,8 @@ import sys
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
-SEED = ROOT / 'skills/skool-intro-video/example/script-ours.json'
+ROOT = Path(__file__).resolve().parents[4]
+SEED = ROOT / 'spec/skills/skool-intro-video/example/script-ours.json'
 OUT = ROOT / 'public/previs'
 MODEL = 'black-forest-labs/FLUX-1-schnell'
 BUDGET_USD = 2.00

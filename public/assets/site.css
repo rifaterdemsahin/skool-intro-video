@@ -19,11 +19,17 @@ header.nav {
   position: sticky; top: 0; z-index: 10; background: rgba(11,16,32,.94);
   border-bottom: 1px solid var(--line); backdrop-filter: blur(6px);
 }
-.nav-inner { max-width: 1180px; margin: 0 auto; padding: 12px 18px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-.brand { font-weight: 800; color: var(--brand); text-decoration: none; margin-right: auto; }
-.nav-inner a.link { color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 8px; font-weight: 600; }
-.nav-inner a.link:hover { color: var(--text); background: var(--panel); }
-.nav-inner a.link.active { color: #111; background: var(--brand); }
+.nav-inner { max-width: 1180px; margin: 0 auto; padding: 12px 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.brand { font-weight: 800; color: var(--brand); text-decoration: none; margin-right: auto; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.nav-inner a.link, .nav-drop-btn { color: var(--muted); text-decoration: none; padding: 6px 11px; border-radius: 8px; font-weight: 600; font-size: 14px; background: transparent; border: 1px solid transparent; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 5px; }
+.nav-inner a.link:hover, .nav-drop-btn:hover { color: var(--text); background: var(--panel); border-color: var(--line); }
+.nav-inner a.link.active, .nav-drop-btn.active { color: #111; background: var(--brand); border-color: var(--brand); }
+.nav-group { position: relative; }
+.nav-menu { display: none; position: absolute; top: calc(100% + 6px); left: 0; min-width: 210px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 6px; box-shadow: 0 18px 40px rgba(0,0,0,.55); z-index: 40; flex-direction: column; gap: 2px; }
+.nav-group.open .nav-menu, .nav-group:hover .nav-menu { display: flex; }
+.nav-menu a { color: var(--muted); text-decoration: none; padding: 7px 10px; border-radius: 8px; font-weight: 600; font-size: 13px; display: flex; align-items: center; justify-content: space-between; white-space: nowrap; }
+.nav-menu a:hover { color: var(--text); background: #1a2440; }
+.nav-menu a.active { color: #111; background: var(--brand); }
 main { max-width: 1180px; margin: 0 auto; padding: 26px 18px 60px; }
 h1 { font-size: 28px; margin: 0 0 6px; }
 h2 { font-size: 20px; margin: 28px 0 10px; color: var(--brand); }

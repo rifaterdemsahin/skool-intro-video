@@ -91,14 +91,14 @@ mflux-generate-flux2 --model flux2-klein-4b --quantize 4 --prompt "your prompt" 
       <p class="stat">Create an API key at <a href="https://deepinfra.com/dash/api_keys" target="_blank" rel="noopener">deepinfra.com/dash/api_keys</a>. Keep it in your environment variable <code>DEEPINFRA_API_KEY</code> — never commit or write it to disk.</p>
       <h3>2. Run the previs frame generator</h3>
       <pre><code># Preview what would be generated and the cost cap ($2.00 max, ~$0.01/image)
-python3 skills/skool-intro-video/src/previs.py --dry-run
+python3 spec/skills/skool-intro-video/src/previs.py --dry-run
 
 # Generate pending frames with FLUX-1-schnell
-DEEPINFRA_API_KEY=your_key_here python3 skills/skool-intro-video/src/previs.py
+DEEPINFRA_API_KEY=your_key_here python3 spec/skills/skool-intro-video/src/previs.py
 
 # Rebuild manifest.json only (no API calls)
-python3 skills/skool-intro-video/src/previs.py --manifest-only</code></pre>
-      <h3>3. Request code used in <code>skills/skool-intro-video/src/previs.py</code></h3>
+python3 spec/skills/skool-intro-video/src/previs.py --manifest-only</code></pre>
+      <h3>3. Request code used in <code>spec/skills/skool-intro-video/src/previs.py</code></h3>
       <pre><code>body = json.dumps({
   'prompt': f['prompt'],
   'width': 1280,
@@ -149,7 +149,7 @@ curl -s https://skool-intro-video.fly.dev/healthz</code></pre>
       <a class="card" href="/previs" style="text-decoration:none;color:inherit">🎬 <b>Previs</b><p class="stat">Frames with Kokoro VO autoplay.</p></a>
       <a class="card" href="/tools" style="text-decoration:none;color:inherit">🧰 <b>Tools</b><p class="stat">Kokoro &amp; Samsung drive setup.</p></a>
       <a class="card" href="/storyboard" style="text-decoration:none;color:inherit">🎞️ <b>Storyboard</b><p class="stat">Start board for the shoot.</p></a>
-      <a class="card" href="/skills/skool-intro-video/SETUP.md" style="text-decoration:none;color:inherit">🧩 <b>SETUP.md</b><p class="stat">Full setup and deploy steps.</p></a>
+      <a class="card" href="/spec/README.md" style="text-decoration:none;color:inherit">🧩 <b>spec/README.md</b><p class="stat">Reusable video spec kit.</p></a>
     </div>
   </main>
   <footer>Checks run against this server. Fly.io checks run from the browser.</footer>

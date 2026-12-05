@@ -7,7 +7,7 @@
   "private": true,
   "scripts": {
     "start": "node server.mjs",
-    "check": "node --check server.mjs && node -e \"for (const f of ['skills/skool-intro-video/example/script-ours.json','skills/skool-intro-video/example/script-competitor.json']) JSON.parse(require('fs').readFileSync(f,'utf8')); console.log('seed scripts: valid JSON')\""
+    "check": "node --check server.mjs && node -e \"for (const f of ['spec/skills/skool-intro-video/example/script-ours.json','spec/skills/skool-intro-video/example/script-competitor.json']) JSON.parse(require('fs').readFileSync(f,'utf8')); console.log('seed scripts: valid JSON')\""
   },
   "engines": {
     "node": ">=20"
