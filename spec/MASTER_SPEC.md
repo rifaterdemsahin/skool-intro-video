@@ -1,109 +1,112 @@
-# MASTER_SPEC v3: Skool Intro Video
+# 📐 MASTER_SPEC: Reusable Video Production & HyperFrames Kit
 
-> Supersedes `MASTER_SPEC_v2` (kept at `docs/reference/MASTER_SPEC_v2.md` for its review-tool and design-system sections).
-> Operating procedure lives in the skill folder: **[`skills/skool-intro-video/SKILL.md`](../skills/skool-intro-video/SKILL.md)**. Setup and deploy steps are in **[`skills/skool-intro-video/SETUP.md`](../skills/skool-intro-video/SETUP.md)**.
+> **How to use this file:** This is the comprehensive, reusable master specification for producing **Delivery Pilot** videos (Skool intros, explainers, and community walkthroughs). Everything in `spec/` is designed to be copied into any new video repository.
+> Setup & prerequisites: [`/prerequisites`](/prerequisites) · Workflow UML: [`/workflow`](/workflow) · Skill kit: [`spec/README.md`](/spec/README.md)
 
 ---
 
-## 1. Purpose
+## 1. Purpose & Core Philosophy
 
-Produce a ~90-second landscape intro video (1920×1080) for the **Delivery Pilot** Skool community (`skool.com/delivery-pilot-8938`), shot with the creator's own face and voice, in two paths (Delivery Pilot for business owners; Forward Deployed Engineers for builders). Using:
+Produce high-trust, **1920×1080 (30 fps)** landscape videos combining:
+- **Zero-cost Phase 1 iteration** using local **Kokoro TTS** (Docker `:8880`) and local **Apple Silicon Flux** (`mflux` / `flux2-klein-4b`) + **HyperFrames** (`HTML + CSS + GSAP` -> MP4).
+- **Clear, anti-hype messaging**: honest claims traced to source copy, no fabricated results or get-rich-quick promises.
+- **Two-path / audience clarity** (e.g., **Path A** for builders & business owners; **Path B** for Forward Deployed Engineers & enterprise contractors).
+- **Phase 2 final polish**: replacing previs mood boards with real face-cam **A-roll**, real screen recordings, and real community **B-roll**.
 
-| Engine | [HyperFrames](https://hyperframes.heygen.com): HTML + CSS + GSAP on a paused, seekable timeline → MP4 (`1920×1080`, 30 fps) |
-| Interactive Player | `/player` (`public/video/player.html`) — live seekable composition player with Kokoro audio sync |
-| Phase 1 (Free Drafts) | Local Kokoro TTS (`:8880`, voice `bm_daniel`) + local `mflux` (`flux2-klein-4b`) mood boards → $0 iteration |
-| Phase 2 (Final Polish) | Own face-cam (`S2`, `S7`, presenter PiP) + real screen recordings (`S5`, `S6`) + HyperFrames delivery render |
-- the two existing **sample videos** for pacing (not wording),
-- a **competitor beat sheet** for structure only,
-- a **script workshop** where every change is versioned,
-- a **storyboard** generated from the newest saved script.
+---
 
-## 2. Scope of this repository
+## 2. Design System & Video Format
 
-| In scope | Out of scope (for now) |
+| Property | Standard |
 |---|---|
-| Script workshop, versioned (`/script`) | Cloudflare Worker (removed) |
-| Storyboard from live script (`/storyboard`) | Skool push coordinator, journey, permissions pages (removed) |
-| Sample videos and transcripts (`/videos`) | Automatic publishing to Skool (manual upload) |
-| About copy as script source (`/`) | Member database |
-| Skill folder and this spec (`/skills`, `/spec`) | Live-chat or payment features |
+| **Resolution & FPS** | `1920×1080` (16:9 landscape), `30 fps`, H.264 + AAC |
+| **Color Palette** | Background `#0b1020` (deep navy) · Panels `#101a33` · Brand `#f59e0b` (amber) · Accent `#38bdf8` (cyan) · OK `#34d399` (emerald) |
+| **Render Engine** | [HyperFrames](https://hyperframes.heygen.com): HTML + CSS + GSAP on a paused, seekable timeline → MP4 |
+| **Subtitles** | **Animated, timed subtitles** (8–12 words per beat) in the bottom safe zone — never a static bottom text box |
+| **Lower-Thirds** | Animated concept & identity bars (e.g., Presenter Name + LinkedIn, `DELIVERY PILOT`, `IKIGAI`, `FORWARD DEPLOYED ENGINEER`) |
+| **Motion Graphics** | Scene-matched SVG/HTML overlays (J-curve, `Build → Fix → Adapt`, `UNKNOWN → KNOWN`, Ikigai Venn, HUD, Skool/Gateway cards) |
 
-## 3. Architecture
+---
 
+## 3. Repository & Workspace Architecture
+
+Every video workspace follows this layout so `spec/` and `tools/` are 100% portable:
+
+```text
+<video-repo>/
+├── server.mjs                        # Zero-dependency Node HTTP server (static site + /api/scripts + /api/activity + /healthz)
+├── package.json                      # App version (stamped into HTML & /healthz) + `npm run check`
+├── Dockerfile & fly.toml             # Fly.io container deployment + persistent /data volume
+├── spec/                             # ♻️ REUSABLE KIT (copy this folder to start a new video)
+│   ├── README.md                     # Quick-start guide for reusing spec/ on a new video
+│   ├── MASTER_SPEC.md                # This master specification
+│   ├── CHANGELOG.md                  # Versioned release log
+│   ├── reference/MASTER_SPEC_v2.md   # Legacy chart-paper spec reference
+│   ├── reviews/                      # Editorial & script reviews
+│   └── skills/skool-intro-video/     # SKILL.md, SETUP.md, example/ (script-ours.json, script-competitor.json), prompts/, src/previs.py
+├── tools/
+│   ├── kokoro/                       # start.sh, stop.sh, test.sh, env.sh (Samsung drive), generate-previs.mjs
+│   └── hyperframes/                  # build-composition.mjs (compiles manifest + Kokoro MP3s -> HyperFrames index.html)
+├── public/
+│   ├── assets/                       # site.css, nav.js (4-group menu), script.js, presenter-1.png
+│   ├── previs/                       # manifest.json, generated/ (Flux PNGs), footage/ (JPGs), audio/ (Kokoro MP3s)
+│   ├── video/                        # HyperFrames project: index.html, player.html (/player), scenes.json, assets/, renders/
+│   └── *.html                        # Workspace pages (see §5)
+└── data/                             # Runtime script versions (scripts.json; Fly volume dp_data in production)
 ```
-skool-intro-video/
-├── server.mjs              # zero-dependency Node server: static site + /api/scripts
-├── public/                 # pages: index, script, storyboard, format, previs, workflow, sanity, player, videos, spec, prerequisites, tools, skills
-│   ├── assets/             # site.css, nav.js (shared menu), script.js (workshop)
-│   ├── media/              # compressed sample videos (web)
-│   ├── previs/             # manifest.json, generated/ (Flux), footage/, audio/ (Kokoro MP3s)
-│   ├── video/              # HyperFrames project: index.html, player.html, compositions/, renders/
-│   └── storyboard/         # reference frames from the samples
-├── docs/
-│   ├── MASTER_SPEC_v3.md   # this file
-│   └── reference/MASTER_SPEC_v2.md
-├── skills/
-│   └── skool-intro-video/  # SKILL.md, SETUP.md, example/, prompts/, src/previs.py
-├── tools/kokoro/           # Docker + Colima scripts + generate-previs.mjs
-├── data/                   # runtime script versions (git-ignored; Fly volume in production)
-├── Dockerfile, fly.toml    # Fly.io deployment
-└── README.md
-```
 
-Storage: `DATA_DIR` (default `./data`). On Fly.io it is the mounted volume `dp_data` at `/data`.
+---
 
-## 4. Pipeline
+## 4. Two-Phase Production Pipeline
 
-| # | Stage | Input | Output | Owner | Status |
-|---|---|---|---|---|---|
-| 1 | Facts | About copy, tier list | Sourced claims | Rifat | Done for v1 |
-| 2 | Script | Facts, samples | `script-ours` versions | Rifat, in `/script` | Done for v1 |
-| 3 | Storyboard | Latest script | Shot list, timeline | Site, `/storyboard` | Done |
-| 4 | Plates / B-roll | Shot prompts | `generated/*.png` (`mflux` / DeepInfra) + `footage/*.jpg` | Rifat / `previs.py` | Ready (11/11) |
-| 5 | Voiceover (Phase 1) | Locked script | `public/previs/audio/S1..S11.mp3` via Kokoro (`:8880`) | `generate-previs.mjs` | Ready (11/11) |
-| 6 | HyperFrames Compose | `manifest.json`, audio, assets | `public/video/index.html` + `/player` | HyperFrames | Active |
-| 7 | Render | HyperFrames composition | `public/video/renders/skool-intro-v1.mp4` (`1920×1080` 30fps) | `hyperframes render` | Active |
-| 8 | QA & Sanity | Rendered MP4 + `/sanity` | Pass / fail on the gate | Rifat + `/sanity` | Gate defined |
-| 9 | Publish | QA-passed MP4 | Skool post + `fly deploy` | Rifat (manual) | Manual |
+| # | Stage | Tools | Output | Cost |
+|---|---|---|---|---|
+| 1 | **Strategy & Script** | `/okr`, `/competitor`, `/script`, `/script?view=play` | Versioned `script-ours.json` | `$0` |
+| 2 | **Previs Manifest** | `python3 spec/skills/skool-intro-video/src/previs.py --manifest-only` | `public/previs/manifest.json` | `$0` |
+| 3 | **Visuals (Phase 1)** | Local `mflux-generate-flux2` (`flux2-klein-4b`) or DeepInfra `FLUX-1-schnell` + existing `footage/` | `public/previs/generated/*.png` | `$0` local (~`$0.01`/img API) |
+| 4 | **Voiceover (Phase 1)** | Kokoro TTS in Docker (`:8880`, voice `bm_daniel`) via `node tools/kokoro/generate-previs.mjs` | `public/previs/audio/S1..S11.mp3` | `$0` |
+| 5 | **Compose & Check** | `node tools/hyperframes/build-composition.mjs` + `hyperframes check --json` | `public/video/index.html` + `scenes.json` (0 errors) | `$0` |
+| 6 | **Render** | `hyperframes render --quality draft -o renders/skool-intro-v2.mp4` | `public/video/renders/skool-intro-v2.mp4` (`1920×1080`, 30fps) | `$0` |
+| 7 | **Review & Sanity** | `/previs` (Kokoro autoplay), `/player`, `/review` (timecoded + A-roll/VO expectations), `/sanity`, `/cost` | Actionable feedback notes & QA pass | `$0` |
+| 8 | **Phase 2 Polish & Ship** | Own face-cam A-roll + screen captures (`S5`, `S6`, `S9`) → delivery render → `fly deploy` + Skool upload | Final MP4 + live site | Fly ~$0/mo |
 
-## 5. Script rules
+---
 
-- Own voice on camera: 140–150 wpm. Scenes 6–15 s each. Total ~90 s (about 100 s with the path scenes at full pace). Two cuts: core + Path A, core + Path B.
-- **Facts:** every claim maps to the About copy. Keep a source column in the script notes.
-- **Placeholders:** `[PROOF: …]`, `[MEMBER RESULT: …]`, `[…]` mark missing input. A script with any placeholder is **not locked**; the storyboard highlights it.
-- **Never invent:** member results, reviews, guarantees, urgency or prices that do not exist.
-- **Competitor:** structure only. Their beats are paraphrased in `script-competitor.json`; do not copy their wording, figures or testimonials.
+## 5. Workspace Pages & Grouped Navigation
 
-## 6. Format and visual rules
+The top menu (`public/assets/nav.js`) is organized into **4 logical groups**:
 
-- Landscape **1920×1080**, 30 fps, H.264 + AAC, about -14 LUFS. Face cam with B-roll and screen overlays; a 9:16 cut is optional later. (The earlier samples were vertical; the walkthrough is landscape.)
-- On-screen text ≥ 40 px at 1920 wide, inside the safe area.
-- One visual idea per scene. Text lives in the layout layer, not in generated art.
-- Backgrounds: dark navy `#0b1020`, amber `#f59e0b` accent, cyan `#38bdf8` secondary.
+1. **✍️ Plan & Script**: `🏠 About` (`/`) · `🎯 OKRs` (`/okr`) · `✍️ Script` (`/script`) · `🎞️ Screenplay` (`/script?view=play`) · `🆚 Competitor` (`/competitor`)
+2. **🎬 Previs & B-roll**: `🎞️ Storyboard` (`/storyboard`) · `🖼️ Format` (`/format`) · `🎞️ B-roll` (`/broll`) · `🎬 Previs` (`/previs`)
+3. **▶️ Video & Review**: `▶️ Player` (`/player`) · `📝 Review` (`/review`) · `🤖 AI Studio` (`/ai-studio-feedback`) · `🎬 Videos` (`/videos`)
+4. **📐 Spec & Ops**: `🩺 Sanity` (`/sanity`) · `💸 Cost` (`/cost`) · `🔄 Workflow` (`/workflow`) · `📐 Master spec` (`/spec`) · `✅ Prerequisites` (`/prerequisites`) · `🧰 Tools` (`/tools`) · `🧩 Skills` (`/skills`) · `🐙 GitHub Repo ↗`
 
-## 7. QA gate
+---
 
-A video passes only when all are true:
+## 6. Script, Visual & QA Rules
 
-1. No `[ … ]` placeholder remains in the locked script.
-2. Each voiceover claim traces to the About copy or a source.
-3. The end card link is `skool.com/delivery-pilot-8938`.
-4. Captions readable on a phone at arm's length.
-5. Loudness and peaks inside the target.
-6. Rifat has watched the whole video once, start to finish, on a phone.
+- **Honesty & Claims:** Every claim maps to the About copy or verifiable experience. Never invent member results, guarantees, or fake pricing.
+- **Expected A-Roll vs B-Roll (`/review`):** Every scene clearly tracks its expected **Voiceover**, **A-Roll (face-cam framing)**, **B-Roll/screen capture**, and **Feeling/Audio**.
+- **Pre-Render Gate (`hyperframes check --json`):** Must pass with **0 errors** across `lint`, `runtime`, `layout`, `motion`, `contrast`, `craft`, and `audio` before rendering.
+- **Sanity Gate (`/sanity`):** Verifies 100% of scenes have `200 OK` images, `200 OK` Kokoro MP3s, and balanced WPM pacing (`~140–160 wpm`).
+
+---
+
+## 7. Reusing `spec/` for a New Video (Quick Checklist)
+
+1. Copy `spec/`, `tools/`, `server.mjs`, and `public/` into your new video repo (or fork `skool-intro-video`).
+2. Update `spec/skills/skool-intro-video/example/script-ours.json` with your new scenes.
+3. Update `PROMPTS` and `FEELING` in `spec/skills/skool-intro-video/src/previs.py` and run `--manifest-only`.
+4. Generate missing stills with `mflux-generate-flux2 --model flux2-klein-4b --quantize 4` (or DeepInfra).
+5. Start Kokoro (`bash tools/kokoro/start.sh`) and run `node tools/kokoro/generate-previs.mjs`.
+6. Run `node tools/hyperframes/build-composition.mjs`, check with `hyperframes check --json`, and render with `hyperframes render`.
+7. Inspect on `/player`, `/review`, and `/sanity`, then `git push` and `fly deploy`.
+
+---
 
 ## 8. Links
 
-- Skool community: https://www.skool.com/delivery-pilot-8938
-- Roadmap: https://www.skool.com/delivery-pilot-8938/roadmap
-- Whitepaper: https://github.com/rifaterdemsahin/whitepaper
-- Production app: https://skool-intro-video.fly.dev (see `skills/skool-intro-video/SETUP.md` §5)
-- Pattern source: https://github.com/rifaterdemsahin/cartoon-explainer-videos/tree/main/viral-explainer-skill
-- Format reference: https://github.com/rifaterdemsahin/jimmy-vs-joe-2026/blob/main/docs/MASTER_SPEC_v2.md
-
-## 9. Changelog
-
-- **v3.2.0 (app):** start board, prerequisites, feedback notes and bulk copy, OKRs with feedback checkmarks, script v3, version shown in menu. See `docs/CHANGELOG.md`.
-- **v3.1:** two paths (Delivery Pilot, Forward Deployed Engineer), own face and voice, landscape 1920×1080, teleprompter, per-path cuts, classroom, Eventbrite onsite training, mission and vision, onsite cities (Cambridge, London, Reading, Oxford) with community members as partners.
-- **v3:** pivot to the Skool intro video. Removed the Cloudflare Worker, journey, push and permissions pages. Added script workshop, storyboard, sample videos, the skill folder, and Fly.io deployment.
-- **v2:** chart-paper hybrid explainer spec (see reference copy).
+- **Live Workspace:** https://skool-intro-video.fly.dev
+- **GitHub Repository:** https://github.com/rifaterdemsahin/skool-intro-video
+- **Skool Community:** https://www.skool.com/delivery-pilot-8938
+- **Gateway:** https://gateway.deliverypilot.net
