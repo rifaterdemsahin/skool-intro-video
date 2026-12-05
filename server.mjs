@@ -2,7 +2,7 @@
 // Zero dependencies. Runs on Fly.io (see fly.toml) or locally with `npm start`.
 import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
@@ -16,6 +16,7 @@ const DATA_DIR = process.env.DATA_DIR || join(ROOT, 'data');
 const DATA_FILE = join(DATA_DIR, 'scripts.json');
 const PORT = Number(process.env.PORT || 8080);
 const DOCS_KEYS = ['ours', 'competitor'];
+const APP_VERSION = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version;
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -118,7 +119,7 @@ const server = createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
     const path = decodeURIComponent(url.pathname);
 
-    if (path === '/healthz') return send(res, 200, { ok: true });
+    if (path === '/healthz') return send(res, 200, { ok: true, version: APP_VERSION });
 
     if (path === '/api/scripts' && req.method === 'GET') {
       const doc = url.searchParams.get('doc') || 'ours';

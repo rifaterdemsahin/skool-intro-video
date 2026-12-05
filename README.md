@@ -14,6 +14,9 @@ It holds the script (versioned, editable), the storyboard, the sample videos, th
 - 🎞️ **Storyboard:** https://skool-intro-video.fly.dev/storyboard
 - 🎬 **Videos:** https://skool-intro-video.fly.dev/videos
 - 📐 **Master spec:** https://skool-intro-video.fly.dev/spec
+- 🎯 **OKRs:** https://skool-intro-video.fly.dev/okr
+- 🎞️ **Start board:** https://skool-intro-video.fly.dev/storyboard
+- ✅ **Prerequisites:** https://skool-intro-video.fly.dev/prerequisites
 - 🧩 **Skills:** https://skool-intro-video.fly.dev/skills
 - 🩺 **Health:** https://skool-intro-video.fly.dev/healthz
 
@@ -65,6 +68,9 @@ Full steps, including making the sample frames and web copies, are in [`skills/s
 - Skill pattern: https://github.com/rifaterdemsahin/cartoon-explainer-videos/tree/main/viral-explainer-skill
 
 ## 📝 Status
+
+Version **3.2.0** (see [CHANGELOG.md](CHANGELOG.md)). 
+
 
 Script, storyboard, samples and deploy are in place. Voiceover and the automated render are planned (see SETUP §4 and MASTER_SPEC_v3 §4). The video is not yet rendered.
 
