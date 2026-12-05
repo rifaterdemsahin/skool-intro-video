@@ -69,6 +69,8 @@ function sanitizeScenes(scenes) {
       id: String(s.id ?? '').slice(0, 20),
       time: String(s.time ?? '').slice(0, 20),
       name: String(s.name ?? '').slice(0, 80),
+      path: String(s.path ?? 'Core').slice(0, 80),
+      framing: String(s.framing ?? '').slice(0, 60),
       vo: String(s.vo ?? '').slice(0, 1200),
       onscreen: String(s.onscreen ?? '').slice(0, 400),
       visual: String(s.visual ?? '').slice(0, 600),

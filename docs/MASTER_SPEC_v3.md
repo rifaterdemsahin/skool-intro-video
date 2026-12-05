@@ -7,7 +7,7 @@
 
 ## 1. Purpose
 
-Produce a 45–60 second vertical intro video for the **Delivery Pilot** Skool community (`skool.com/delivery-pilot-8938`), using:
+Produce a ~90-second landscape intro video (1920×1080) for the **Delivery Pilot** Skool community (`skool.com/delivery-pilot-8938`), shot with the creator's own face and voice, in two paths (Delivery Pilot for business owners; Forward Deployed Engineers for builders). Using:
 
 - the updated **About** copy as the only source of claims,
 - the two existing **sample videos** for pacing (not wording),
@@ -61,7 +61,7 @@ Storage: `DATA_DIR` (default `./data`). On Fly.io it is the mounted volume `dp_d
 
 ## 5. Script rules
 
-- Voiceover: 140–150 wpm. Scenes 4–9 s each. Total 45–60 s.
+- Own voice on camera: 140–150 wpm. Scenes 6–15 s each. Total ~90 s (about 100 s with the path scenes at full pace). Two cuts: core + Path A, core + Path B.
 - **Facts:** every claim maps to the About copy. Keep a source column in the script notes.
 - **Placeholders:** `[PROOF: …]`, `[MEMBER RESULT: …]`, `[…]` mark missing input. A script with any placeholder is **not locked**; the storyboard highlights it.
 - **Never invent:** member results, reviews, guarantees, urgency or prices that do not exist.
@@ -69,8 +69,8 @@ Storage: `DATA_DIR` (default `./data`). On Fly.io it is the mounted volume `dp_d
 
 ## 6. Format and visual rules
 
-- Vertical **1080×1920**, 30 fps, H.264 + AAC, about -14 LUFS. (The samples are vertical; a 1920×1080 cut for desktop is an optional second export.)
-- Text ≥ 28 px at 1080 wide, no line wrapping over the caption area.
+- Landscape **1920×1080**, 30 fps, H.264 + AAC, about -14 LUFS. Face cam with B-roll and screen overlays; a 9:16 cut is optional later. (The earlier samples were vertical; the walkthrough is landscape.)
+- On-screen text ≥ 40 px at 1920 wide, inside the safe area.
 - One visual idea per scene. Text lives in the layout layer, not in generated art.
 - Backgrounds: dark navy `#0b1020`, amber `#f59e0b` accent, cyan `#38bdf8` secondary.
 
@@ -96,5 +96,6 @@ A video passes only when all are true:
 
 ## 9. Changelog
 
+- **v3.1:** two paths (Delivery Pilot, Forward Deployed Engineer), own face and voice, landscape 1920×1080, teleprompter, per-path cuts, classroom, Eventbrite onsite training, mission and vision, onsite cities (Cambridge, London, Reading, Oxford) with community members as partners.
 - **v3:** pivot to the Skool intro video. Removed the Cloudflare Worker, journey, push and permissions pages. Added script workshop, storyboard, sample videos, the skill folder, and Fly.io deployment.
 - **v2:** chart-paper hybrid explainer spec (see reference copy).

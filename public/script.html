@@ -19,6 +19,7 @@
       </select>
       <button class="btn" id="addScene">＋ Add scene</button>
       <button class="btn" id="copyText">📋 Copy as text</button>
+      <button class="btn primary" id="teleprompt">🎤 Teleprompter</button>
       <span class="status" id="status"></span>
     </div>
 
@@ -53,6 +54,17 @@
   </main>
   <footer>Versions are stored on the server (Fly.io volume) and survive redeploys.</footer>
 
+  <div id="tp" style="display:none;position:fixed;inset:0;background:#05080f;z-index:50;flex-direction:column;align-items:center;justify-content:center;padding:40px;text-align:center">
+    <div class="stat" id="tpScene" style="font-size:20px"></div>
+    <div id="tpText" style="font-size:44px;line-height:1.35;font-weight:700;margin:28px 0;max-width:1100px"></div>
+    <div class="stat" id="tpFraming" style="font-size:18px"></div>
+    <div class="toolbar" style="margin-top:28px">
+      <button class="btn" id="tpPrev">← Prev</button>
+      <span class="stat" id="tpCount"></span>
+      <button class="btn" id="tpNext">Next →</button>
+      <button class="btn danger" id="tpClose">Close (Esc)</button>
+    </div>
+  </div>
   <script src="/assets/nav.js"></script>
   <script src="/assets/script.js"></script>
 </body>

@@ -1,72 +1,108 @@
 {
   "doc": "ours",
-  "title": "Delivery Pilot — Skool intro video (ours)",
-  "format": "1080x1920 vertical (Shorts / mobile). 30 fps. ~150 wpm.",
-  "source": "Built from the Delivery Pilot About page (updated copy), the v7 sample (transcript in example/transcripts.md), and the tier structure. Items in [BRACKETS] need your real input before recording.",
+  "title": "Delivery Pilot — Skool intro video (ours) · v2 two paths",
+  "format": "1920x1080 landscape. Face cam (own face and own voice), screen and B-roll overlays. ~150 wpm. A 9:16 cut is optional later.",
+  "source": "About copy (mission, vision, tiers, roadmap), the walkthrough video.mp4 (classroom, free courses, onsite), and the FDE brief from Rifat. Items in [BRACKETS] need your input before recording. Confirm the day rate and the onsite schedule before publishing.",
   "scenes": [
     {
       "id": "S1",
-      "time": "0:00-0:05",
+      "time": "0:00-0:07",
       "name": "Hook",
-      "vo": "AI is raising the bar faster than most of us can keep up.",
+      "path": "Core",
+      "framing": "Face full",
+      "vo": "AI is raising the bar faster than most of us can keep up. Two new roles are being created right now, and Delivery Pilot is built for both.",
       "onscreen": "AI raises the bar faster than we can keep up.",
-      "visual": "Dark card, RAISE wordmark, slow push-in."
+      "visual": "Face, centred. Subtle push-in. Dark navy lower-third bar."
     },
     {
       "id": "S2",
-      "time": "0:05-0:11",
+      "time": "0:07-0:14",
       "name": "Who",
-      "vo": "I'm Rifat, and this is Delivery Pilot: a community for people who build, run and oversee real AI delivery.",
-      "onscreen": "Delivery Pilot · Rifat Erdem Sahin, founder",
-      "visual": "Presenter or talking-head placeholder; lower-third name."
+      "path": "Core",
+      "framing": "Face full",
+      "vo": "I'm Rifat Erdem Sahin. Delivery Pilot is a community that builds AI systems, fixes them, and makes them simple enough for communities to adapt.",
+      "onscreen": "Rifat Erdem Sahin · Founder, Delivery Pilot",
+      "visual": "Face. Name lower-third appears at 0:08."
     },
     {
       "id": "S3",
-      "time": "0:11-0:17",
-      "name": "Promise",
-      "vo": "Ship real AI work, then get hired or build a business. That's the whole game.",
-      "onscreen": "Ship real AI work → get hired OR build a business",
-      "visual": "Two-branch diagram draws itself from a single box."
+      "time": "0:14-0:26",
+      "name": "Mission and vision",
+      "path": "Core",
+      "framing": "Face + B-roll",
+      "vo": "Our mission is to build AI systems and fix them, so communities can adapt in a simplified way. Our vision is to be part of the future. We believe the future Ray Kurzweil describes is coming, and we need to be ready for the change.",
+      "onscreen": "MISSION: build AI systems, fix them, make them simple to adopt  ·  VISION: be ready for the future",
+      "visual": "Face at left third; two text cards slide in on the right, one per line. Cut to a city-skyline B-roll for the 'future' line."
     },
     {
       "id": "S4",
-      "time": "0:17-0:23",
-      "name": "The role",
-      "vo": "The AI-era role is the Delivery Pilot: the person who builds, runs and oversees real AI delivery.",
-      "onscreen": "The Delivery Pilot: BUILDS · RUNS · OVERSEES",
-      "visual": "Three icons light up in sequence."
+      "time": "0:26-0:33",
+      "name": "Two paths",
+      "path": "Core",
+      "framing": "Face full",
+      "vo": "There are two ways in. If you own a business, you're on the Delivery Pilot path. If you build for a living, you're on the Forward Deployed Engineer path.",
+      "onscreen": "PATH A: Business owners → Delivery Pilot   |   PATH B: Builders → Forward Deployed Engineer",
+      "visual": "Split screen at the end of the line: two cards, left and right, with a divider that draws down the centre."
     },
     {
       "id": "S5",
-      "time": "0:23-0:30",
-      "name": "Start here",
-      "vo": "Start here. Read the roadmap, then post your phase. The roadmap is always iterating.",
-      "onscreen": "1 Read the Roadmap  →  2 Post your phase",
-      "visual": "Screen recording of the Skool roadmap page [record it], then your post composer."
+      "time": "0:33-0:44",
+      "name": "Path A: Delivery Pilot",
+      "path": "Path A · Business owners",
+      "framing": "Face + screen",
+      "vo": "Delivery Pilot is for business owners who want AI to deliver results. You learn to scope, ship and run AI systems for your own business, and we have a roadmap built for Delivery Pilots.",
+      "onscreen": "PATH A · Business owners · Scope → Ship → Run",
+      "visual": "Face left, screen recording of the Delivery Pilot roadmap page right [record it]."
     },
     {
       "id": "S6",
-      "time": "0:30-0:38",
-      "name": "Tiers",
-      "vo": "Pick your lane. Standard is always free. Premium is for prosumers and bot builders. VIP is for businesses running agentic systems.",
-      "onscreen": "Standard: FREE  ·  Premium: $1/online  ·  VIP: managed",
-      "visual": "Three tier cards slide in left to right; Premium card highlighted."
+      "time": "0:44-0:58",
+      "name": "Path B: Forward Deployed Engineer",
+      "path": "Path B · Forward Deployed Engineers",
+      "framing": "Face + B-roll",
+      "vo": "Forward Deployed Engineers are one of the new roles created by the AI era. They work alongside the customer, build and ship in production, and they're paid from 250 to 1,000 dollars a day. We go beyond theory into high-level engineering discussion, for people coming into AI transformation. Whether your target is a contract rate, a business, or an employee role, that's the goal we work toward.",
+      "onscreen": "FORWARD DEPLOYED ENGINEER · $250–$1,000 / day [CONFIRM RANGE] · contract · business · employee",
+      "visual": "Face left; a three-column card on the right: CONTRACT / BUSINESS / EMPLOYEE, each card lights up as it's named."
     },
     {
       "id": "S7",
-      "time": "0:38-0:42",
-      "name": "Proof",
-      "vo": "[PROOF: one real member result, with their permission. Example shape: \"Maya shipped her first AI workflow in 14 days.\"]",
-      "onscreen": "[MEMBER RESULT: name · what they shipped · how long]",
-      "visual": "Member card or screenshot of a real post. Never invent a result."
+      "time": "0:58-1:10",
+      "name": "Classroom",
+      "path": "Core",
+      "framing": "Face + screen",
+      "vo": "In the classroom you build AI agents to frontier-lab standards. Courses include Claude Certified Associate, Developer and Architect, and each one has assignments. Your challenges are business and enterprise challenges, not toy exercises.",
+      "onscreen": "CLASSROOM: Claude Certified Associate · Developer · Architect · assignments",
+      "visual": "Face left; course cards stacked right, with assignment checkboxes ticking."
     },
     {
       "id": "S8",
-      "time": "0:42-0:47",
+      "time": "1:10-1:26",
+      "name": "Onsite and community",
+      "path": "Core",
+      "framing": "Face + map",
+      "vo": "Our onsite meetings are happening in Cambridge, London, Reading and Oxford. Monday onsite training is booked on Eventbrite, so you can meet the community face to face and network for roles and business opportunities. The community supports this onsite transformation, and we expect to go beyond these four cities, with our community members as partners.",
+      "onscreen": "ONSITE: Cambridge · London · Reading · Oxford  ·  Monday training on Eventbrite  ·  Community members = partners",
+      "visual": "UK map with four pins lighting in sequence (Cambridge, London, Reading, Oxford), then a dotted path extending outward. Eventbrite logo as a plain text tag, not a logo file, until the brand is cleared."
+    },
+    {
+      "id": "S9",
+      "time": "1:26-1:34",
+      "name": "Roadmap and free courses",
+      "path": "Core",
+      "framing": "Face full",
+      "vo": "We have a roadmap for Delivery Pilots, and we give out free courses for all students. Start with the roadmap, then post your phase.",
+      "onscreen": "Roadmap for Delivery Pilots  ·  FREE courses for all students",
+      "visual": "Face; two badges pop in: ROADMAP and FREE FOR STUDENTS."
+    },
+    {
+      "id": "S10",
+      "time": "1:34-1:40",
       "name": "CTA",
-      "vo": "Join Delivery Pilot. The link is below. Post your phase and let's build.",
-      "onscreen": "skool.com/delivery-pilot-8938  ·  JOIN FREE",
-      "visual": "End card with Skool link and logo; hold 3 seconds."
+      "path": "Core",
+      "framing": "End card",
+      "vo": "Join Delivery Pilot. The link is below. Introduce yourself, and let's build the future together.",
+      "onscreen": "skool.com/delivery-pilot-8938  ·  JOIN",
+      "visual": "End card: Delivery Pilot mark on navy, link and button, hold 4 seconds."
     }
   ]
 }

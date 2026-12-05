@@ -2,6 +2,28 @@
 
 Machine-generated with faster-whisper (base model, English, VAD on). They contain mishearings: "reverse the engineer", "source tool", "grab in the credit", "deliverable pilot". Treat them as pacing references, not as copy.
 
+## Onboarding walkthrough video.mp4 (104.9 s, your own face and voice)
+
+```
+[0.0–7.0]    Welcome to Delivery Pilot, we aren't here for paper badges, we're here to turn you into a six-figure,
+[7.0–14.2]   forward-deployed AI engineer who builds and ships in production. Look at the pinned widget at
+[14.2–20.7]  the top right, complete your three-step on-boarding checklist. Our number one golden rule is simple,
+[21.4–28.6]  high-signal engineering discussions only, zero spam. Click the Community tab, open the pinned
+[28.6–34.9]  welcome post and drop your introduction. Tell us your background, what AI system you're currently
+[34.9–41.6]  building and your target contract rate. In the classroom, dive into our visual curriculum
+[41.6–46.6]  from Claude Certified Architect Blueprints to Enterprise Second Brain Architecture.
+[47.4–56.0]  Learn hands-on with bite-sized daily modules. Every Sunday at PMUK, we meet live for our weekly
+[56.0–62.5]  co-work and architecture screen share. Bring your live code, your tricky bugs, and let's solve
+[62.5–69.7]  enterprise challenges together. On Mondays, our VIP members join dedicated Claude co-work sessions
+[69.7–75.7]  to optimize their profiles and get promoted directly to recruiters across our enterprise contracting
+[75.7–83.0]  network. As you participate and help peers, you'll unlock level two posting permissions and earn
+[83.0–88.3]  weekly fun fair tokens to spend on mock exams and exclusive contractor guides.
+[89.4–95.8]  Finally, download the school mobile app so you never miss a Sunday invite. Introduce yourself
+[95.8–103.4] below right now and let's start building your AI career.
+```
+
+Note: the Monday line conflicts with the new script (Monday onsite on Eventbrite). The outcome claims need evidence before reuse.
+
 ## Delivery Pilot short v7 (47.4 s)
 
 ```

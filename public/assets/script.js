@@ -54,7 +54,9 @@
           <input type="text" data-f="id" value="${esc(s.id)}" style="max-width:80px" ${editable ? '' : 'disabled'}>
           <input type="text" data-f="name" value="${esc(s.name)}" ${editable ? '' : 'disabled'}>
           <input type="text" data-f="time" value="${esc(s.time)}" style="max-width:150px" ${editable ? '' : 'disabled'}>
-          ${editable ? `<button class="btn" data-act="up" title="Move up">↑</button>
+          <input type="text" data-f="path" value="${esc(s.path)}" placeholder="Path" style="min-width:200px" ${editable ? '' : 'disabled'}>
+          <input type="text" data-f="framing" value="${esc(s.framing)}" placeholder="Framing" style="max-width:170px" ${editable ? '' : 'disabled'}>
+          ${editable ?`<button class="btn" data-act="up" title="Move up">↑</button>
           <button class="btn" data-act="down" title="Move down">↓</button>
           <button class="btn" data-act="dup" title="Duplicate">⧉</button>
           <button class="btn danger" data-act="del" title="Delete">🗑</button>` : ''}
@@ -99,6 +101,29 @@
     scenes.push({ id: `S${n}`, time: '', name: 'New scene', vo: '', onscreen: '', visual: '' });
     render();
   };
+
+  // Teleprompter: one scene at a time, large text, arrow keys to step.
+  let tpIndex = 0;
+  function showTeleprompter(i) {
+    if (!scenes.length) return;
+    tpIndex = Math.max(0, Math.min(scenes.length - 1, i));
+    const s = scenes[tpIndex];
+    $('tpScene').textContent = `${s.id} · ${s.name} · ${s.time}`;
+    $('tpText').textContent = s.vo || '(empty voiceover)';
+    $('tpFraming').textContent = s.framing ? `Framing: ${s.framing}` : '';
+    $('tpCount').textContent = `${tpIndex + 1} / ${scenes.length}`;
+    $('tp').style.display = 'flex';
+  }
+  $('teleprompt').onclick = () => showTeleprompter(0);
+  $('tpPrev').onclick = () => showTeleprompter(tpIndex - 1);
+  $('tpNext').onclick = () => showTeleprompter(tpIndex + 1);
+  $('tpClose').onclick = () => { $('tp').style.display = 'none'; };
+  document.addEventListener('keydown', (e) => {
+    if ($('tp').style.display !== 'flex') return;
+    if (e.key === 'ArrowRight') showTeleprompter(tpIndex + 1);
+    if (e.key === 'ArrowLeft') showTeleprompter(tpIndex - 1);
+    if (e.key === 'Escape') $('tp').style.display = 'none';
+  });
 
   $('copyText').onclick = async () => {
     const text = scenes.map(s => `${s.id} · ${s.time} · ${s.name}\nVO: ${s.vo}\nON-SCREEN: ${s.onscreen}\nVISUAL: ${s.visual}`).join('\n\n');
