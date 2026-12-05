@@ -2,6 +2,12 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.12.0 · Script v9 and storyboard page v1.1
+
+- **Script v9:** storyboard feedback applied to S1 and S3–S11. S7 is now “No hard sales” (no proof scene). Timings are recalculated from word counts. Claims that need evidence are marked [CONFIRM].
+- **Length:** v9 is 709 words, about 284 s at 150 wpm. The target is 100–120 s; trimming is the next decision.
+- **Storyboard page v1.1:** version label on the page, and the banner shows the latest saved script.
+
 ## 3.11.0 · Format layout from the S1 sketch
 
 - **Layout:** stage band on top; title full width under it (y 21–34%); your picture as a tall column bottom-left (x 2–25%, y 43–97%); visual beside it (x 28–95%, y 37–89%); caption under the visual.
