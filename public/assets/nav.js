@@ -9,6 +9,7 @@
         { href: '/okr', label: '🎯 OKRs', key: 'okr' },
         { href: '/script', label: '✍️ Script', key: 'script' },
         { href: '/script?view=play', label: '🎞️ Screenplay', key: 'screenplay' },
+        { href: '/design', label: '🎨 Design', key: 'design' },
         { href: '/competitor', label: '🆚 Competitor', key: 'competitor' },
       ],
     },

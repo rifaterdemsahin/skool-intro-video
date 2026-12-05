@@ -5,6 +5,7 @@
     { key: 'index', href: '/', title: '🏠 About', score: 95, readiness: 'Ready', strengths: 'Clear Delivery Pilot claims & source of truth.', gaps: [], next: 'Keep synced with final offer.' },
     { key: 'okr', href: '/okr', title: '🎯 OKRs', score: 90, readiness: 'Ready', strengths: 'Measurable objectives with local feedback badge.', gaps: [], next: 'Confirm final launch targets.' },
     { key: 'script', href: '/script', title: '✍️ Script', score: 92, readiness: 'Ready', strengths: 'Script v14 locked with Delivery Pilots vision & Screenplay view.', gaps: ['Own voice read-through timing'], next: 'Record final takes using Teleprompter.' },
+    { key: 'design', href: '/design', title: '🎨 Design', score: 95, readiness: 'Ready', strengths: 'Dark-cockpit palette, 1920x1080 zones, GSAP motion & subtitle rules documented.', gaps: [], next: 'Keep aligned with final edit.' },
     { key: 'competitor', href: '/competitor', title: '🆚 Competitor', score: 94, readiness: 'Ready', strengths: 'Beat sheet & structure benchmarked cleanly.', gaps: [], next: 'Reference only.' },
     { key: 'storyboard', href: '/storyboard', title: '🎞️ Storyboard', score: 88, readiness: 'Ready', strengths: 'Reference frames mapped from existing samples.', gaps: [], next: 'Match camera framing during shoot.' },
     { key: 'format', href: '/format', title: '🖼️ Format', score: 96, readiness: 'Ready', strengths: '1920x1080 zones locked (stage, title, visual, presenter).', gaps: [], next: 'Use as final edit template.' },

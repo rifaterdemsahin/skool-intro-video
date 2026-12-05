@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="app-version" content="{{APP_VERSION}}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🎨 Design · Delivery Pilot intro video</title>
+  <link rel="stylesheet" href="/assets/site.css?v={{APP_VERSION}}">
+  <style>
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .swatch { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .swatch-top { height: 54px; }
+    .swatch-body { padding: 10px 12px; font-size: 13px; }
+    .zone-map {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; background: #070b16;
+      border: 1px solid var(--line); border-radius: 14px; overflow: hidden; padding: 3%;
+      display: grid; grid-template-columns: 22% 1fr; grid-template-rows: 11% 14% 1fr 14%; gap: 10px;
+    }
+    .zbox { border-radius: 10px; padding: 8px 12px; font-size: 13px; display: flex; flex-direction: column; justify-content: center; border: 1px dashed var(--accent); background: rgba(16, 26, 51, 0.85); }
+    .z-stage { grid-column: 1 / -1; border-color: var(--brand); }
+    .z-head { grid-column: 1 / -1; }
+    .z-pres { border-color: var(--brand); }
+    .z-over { border-color: var(--accent); }
+    .z-sub { grid-column: 1 / -1; border-color: var(--bad); text-align: center; }
+  </style>
+</head>
+<body data-page="design">
+  <div id="nav"></div>
+  <main>
+    <h1>🎨 Video Design System</h1>
+    <p class="lead">How the Delivery Pilot Skool intro video is designed visually: dark-cockpit palette, 1920×1080 spatial zones, typography, motion timing, and anti-hype storytelling.</p>
+
+    <h2>1. Color Palette (Dark Cockpit)</h2>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-top" style="background:#0b1020"></div><div class="swatch-body"><b>#0b1020</b><div class="stat">Deep Navy Ground</div></div></div>
+      <div class="swatch"><div class="swatch-top" style="background:#101a33"></div><div class="swatch-body"><b>#101a33</b><div class="stat">Cockpit Panel</div></div></div>
+      <div class="swatch"><div class="swatch-top" style="background:#f59e0b"></div><div class="swatch-body"><b>#f59e0b</b><div class="stat">Amber Brand · Presenter</div></div></div>
+      <div class="swatch"><div class="swatch-top" style="background:#38bdf8"></div><div class="swatch-body"><b>#38bdf8</b><div class="stat">Cyan Accent · Overlays</div></div></div>
+      <div class="swatch"><div class="swatch-top" style="background:#34d399"></div><div class="swatch-body"><b>#34d399</b><div class="stat">Emerald · Ready / Done</div></div></div>
+      <div class="swatch"><div class="swatch-top" style="background:#ff3b3b"></div><div class="swatch-body"><b>#ff3b3b</b><div class="stat">Red · Active Word &amp; Gaps</div></div></div>
+    </div>
+
+    <h2>2. 1920×1080 Spatial Architecture (Safe Zones)</h2>
+    <p class="stat" style="margin-bottom:10px">Every element sits inside the 90% action-safe margin (`96px` horizontal, `52px` vertical) with zero overlap between the presenter/lower-third column and the overlay column.</p>
+    <div class="zone-map">
+      <div class="zbox z-stage"><b>1 · Stage Bar (top: 52px, h: 72px)</b><span class="stat">Scene ID tag (`S1`–`S11`) · Stage name · Path pill (`Core`, `Path A`, `Path B`)</span></div>
+      <div class="zbox z-head"><b>2 · Headline Zone (top: 144px, h: 104px)</b><span class="stat">44px bold white summary of the scene's core takeaway</span></div>
+      <div class="zbox z-pres">
+        <b>3 · A-Roll Presenter + Lower-Third</b>
+        <span class="stat">left: 96px, width: 350px · Amber-framed face-cam + non-overlapping lower-third below (`top: 752px`) for Name/LinkedIn, <i>Delivery Pilot</i>, <i>Ikigai</i>, and <i>FDE</i></span>
+      </div>
+      <div class="zbox z-over">
+        <b>4 · Voice-Timed Overlay Zone (B-Roll &amp; Motion Graphics)</b>
+        <span class="stat">left: 486px..1824px · Animated bullets, SVG J-curve, Ikigai Venn, `Build → Fix → Adapt`, `UNKNOWN &gt; KNOWN`, and real web captures (GitHub, Skool, Roadmap, Gateway)</span>
+      </div>
+      <div class="zbox z-sub"><b>5 · Word-Synced Karaoke Subtitles (bottom: 52px, h: 104px)</b><span class="stat">Crisp white 34px text with drop shadows · active spoken word pops in <span style="color:#ff3b3b;font-weight:800">red</span></span></div>
+    </div>
+
+    <h2>3. Motion, Typography &amp; Storytelling Rules</h2>
+    <div class="grid cols-2">
+      <div class="card">
+        <h3 style="margin-top:0">⚡ GSAP Timeline &amp; Pacing</h3>
+        <ul style="line-height:1.8;padding-left:18px;font-size:14px">
+          <li><b>Deterministic rendering:</b> Every visual is driven by <code>window.__timelines["main"]</code> in HyperFrames (no random timers).</li>
+          <li><b>Continuous motion:</b> Background plates use a gentle <code>1.0 → 1.08</code> Ken Burns zoom over each scene's duration.</li>
+          <li><b>Voice-synced beats:</b> Cards enter at exact <code>data-at</code> offsets matching Kokoro/voiceover timestamps.</li>
+          <li><b>Zero text clipping:</b> Verified via <code>hyperframes check --json</code> (0 layout, contrast, or overlap errors).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">🧭 Editorial &amp; Visual Hierarchy</h3>
+        <ul style="line-height:1.8;padding-left:18px;font-size:14px">
+          <li><b>Real captures over stock:</b> Show actual GitHub (600+ repos), Skool Community, Skool Roadmap, and <code>gateway.deliverypilot.net</code>.</li>
+          <li><b>Concept lower-thirds:</b> Explain key terms (<i>Delivery Pilot</i>, <i>Ikigai</i>, <i>Forward Deployed Engineer</i>) visually as they're spoken.</li>
+          <li><b>Anti-hype clarity:</b> Calm, high-contrast cards reinforce honesty (<i>"No $10,000/month promise"</i>, <i>"Students always free"</i>).</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>4. Related Design Pages</h2>
+    <div class="grid cols-3">
+      <a class="card" href="/format" style="text-decoration:none;color:inherit">🖼️ <b>Format</b><p class="stat">16:9 zone spec &amp; layout reference.</p></a>
+      <a class="card" href="/player" style="text-decoration:none;color:inherit">▶️ <b>HyperFrames Player</b><p class="stat">Inspect the live 1920×1080 composition.</p></a>
+      <a class="card" href="/spec" style="text-decoration:none;color:inherit">📐 <b>Master Spec</b><p class="stat">Full reusable architecture &amp; rules.</p></a>
+    </div>
+  </main>
+  <footer>Design system for Delivery Pilot intro video.</footer>
+  <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
+</body>
+</html>
