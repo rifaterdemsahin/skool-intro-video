@@ -2,6 +2,10 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.20.0 · Notes beside the frame in full screen
+
+- **Full screen** now shows a tall notes column on the left: scene notes, general notes, and **Copy all feedback**. Notes stay in sync with the notes below the player.
+
 ## 3.19.0 · Vision line, version in top menu
 
 - **Script v13:** S3 vision adds that humans advance and reach abundance while AI and robotics take on the admin, and that people become more creative and focus on delivering value.

@@ -28,6 +28,13 @@
     .src { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
     .copied { animation: pop .5s ease; background: var(--ok) !important; color: #111 !important; border-color: var(--ok) !important; }
     @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+    #fsNotes { display: none; flex-direction: column; gap: 8px; width: 300px; min-width: 240px; height: 100%; }
+    #fsNotes h3 { margin: 0; font-size: 15px; }
+    #fsNotes textarea { width: 100%; flex: 1; min-height: 120px; resize: none; }
+    #fsNotes #fsGeneral { flex: 0.5; }
+    #player:fullscreen { background: #070b16; padding: 20px; display: flex; gap: 18px; align-items: center; height: 100vh; box-sizing: border-box; }
+    #player:fullscreen #fsNotes { display: flex; height: 92vh; }
+    #player:fullscreen .frame { flex: 1; min-width: 0; aspect-ratio: 16 / 9; }
   </style>
 </head>
 <body data-page="previs">
@@ -49,12 +56,22 @@
     </div>
     <div class="strip" id="strip"></div>
 
+    <div id="player">
+    <aside id="fsNotes">
+      <h3>📝 Notes · <span id="fsId"></span></h3>
+      <textarea id="fsNote" placeholder="Feedback on this frame: feeling, visual, sound, words"></textarea>
+      <h3>General</h3>
+      <textarea id="fsGeneral" placeholder="Overall feeling, pacing, music"></textarea>
+      <button class="btn primary" id="fsCopy">📋 Copy all feedback</button>
+      <span class="status" id="fsStatus"></span>
+    </aside>
     <div class="frame" id="frame">
       <div class="stage zone"><span class="tag" id="stageTag">S1</span><span class="name" id="stageName"></span></div>
       <div class="title zone"><h3 id="titleText"></h3></div>
       <div class="visual zone" id="visual"></div>
       <div class="caption zone"><span id="captionText"></span></div>
       <div class="presenter zone" id="presenter"><img src="/assets/presenter-1.png?v={{APP_VERSION}}" alt="Presenter"></div>
+    </div>
     </div>
 
     <div class="card" style="margin-top:14px">
@@ -144,6 +161,8 @@
       document.getElementById('motionText').textContent = f.motion || '';
       document.getElementById('promptText').textContent = f.prompt ? `Prompt: ${f.prompt}` : '';
       document.getElementById('sceneNote').value = notes.scenes[f.id] || '';
+      document.getElementById('fsNote').value = notes.scenes[f.id] || '';
+      document.getElementById('fsId').textContent = `${f.id} · ${f.name}`;
       const mood = (f.audio || '').split(',')[0].trim();
       const q = encodeURIComponent(mood || 'calm');
       document.getElementById('musicMood').innerHTML = `Mood: <b>${esc(f.feel || '')}</b> · Sound: ${esc(f.audio || '')}. Search: <a href="https://pixabay.com/music/search/${q}/" target="_blank" rel="noopener">Pixabay</a> · <a href="https://freemusicarchive.org/search?quicksearch=${q}" target="_blank" rel="noopener">Free Music Archive</a>`;
@@ -196,6 +215,26 @@
       saveNotes();
     });
     document.getElementById('generalNote').value = notes.general;
+    const fsNote = document.getElementById('fsNote');
+    const fsGeneral = document.getElementById('fsGeneral');
+    fsGeneral.value = notes.general;
+    document.getElementById('sceneNote').addEventListener('input', (e) => { fsNote.value = e.target.value; });
+    fsNote.addEventListener('input', (e) => {
+      if (!frames[i]) return;
+      notes.scenes[frames[i].id] = e.target.value;
+      document.getElementById('sceneNote').value = e.target.value;
+      saveNotes();
+    });
+    fsGeneral.addEventListener('input', (e) => {
+      notes.general = e.target.value;
+      document.getElementById('generalNote').value = e.target.value;
+      saveNotes();
+    });
+    document.getElementById('generalNote').addEventListener('input', (e) => { fsGeneral.value = e.target.value; });
+    document.getElementById('fsCopy').onclick = () => {
+      document.getElementById('copyAll').click();
+      document.getElementById('fsStatus').textContent = document.getElementById('fbStatus').textContent;
+    };
     document.getElementById('generalNote').addEventListener('input', (e) => { notes.general = e.target.value; saveNotes(); });
     document.getElementById('copyAll').onclick = async () => {
       const lines = ['# Previs feedback', `Frames: ${frames.length}`, ''];
@@ -225,7 +264,7 @@
     };
     document.getElementById('full').onclick = () => {
       if (document.fullscreenElement) document.exitFullscreen();
-      else document.getElementById('frame').requestFullscreen?.();
+      else document.getElementById('player').requestFullscreen?.();
     };
 
     fetch('/previs/manifest.json')
