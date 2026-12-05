@@ -77,7 +77,30 @@
       </div>
     </div>
 
-    <h2>4. Related Design Pages</h2>
+    <h2>4. Inspired by <code>junior-dev-pilots</code> &amp; Current Design Gaps</h2>
+    <p class="stat" style="margin-bottom:12px">Reference: <a href="https://github.com/rifaterdemsahin/junior-dev-pilots" target="_blank" rel="noopener">github.com/rifaterdemsahin/junior-dev-pilots ↗</a> · Live Player: <a href="https://junior-dev-pilots.fly.dev/" target="_blank" rel="noopener">junior-dev-pilots.fly.dev ↗</a></p>
+    <div class="grid cols-2" style="margin-bottom:18px">
+      <div class="card" style="border-left:4px solid var(--accent)">
+        <h3 style="margin-top:0">✈️ What <code>junior-dev-pilots</code> Does Well</h3>
+        <ul style="line-height:1.8;padding-left:18px;font-size:14px">
+          <li><b>Dual Grid-Paper + Dark Cockpit:</b> Alternates warm <code>#F3F0E8</code> 96px grid paper for data/story with <code>#0A1020</code> cyan-grid cockpit for turning points.</li>
+          <li><b>Broadcast Typography:</b> Pairs <code>Archivo Black</code> (120–300px hero numbers), <code>Outfit</code> 800 headlines, <code>Inter</code> body, and <code>JetBrains Mono</code> kickers.</li>
+          <li><b>SVG <code>pathLength="1"</code> Draw-On:</b> J-curves and arrows animate their stroke (<code>stroke-dashoffset: 1 → 0</code>) in sync with voice.</li>
+          <li><b>Reusable <code>&lt;symbol&gt;</code> Metaphors:</b> Clean vector icons (<code>#ic-bike</code>, <code>#ic-car</code>, <code>#ic-plane</code>) for Rider → Driver → Pilot progression.</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:4px solid var(--bad);background:rgba(248,113,113,0.06)">
+        <h3 style="margin-top:0;color:var(--bad)">🔴 Current Design &amp; Animation Gaps in This Video</h3>
+        <ul style="line-height:1.8;padding-left:18px;font-size:14px">
+          <li><b style="color:var(--bad)">GAP 1 · Static SVGs:</b> Our <code>S3</code> J-curve and <code>S4</code> Ikigai Venn fade in instead of drawing with <code>pathLength="1"</code> stroke animation.</li>
+          <li><b style="color:var(--bad)">GAP 2 · No Chart-Paper Contrast:</b> All 11 scenes use dark navy <code>#0b1020</code>; adding light <code>#F3F0E8</code> grid-paper scenes (e.g. <code>S4</code>, <code>S8</code>) would sharpen visual pacing.</li>
+          <li><b style="color:var(--bad)">GAP 3 · System Fonts Only:</b> Needs <code>Archivo Black</code> + <code>Outfit</code> + <code>JetBrains Mono</code> for giant hero stats (<code>600+</code>, <code>30,000+</code>, <code>40+</code>, <code>1%</code>).</li>
+          <li><b style="color:var(--bad)">GAP 4 · Card-Heavy Overlays:</b> Replace stacked cards in <code>S2</code>/<code>S3</code> with big typographic callouts + animated <code>&lt;symbol&gt;</code> icons.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>5. Related Design Pages</h2>
     <div class="grid cols-3">
       <a class="card" href="/format" style="text-decoration:none;color:inherit">🖼️ <b>Format</b><p class="stat">16:9 zone spec &amp; layout reference.</p></a>
       <a class="card" href="/player" style="text-decoration:none;color:inherit">▶️ <b>HyperFrames Player</b><p class="stat">Inspect the live 1920×1080 composition.</p></a>
