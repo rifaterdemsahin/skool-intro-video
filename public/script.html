@@ -22,6 +22,7 @@
       <button class="btn" id="downloadScreenplay" title="Plain-text screenplay for review: scene headings, dialogue, on-screen text and your notes">⬇ Download screenplay</button>
       <button class="btn primary" id="copyFeedback">📝 Copy feedback</button>
       <button class="btn" id="teleprompt">🎤 Teleprompter</button>
+      <a class="btn" id="screenplayToggle" href="/script?view=play" style="text-decoration:none">🎞️ Screenplay view</a>
       <span class="status" id="status"></span>
     </div>
 
@@ -39,6 +40,7 @@
       <textarea id="generalNote" placeholder="Direction, tone, pacing, anything missing…" style="min-height:48px"></textarea>
     </div>
 
+    <div id="screenplayView" class="card" style="display:none;margin-bottom:18px"></div>
     <div class="split">
       <section>
         <h2 style="margin-top:0">Ours · editable</h2>
@@ -98,6 +100,29 @@
   </div>
 
   <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
+  <script>
+    (function () {
+      const isPlay = new URLSearchParams(location.search).get('view') === 'play';
+      const btn = document.getElementById('screenplayToggle');
+      const box = document.getElementById('screenplayView');
+      const split = document.querySelector('.split');
+      if (!isPlay || !box || !split) return;
+      btn.textContent = '✍️ Editor view';
+      btn.href = '/script';
+      split.style.display = 'none';
+      box.style.display = 'block';
+      const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      fetch('/previs/manifest.json').then(r => r.json()).then(m => {
+        box.innerHTML = `<h2 style="margin-top:0">🎞️ Screenplay View</h2>` + (m.frames || []).map(f => `
+          <div style="padding:14px 0;border-bottom:1px solid var(--line)">
+            <div style="font:700 14px ui-monospace,monospace;color:var(--brand)">${esc(f.id)} · ${esc(f.time)} · ${esc(f.name)} (${esc(f.framing || '')})</div>
+            <p style="font-size:18px;line-height:1.55;margin:8px 0">${esc(f.vo)}</p>
+            <div class="stat"><b>On screen:</b> ${esc(f.title || '')}</div>
+            <div class="stat"><b>Visual:</b> ${esc(f.visual || '')}</div>
+          </div>`).join('');
+      });
+    })();
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
   <script src="/assets/script.js?v={{APP_VERSION}}"></script>
 </body>
