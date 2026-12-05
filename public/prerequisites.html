@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prerequisites · Delivery Pilot intro video</title>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body data-page="prerequisites">
+  <div id="nav"></div>
+  <main>
+    <h1>✅ Prerequisites</h1>
+    <p class="lead">Everything needed to shoot your own face-cam intro, build the storyboard, and deploy this workspace. Check the live status first, then work through the checklist and copy the commands for your system.</p>
+
+    <h2>🩺 Live status</h2>
+    <div class="grid cols-3">
+      <div class="card"><b>Server</b><div id="chkServer" class="stat">checking…</div></div>
+      <div class="card"><b>Script store</b><div id="chkStore" class="stat">checking…</div></div>
+      <div class="card"><b>Sample media</b><div id="chkMedia" class="stat">checking…</div></div>
+    </div>
+
+    <h2>📋 Setup checklist</h2>
+    <div class="card">
+      <div class="toolbar">
+        <span class="stat"><b id="doneCount">0</b> / 7 done</span>
+        <button class="btn" id="resetChecks">Reset</button>
+        <span class="stat">Saved in this browser only.</span>
+      </div>
+      <ol id="checklist" style="line-height:1.9;padding-left:20px"></ol>
+    </div>
+
+    <h2>💻 Commands</h2>
+    <div class="toolbar" role="tablist">
+      <button class="btn" data-tab="mac" id="tab-mac">macOS (Homebrew)</button>
+      <button class="btn" data-tab="linux" id="tab-linux">Ubuntu / Debian</button>
+      <button class="btn" data-tab="fly" id="tab-fly">Fly.io</button>
+    </div>
+    <div id="panel-mac" class="card">
+      <h3>1. Install ffmpeg and Node 20</h3>
+      <pre><code>brew install ffmpeg node@20</code></pre>
+      <h3>2. Run the workspace</h3>
+      <pre><code>cd skool-intro-video
+npm start        # http://localhost:8080</code></pre>
+      <h3>3. Check the tools</h3>
+      <pre><code>node --version && ffmpeg -version | head -n 1 && curl -s localhost:8080/healthz</code></pre>
+    </div>
+    <div id="panel-linux" class="card" style="display:none">
+      <h3>1. Install ffmpeg and Node 20</h3>
+      <pre><code>sudo apt update && sudo apt install -y ffmpeg curl
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt install -y nodejs</code></pre>
+      <h3>2. Run the workspace</h3>
+      <pre><code>cd skool-intro-video
+npm start        # http://localhost:8080</code></pre>
+      <h3>3. Check the tools</h3>
+      <pre><code>node --version && ffmpeg -version | head -n 1 && curl -s localhost:8080/healthz</code></pre>
+    </div>
+    <div id="panel-fly" class="card" style="display:none">
+      <h3>1. Install and log in to the Fly.io CLI</h3>
+      <pre><code>brew install flyctl
+fly auth login
+fly auth whoami</code></pre>
+      <h3>2. Create the data volume (once)</h3>
+      <pre><code>fly volumes create dp_data --size 1 --region ams -a skool-intro-video</code></pre>
+      <h3>3. Deploy and check</h3>
+      <pre><code>fly deploy -a skool-intro-video
+curl -s https://skool-intro-video.fly.dev/healthz</code></pre>
+    </div>
+
+    <h2>🧰 Tool matrix</h2>
+    <div class="card" style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Stage</th><th>Needed</th><th>Why</th><th>Cost</th></tr></thead>
+        <tbody>
+          <tr><td>Script and storyboard</td><td>Browser, Node 20</td><td>Runs the workspace on your machine</td><td><span class="pill green">$0</span></td></tr>
+          <tr><td>Face cam and voice</td><td>Camera, mic, quiet room</td><td>Your own face and voice on every scene</td><td><span class="pill green">$0</span></td></tr>
+          <tr><td>Reference frames</td><td>ffmpeg</td><td>Storyboard thumbnails and web copies</td><td><span class="pill green">$0</span></td></tr>
+          <tr><td>Edit and render</td><td>Your video editor, 1920×1080 30 fps</td><td>Two cuts: Path A and Path B</td><td><span class="pill green">$0 to start</span></td></tr>
+          <tr><td>Transcripts (optional)</td><td>Python 3.14, faster-whisper</td><td>Check your takes against the script</td><td><span class="pill green">$0</span></td></tr>
+          <tr><td>Hosting</td><td>Fly.io account and CLI</td><td>Public site and script versions</td><td><span class="pill gold">pay-as-you-go</span></td></tr>
+          <tr><td>Community</td><td>Skool account</td><td>Where the video is posted</td><td><span class="pill green">$0</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>🔗 Related</h2>
+    <div class="grid cols-3">
+      <a class="card" href="/script" style="text-decoration:none;color:inherit">✍️ <b>Script workshop</b><p class="stat">Teleprompter for your takes.</p></a>
+      <a class="card" href="/storyboard" style="text-decoration:none;color:inherit">🎞️ <b>Storyboard</b><p class="stat">Start board for the shoot.</p></a>
+      <a class="card" href="/skills/skool-intro-video/SETUP.md" style="text-decoration:none;color:inherit">🧩 <b>SETUP.md</b><p class="stat">Full setup and deploy steps.</p></a>
+    </div>
+  </main>
+  <footer>Checks run against this server. Fly.io checks run from the browser.</footer>
+
+  <script src="/assets/nav.js"></script>
+  <script>
+    const ITEMS = [
+      'Install Node 20 or newer',
+      'Install ffmpeg',
+      'Run npm start and open localhost:8080',
+      'Set up camera, mic and a quiet room for your own takes',
+      'Read the script on /script in teleprompter view once',
+      'Install and log in to the Fly.io CLI',
+      'Confirm the live site at skool-intro-video.fly.dev responds',
+    ];
+    const KEY = 'dp-prereq-checks';
+    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    const list = document.getElementById('checklist');
+    list.innerHTML = ITEMS.map((t, i) => `
+      <li><label style="cursor:pointer"><input type="checkbox" data-i="${i}" ${saved[i] ? 'checked' : ''}> ${t}</label></li>`).join('');
+    function updateCount() {
+      const n = [...list.querySelectorAll('input:checked')].length;
+      document.getElementById('doneCount').textContent = n;
+    }
+    list.addEventListener('change', (e) => {
+      const s = JSON.parse(localStorage.getItem(KEY) || '{}');
+      s[e.target.dataset.i] = e.target.checked;
+      localStorage.setItem(KEY, JSON.stringify(s));
+      updateCount();
+    });
+    document.getElementById('resetChecks').onclick = () => {
+      localStorage.removeItem(KEY);
+      list.querySelectorAll('input').forEach(i => i.checked = false);
+      updateCount();
+    };
+    updateCount();
+
+    const tabs = { mac: 'panel-mac', linux: 'panel-linux', fly: 'panel-fly' };
+    function showTab(name) {
+      for (const [k, id] of Object.entries(tabs)) {
+        document.getElementById(id).style.display = k === name ? 'block' : 'none';
+        document.getElementById('tab-' + k).classList.toggle('primary', k === name);
+      }
+    }
+    Object.keys(tabs).forEach(k => document.getElementById('tab-' + k).onclick = () => showTab(k));
+    showTab('mac');
+
+    function setChk(id, ok, text) {
+      const el = document.getElementById(id);
+      el.textContent = text;
+      el.className = 'stat ' + (ok ? 'ok' : 'err');
+    }
+    fetch('/healthz').then(r => r.ok ? setChk('chkServer', true, 'OK · responding') : setChk('chkServer', false, 'HTTP ' + r.status))
+      .catch(() => setChk('chkServer', false, 'unreachable'));
+    fetch('/api/scripts?doc=ours').then(r => r.json()).then(d => {
+      const v = d.versions[d.versions.length - 1];
+      setChk('chkStore', true, `OK · ${d.versions.length} versions, latest: ${v.label}`);
+    }).catch(() => setChk('chkStore', false, 'unavailable'));
+    fetch('/media/onboarding-walkthrough.mp4', { method: 'HEAD' })
+      .then(r => r.ok ? setChk('chkMedia', true, 'OK · walkthrough copy present') : setChk('chkMedia', false, 'HTTP ' + r.status))
+      .catch(() => setChk('chkMedia', false, 'unavailable'));
+  </script>
+</body>
+</html>

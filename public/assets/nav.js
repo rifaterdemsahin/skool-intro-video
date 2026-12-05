@@ -6,6 +6,7 @@
     { href: '/storyboard', label: '🎞️ Storyboard', key: 'storyboard' },
     { href: '/videos', label: '🎬 Videos', key: 'videos' },
     { href: '/spec', label: '📐 Master spec', key: 'spec' },
+    { href: '/prerequisites', label: '✅ Prerequisites', key: 'prerequisites' },
     { href: '/skills', label: '🧩 Skills', key: 'skills' },
   ];
   const page = document.body.dataset.page || 'index';
