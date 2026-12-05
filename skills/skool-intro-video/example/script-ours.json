@@ -1,0 +1,72 @@
+{
+  "doc": "ours",
+  "title": "Delivery Pilot — Skool intro video (ours)",
+  "format": "1080x1920 vertical (Shorts / mobile). 30 fps. ~150 wpm.",
+  "source": "Built from the Delivery Pilot About page (updated copy), the v7 sample (transcript in example/transcripts.md), and the tier structure. Items in [BRACKETS] need your real input before recording.",
+  "scenes": [
+    {
+      "id": "S1",
+      "time": "0:00-0:05",
+      "name": "Hook",
+      "vo": "AI is raising the bar faster than most of us can keep up.",
+      "onscreen": "AI raises the bar faster than we can keep up.",
+      "visual": "Dark card, RAISE wordmark, slow push-in."
+    },
+    {
+      "id": "S2",
+      "time": "0:05-0:11",
+      "name": "Who",
+      "vo": "I'm Rifat, and this is Delivery Pilot: a community for people who build, run and oversee real AI delivery.",
+      "onscreen": "Delivery Pilot · Rifat Erdem Sahin, founder",
+      "visual": "Presenter or talking-head placeholder; lower-third name."
+    },
+    {
+      "id": "S3",
+      "time": "0:11-0:17",
+      "name": "Promise",
+      "vo": "Ship real AI work, then get hired or build a business. That's the whole game.",
+      "onscreen": "Ship real AI work → get hired OR build a business",
+      "visual": "Two-branch diagram draws itself from a single box."
+    },
+    {
+      "id": "S4",
+      "time": "0:17-0:23",
+      "name": "The role",
+      "vo": "The AI-era role is the Delivery Pilot: the person who builds, runs and oversees real AI delivery.",
+      "onscreen": "The Delivery Pilot: BUILDS · RUNS · OVERSEES",
+      "visual": "Three icons light up in sequence."
+    },
+    {
+      "id": "S5",
+      "time": "0:23-0:30",
+      "name": "Start here",
+      "vo": "Start here. Read the roadmap, then post your phase. The roadmap is always iterating.",
+      "onscreen": "1 Read the Roadmap  →  2 Post your phase",
+      "visual": "Screen recording of the Skool roadmap page [record it], then your post composer."
+    },
+    {
+      "id": "S6",
+      "time": "0:30-0:38",
+      "name": "Tiers",
+      "vo": "Pick your lane. Standard is always free. Premium is for prosumers and bot builders. VIP is for businesses running agentic systems.",
+      "onscreen": "Standard: FREE  ·  Premium: $1/online  ·  VIP: managed",
+      "visual": "Three tier cards slide in left to right; Premium card highlighted."
+    },
+    {
+      "id": "S7",
+      "time": "0:38-0:42",
+      "name": "Proof",
+      "vo": "[PROOF: one real member result, with their permission. Example shape: \"Maya shipped her first AI workflow in 14 days.\"]",
+      "onscreen": "[MEMBER RESULT: name · what they shipped · how long]",
+      "visual": "Member card or screenshot of a real post. Never invent a result."
+    },
+    {
+      "id": "S8",
+      "time": "0:42-0:47",
+      "name": "CTA",
+      "vo": "Join Delivery Pilot. The link is below. Post your phase and let's build.",
+      "onscreen": "skool.com/delivery-pilot-8938  ·  JOIN FREE",
+      "visual": "End card with Skool link and logo; hold 3 seconds."
+    }
+  ]
+}

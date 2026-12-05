@@ -1,0 +1,100 @@
+# MASTER_SPEC v3: Skool Intro Video
+
+> Supersedes `MASTER_SPEC_v2` (kept at `docs/reference/MASTER_SPEC_v2.md` for its review-tool and design-system sections).
+> Operating procedure lives in the skill folder: **[`skills/skool-intro-video/SKILL.md`](../skills/skool-intro-video/SKILL.md)**. Setup and deploy steps are in **[`skills/skool-intro-video/SETUP.md`](../skills/skool-intro-video/SETUP.md)**.
+
+---
+
+## 1. Purpose
+
+Produce a 45–60 second vertical intro video for the **Delivery Pilot** Skool community (`skool.com/delivery-pilot-8938`), using:
+
+- the updated **About** copy as the only source of claims,
+- the two existing **sample videos** for pacing (not wording),
+- a **competitor beat sheet** for structure only,
+- a **script workshop** where every change is versioned,
+- a **storyboard** generated from the newest saved script.
+
+## 2. Scope of this repository
+
+| In scope | Out of scope (for now) |
+|---|---|
+| Script workshop, versioned (`/script`) | Cloudflare Worker (removed) |
+| Storyboard from live script (`/storyboard`) | Skool push coordinator, journey, permissions pages (removed) |
+| Sample videos and transcripts (`/videos`) | Automatic publishing to Skool (manual upload) |
+| About copy as script source (`/`) | Member database |
+| Skill folder and this spec (`/skills`, `/spec`) | Live-chat or payment features |
+
+## 3. Architecture
+
+```
+skool-intro-video/
+├── server.mjs              # zero-dependency Node server: static site + /api/scripts
+├── public/                 # pages: index, script, storyboard, videos, spec, skills
+│   ├── assets/             # site.css, nav.js (shared menu), script.js (workshop)
+│   ├── media/              # compressed sample videos (web)
+│   └── storyboard/         # reference frames from the samples
+├── docs/
+│   ├── MASTER_SPEC_v3.md   # this file
+│   └── reference/MASTER_SPEC_v2.md
+├── skills/
+│   └── skool-intro-video/  # SKILL.md, SETUP.md, example/, prompts/
+├── data/                   # runtime script versions (git-ignored; Fly volume in production)
+├── Dockerfile, fly.toml    # Fly.io deployment
+└── README.md
+```
+
+Storage: `DATA_DIR` (default `./data`). On Fly.io it is the mounted volume `dp_data` at `/data`.
+
+## 4. Pipeline
+
+| # | Stage | Input | Output | Owner | Status |
+|---|---|---|---|---|---|
+| 1 | Facts | About copy, tier list | Sourced claims | Rifat | Done for v1 |
+| 2 | Script | Facts, samples | `script-ours` versions | Rifat, in `/script` | Done for v1 |
+| 3 | Storyboard | Latest script | Shot list, timeline | Site, `/storyboard` | Done |
+| 4 | Plates / B-roll | Shot prompts | Images, screen recordings | Rifat | Prompts ready |
+| 5 | Voiceover | Locked script | `vo.wav` + word timings | Rifat | Planned (SETUP §4) |
+| 6 | Render | Storyboard, plates, VO | 1080×1920 MP4 | Pipeline | Planned: port from cartoon pipeline |
+| 7 | QA | Rendered MP4 | Pass / fail on the gate | Rifat | Gate defined (SKILL §QA) |
+| 8 | Publish | QA-passed MP4 | Skool post | Rifat (manual) | Manual |
+
+## 5. Script rules
+
+- Voiceover: 140–150 wpm. Scenes 4–9 s each. Total 45–60 s.
+- **Facts:** every claim maps to the About copy. Keep a source column in the script notes.
+- **Placeholders:** `[PROOF: …]`, `[MEMBER RESULT: …]`, `[…]` mark missing input. A script with any placeholder is **not locked**; the storyboard highlights it.
+- **Never invent:** member results, reviews, guarantees, urgency or prices that do not exist.
+- **Competitor:** structure only. Their beats are paraphrased in `script-competitor.json`; do not copy their wording, figures or testimonials.
+
+## 6. Format and visual rules
+
+- Vertical **1080×1920**, 30 fps, H.264 + AAC, about -14 LUFS. (The samples are vertical; a 1920×1080 cut for desktop is an optional second export.)
+- Text ≥ 28 px at 1080 wide, no line wrapping over the caption area.
+- One visual idea per scene. Text lives in the layout layer, not in generated art.
+- Backgrounds: dark navy `#0b1020`, amber `#f59e0b` accent, cyan `#38bdf8` secondary.
+
+## 7. QA gate
+
+A video passes only when all are true:
+
+1. No `[ … ]` placeholder remains in the locked script.
+2. Each voiceover claim traces to the About copy or a source.
+3. The end card link is `skool.com/delivery-pilot-8938`.
+4. Captions readable on a phone at arm's length.
+5. Loudness and peaks inside the target.
+6. Rifat has watched the whole video once, start to finish, on a phone.
+
+## 8. Links
+
+- Skool community: https://www.skool.com/delivery-pilot-8938
+- Roadmap: https://www.skool.com/delivery-pilot-8938/roadmap
+- Whitepaper: https://github.com/rifaterdemsahin/whitepaper
+- Production app: https://skool-intro-video.fly.dev (see `skills/skool-intro-video/SETUP.md` §5)
+- Pattern source: https://github.com/rifaterdemsahin/cartoon-explainer-videos/tree/main/viral-explainer-skill
+- Format reference: https://github.com/rifaterdemsahin/jimmy-vs-joe-2026/blob/main/docs/MASTER_SPEC_v2.md
+
+## 9. Changelog
+
+- **v3:** pivot to the Skool intro video. Removed the Cloudflare Worker, journey, push and permissions pages. Added script workshop, storyboard, sample videos, the skill folder, and Fly.io deployment.
+- **v2:** chart-paper hybrid explainer spec (see reference copy).

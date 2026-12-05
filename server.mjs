@@ -1,0 +1,177 @@
+// Skool intro video workspace: static site + versioned script store.
+// Zero dependencies. Runs on Fly.io (see fly.toml) or locally with `npm start`.
+import { createServer } from 'node:http';
+import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { extname, join, normalize, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { randomUUID } from 'node:crypto';
+
+const ROOT = resolve(fileURLToPath(new URL('.', import.meta.url)));
+const PUBLIC = join(ROOT, 'public');
+const DOCS = join(ROOT, 'docs');
+const SKILLS = join(ROOT, 'skills');
+const SEED_DIR = join(SKILLS, 'skool-intro-video', 'example');
+const DATA_DIR = process.env.DATA_DIR || join(ROOT, 'data');
+const DATA_FILE = join(DATA_DIR, 'scripts.json');
+const PORT = Number(process.env.PORT || 8080);
+const DOCS_KEYS = ['ours', 'competitor'];
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.jpg': 'image/jpeg',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml',
+  '.mp4': 'video/mp4',
+  '.ico': 'image/x-icon',
+};
+
+const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills']);
+
+// ---------- script store ----------
+async function loadSeed(key) {
+  const raw = await readFile(join(SEED_DIR, `script-${key}.json`), 'utf8');
+  return JSON.parse(raw);
+}
+
+async function readStore() {
+  if (existsSync(DATA_FILE)) {
+    return JSON.parse(await readFile(DATA_FILE, 'utf8'));
+  }
+  const store = {};
+  for (const key of DOCS_KEYS) {
+    const seed = await loadSeed(key);
+    store[key] = {
+      versions: [{ id: randomUUID(), label: 'v1 (seed)', notes: 'Initial script from skills/skool-intro-video/example', createdAt: new Date().toISOString(), scenes: seed.scenes }],
+    };
+  }
+  await writeStore(store);
+  return store;
+}
+
+async function writeStore(store) {
+  await mkdir(DATA_DIR, { recursive: true });
+  await writeFile(DATA_FILE, JSON.stringify(store, null, 2));
+}
+
+function sanitizeScenes(scenes) {
+  if (!Array.isArray(scenes) || scenes.length === 0 || scenes.length > 60) return null;
+  const clean = [];
+  for (const s of scenes) {
+    if (!s || typeof s !== 'object') return null;
+    clean.push({
+      id: String(s.id ?? '').slice(0, 20),
+      time: String(s.time ?? '').slice(0, 20),
+      name: String(s.name ?? '').slice(0, 80),
+      vo: String(s.vo ?? '').slice(0, 1200),
+      onscreen: String(s.onscreen ?? '').slice(0, 400),
+      visual: String(s.visual ?? '').slice(0, 600),
+    });
+  }
+  return clean;
+}
+
+// ---------- http helpers ----------
+function send(res, status, body, type = 'application/json; charset=utf-8') {
+  res.writeHead(status, { 'content-type': type, 'cache-control': 'no-store' });
+  res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
+}
+
+async function readBody(req, limit = 512 * 1024) {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > limit) throw new Error('payload too large');
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks).toString('utf8');
+}
+
+async function serveFile(res, baseDir, relPath) {
+  const target = normalize(join(baseDir, relPath));
+  if (target !== baseDir && !target.startsWith(baseDir + sep)) return false;
+  let info;
+  try {
+    info = await stat(target);
+  } catch {
+    return false;
+  }
+  if (!info.isFile()) return false;
+  const type = MIME[extname(target).toLowerCase()] || 'application/octet-stream';
+  res.writeHead(200, { 'content-type': type, 'cache-control': 'public, max-age=300' });
+  res.end(await readFile(target));
+  return true;
+}
+
+// ---------- router ----------
+const server = createServer(async (req, res) => {
+  try {
+    const url = new URL(req.url, 'http://localhost');
+    const path = decodeURIComponent(url.pathname);
+
+    if (path === '/healthz') return send(res, 200, { ok: true });
+
+    if (path === '/api/scripts' && req.method === 'GET') {
+      const doc = url.searchParams.get('doc') || 'ours';
+      if (!DOCS_KEYS.includes(doc)) return send(res, 400, { error: 'unknown doc' });
+      const store = await readStore();
+      return send(res, 200, { doc, versions: store[doc].versions });
+    }
+
+    if (path === '/api/scripts' && req.method === 'POST') {
+      const doc = url.searchParams.get('doc') || 'ours';
+      if (!DOCS_KEYS.includes(doc)) return send(res, 400, { error: 'unknown doc' });
+      let body;
+      try {
+        body = JSON.parse(await readBody(req));
+      } catch (err) {
+        return send(res, 400, { error: err.message });
+      }
+      const scenes = sanitizeScenes(body.scenes);
+      if (!scenes) return send(res, 400, { error: 'scenes must be a non-empty array (max 60)' });
+      const store = await readStore();
+      const version = {
+        id: randomUUID(),
+        label: String(body.label || `v${store[doc].versions.length + 1}`).slice(0, 80),
+        notes: String(body.notes || '').slice(0, 2000),
+        createdAt: new Date().toISOString(),
+        scenes,
+      };
+      store[doc].versions.push(version);
+      await writeStore(store);
+      return send(res, 201, version);
+    }
+
+    if (path === '/' || path === '') return serveFile(res, PUBLIC, 'index.html') || send(res, 404, 'not found', 'text/plain');
+    if (path.startsWith('/docs/')) {
+      if (await serveFile(res, DOCS, path.slice('/docs/'.length))) return;
+      return send(res, 404, 'not found', 'text/plain');
+    }
+    if (path.startsWith('/skills/')) {
+      if (await serveFile(res, SKILLS, path.slice('/skills/'.length))) return;
+      return send(res, 404, 'not found', 'text/plain');
+    }
+
+    const clean = path.replace(/^\/+/, '').replace(/\/+$/, '');
+    if (CLEAN_PAGES.has(clean)) {
+      return (await serveFile(res, PUBLIC, `${clean}.html`)) || send(res, 404, 'not found', 'text/plain');
+    }
+
+    if (await serveFile(res, PUBLIC, clean)) return;
+    return send(res, 404, '<h1>404</h1><p><a href="/">Home</a></p>', 'text/html; charset=utf-8');
+  } catch (err) {
+    console.error(err);
+    return send(res, 500, { error: 'internal error' });
+  }
+});
+
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`skool-intro-video listening on :${PORT} (data: ${DATA_DIR})`);
+});

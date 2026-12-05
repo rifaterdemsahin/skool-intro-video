@@ -1,27 +1,17 @@
 {
-  "name": "skool-delivery-pilot",
-  "version": "1.0.0",
-  "description": "Proof of Concept Management Platform for Skool (delivery-pilot-8938) on Cloudflare Edge with Azure Key Vault JIT auth",
-  "main": "src/index.ts",
+  "name": "skool-intro-video",
+  "version": "3.0.0",
+  "description": "Workspace for the Delivery Pilot Skool intro video: script workshop, storyboard, samples and skill folder. Deployed on Fly.io.",
   "type": "module",
+  "main": "server.mjs",
+  "private": true,
   "scripts": {
-    "dev": "wrangler dev",
-    "build": "tsc --noEmit",
-    "deploy": "wrangler deploy",
-    "deploy:azure": "node scripts/deploy.mjs"
+    "start": "node server.mjs",
+    "check": "node --check server.mjs && node -e \"for (const f of ['skills/skool-intro-video/example/script-ours.json','skills/skool-intro-video/example/script-competitor.json']) JSON.parse(require('fs').readFileSync(f,'utf8')); console.log('seed scripts: valid JSON')\""
   },
-  "keywords": [
-    "skool",
-    "cloudflare-workers",
-    "delivery-pilot",
-    "azure-key-vault",
-    "edge-computing"
-  ],
+  "engines": {
+    "node": ">=20"
+  },
   "author": "Rifat Erdem Sahin",
-  "license": "MIT",
-  "devDependencies": {
-    "@cloudflare/workers-types": "^4.20260702.1",
-    "typescript": "^5.6.2",
-    "wrangler": "^4.125.0"
-  }
+  "license": "MIT"
 }

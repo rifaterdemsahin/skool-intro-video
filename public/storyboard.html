@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Storyboard · Delivery Pilot intro video</title>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body data-page="storyboard">
+  <div id="nav"></div>
+  <main>
+    <h1>🎞️ Storyboard</h1>
+    <p class="lead">Built live from the latest saved <b>ours</b> script (edit it on the Script page). Frames under each scene are references pulled from your sample video, so you can see the pacing you already have.</p>
+
+    <h2>Timeline</h2>
+    <div class="card">
+      <div id="timeline" style="display:flex;height:46px;border-radius:10px;overflow:hidden;border:1px solid var(--line)"></div>
+      <div class="stat" id="timeNote" style="margin-top:8px"></div>
+    </div>
+
+    <h2>Shot list</h2>
+    <div class="card" style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Scene</th><th>Time</th><th>Voiceover</th><th>On-screen</th><th>Visual</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="5" class="stat">Loading…</td></tr></tbody>
+      </table>
+    </div>
+
+    <h2>Reference frames · Delivery Pilot v7 sample (47s)</h2>
+    <p class="stat">One frame every 4.5 seconds from <code>delivery-pilot-v7-sample.mp4</code>.</p>
+    <div class="thumbs" id="thumbsV7"></div>
+
+    <h2>Reference frames · CTA short sample (32s)</h2>
+    <p class="stat">One frame every 4 seconds from the CTA short.</p>
+    <div class="thumbs" id="thumbsCta"></div>
+  </main>
+  <footer>Storyboard reflects the newest saved version. Timecodes are estimates from words at 150 wpm until you record.</footer>
+
+  <script src="/assets/nav.js"></script>
+  <script>
+    const COLORS = ['#f59e0b', '#38bdf8', '#34d399', '#a78bfa', '#f472b6', '#fb923c', '#22d3ee', '#84cc16'];
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const toSec = (t) => { const [a, b] = String(t).split('-'); const p = (x) => { const [m, s] = x.split(':').map(Number); return m * 60 + s; }; return b ? p(b) - p(a) : 0; };
+
+    function frames(prefix, count, every, id) {
+      const el = document.getElementById(id);
+      el.innerHTML = Array.from({ length: count }, (_, i) => {
+        const n = String(i + 1).padStart(2, '0');
+        const t = (i * every).toFixed(1);
+        return `<figure><img src="/storyboard/${prefix}_${n}.jpg" alt="${prefix} frame ${n}" loading="lazy"><figcaption>${t}s</figcaption></figure>`;
+      }).join('');
+    }
+    frames('v7', 11, 4.5, 'thumbsV7');
+    frames('cta', 8, 4, 'thumbsCta');
+
+    fetch('/api/scripts?doc=ours').then(r => r.json()).then(({ versions }) => {
+      const latest = versions[versions.length - 1];
+      const scenes = latest.scenes;
+      const total = scenes.reduce((n, s) => n + (toSec(s.time) || 5), 0);
+      document.getElementById('timeline').innerHTML = scenes.map((s, i) => {
+        const w = ((toSec(s.time) || 5) / total) * 100;
+        return `<div title="${esc(s.id)} ${esc(s.name)}" style="width:${w}%;background:${COLORS[i % COLORS.length]};color:#111;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden">${esc(s.id)}</div>`;
+      }).join('');
+      document.getElementById('timeNote').textContent = `${latest.label} · ${scenes.length} scenes · ~${total}s total`;
+      document.getElementById('rows').innerHTML = scenes.map((s, i) => `
+        <tr>
+          <td><span class="pill" style="background:${COLORS[i % COLORS.length]};color:#111">${esc(s.id)}</span><br><b>${esc(s.name)}</b></td>
+          <td class="stat" style="white-space:nowrap">${esc(s.time)}</td>
+          <td>${/\[[^\]]*\]/.test(s.vo) ? `<span class="hl">${esc(s.vo)}</span>` : esc(s.vo)}</td>
+          <td>${esc(s.onscreen)}</td>
+          <td class="stat">${esc(s.visual)}</td>
+        </tr>`).join('');
+    }).catch(err => {
+      document.getElementById('rows').innerHTML = `<tr><td colspan="5" class="flag">Could not load script: ${esc(err.message)}</td></tr>`;
+    });
+  </script>
+</body>
+</html>

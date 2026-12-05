@@ -1,0 +1,64 @@
+{
+  "doc": "competitor",
+  "title": "Competitor reference — AI Systems Society (skool.com/aisystems)",
+  "format": "Beat sheet of the competitor's About-page pitch, paraphrased in our own words. No copied claims, prices or testimonials.",
+  "source": "Public About page, read in-browser. Their on-page video was not accessible, so this is a beat sheet of the About-page pitch, not a transcript of a video.",
+  "scenes": [
+    {
+      "id": "C1",
+      "time": "0:00-0:05",
+      "name": "Results hook",
+      "vo": "Results first: they open on a specific income milestone reached in a fixed number of days.",
+      "onscreen": "Headline: a before/after result with a timeframe.",
+      "visual": "Creator face + big number. Gap for us: we open on the category, not a result."
+    },
+    {
+      "id": "C2",
+      "time": "0:05-0:12",
+      "name": "Promise",
+      "vo": "Promise a complete system you can copy, not advice.",
+      "onscreen": "'Everything I used, copy and paste.'",
+      "visual": "Creator at desk. Gap for us: we don't say what members get in concrete terms."
+    },
+    {
+      "id": "C3",
+      "time": "0:12-0:22",
+      "name": "Value stack",
+      "vo": "Itemized stack: each system is named with a value next to it, then a total that is far above the price.",
+      "onscreen": "Itemized list with strikethrough values and a total.",
+      "visual": "Checklist builds line by line. Gap for us: no value stack at all."
+    },
+    {
+      "id": "C4",
+      "time": "0:22-0:30",
+      "name": "Price anchor and offer",
+      "vo": "Show a crossed-out 'usual' price, then the discounted monthly price, with a time-limited tag.",
+      "onscreen": "Usual price struck through, today's price large, 'spots left' style urgency.",
+      "visual": "Price card. Gap for us: tiers are shown, but no anchor and no urgency device."
+    },
+    {
+      "id": "C5",
+      "time": "0:30-0:38",
+      "name": "Guarantee",
+      "vo": "State a concrete guarantee with a deadline and the rule the member must follow.",
+      "onscreen": "GUARANTEE box with a day count.",
+      "visual": "Shield icon. Gap for us: none. Only add one if Rifat actually offers it."
+    },
+    {
+      "id": "C6",
+      "time": "0:38-0:45",
+      "name": "Social proof",
+      "vo": "Stack member reviews with a rating and a 'still a paying member after N days' tag.",
+      "onscreen": "Star rating, reviewer names, tenure tags.",
+      "visual": "Review cards scroll. Gap for us: no reviews. Use real ones only."
+    },
+    {
+      "id": "C7",
+      "time": "0:45-0:50",
+      "name": "CTA",
+      "vo": "One button: join at the monthly price.",
+      "onscreen": "JOIN button with price.",
+      "visual": "Button pulse. Gap for us: our CTA is free-to-join, which is a stronger low-friction first step."
+    }
+  ]
+}
