@@ -229,6 +229,64 @@
     return scenes.map(s => `${s.id} · ${s.time} · ${s.name}\nVO: ${s.vo}\nON-SCREEN: ${s.onscreen}\nVISUAL: ${s.visual}`).join('\n\n');
   }
 
+  // ---------- screenplay download (plain text, screenplay layout) ----------
+  function wrapText(text, width) {
+    const words = String(text || '').split(/\s+/).filter(Boolean);
+    const lines = [];
+    let cur = '';
+    for (const w of words) {
+      if ((cur + ' ' + w).trim().length > width) { lines.push(cur); cur = w; }
+      else cur = (cur + ' ' + w).trim();
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function screenplayText() {
+    const v = ours.versions.find(x => x.id === ours.selectedId);
+    const label = v ? v.label : 'current';
+    const CUE = ' '.repeat(22);     // character name column
+    const DLG = ' '.repeat(10);     // dialogue column
+    const out = [];
+    const center = (t) => ' '.repeat(Math.max(0, Math.floor((60 - t.length) / 2))) + t;
+    out.push('', '', center('DELIVERY PILOT · SKOOL INTRO VIDEO'), center('Screenplay for review'), '',
+      center(`Script version: ${label}`), center(`Scenes: ${scenes.length} · Words: ${scenes.reduce((n, s) => n + wordCount(s.vo), 0)}`),
+      center('Draft. Source: the script editor. Review notes appear in brackets.'), '', '', '');
+    for (const s of scenes) {
+      const onCam = /face/i.test(s.framing || '');
+      out.push('', `${onCam ? 'INT. STUDIO - DAY' : 'INSERT - SCREEN'} (${s.id} · ${s.time || 'no time set'} · ${s.name})`.toUpperCase(), '');
+      if (s.visual) wrapText(`Visual: ${s.visual}`, 60).forEach(l => out.push(l));
+      if (s.framing) wrapText(`Framing: ${s.framing}`, 60).forEach(l => out.push(l));
+      if (s.onscreen) wrapText(`ON SCREEN: ${s.onscreen}`, 60).forEach(l => out.push(l));
+      if (s.vo) {
+        out.push('', CUE + (onCam ? 'RIFAT (ON CAMERA)' : 'RIFAT (V.O.)'));
+        wrapText(s.vo, 35).forEach(l => out.push(DLG + l));
+      }
+      const note = (notes.scenes[s.id] || '').trim();
+      if (note) { out.push('', ...wrapText(`[REVIEW NOTE: ${note}]`, 60)); }
+    }
+    const general = (notes.general || '').trim();
+    out.push('', 'FADE OUT.', 'END.', '');
+    if (general) out.push('', '[GENERAL REVIEW NOTE: ' + general + ']');
+    return out.join('\n');
+  }
+
+  $('downloadScreenplay').onclick = () => {
+    const v = ours.versions.find(x => x.id === ours.selectedId);
+    const slug = (v ? v.label : 'current').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'current';
+    const blob = new Blob([screenplayText()], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `delivery-pilot-intro-screenplay-${slug}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setStatus('Screenplay downloaded.', 'ok');
+    logActivity('downloaded screenplay');
+  };
+
   $('copyText').onclick = async () => {
     try { await navigator.clipboard.writeText(versionsText()); setStatus('Copied script text.', 'ok'); logActivity('copied script text'); }
     catch { setStatus('Clipboard blocked by the browser.', 'err'); }

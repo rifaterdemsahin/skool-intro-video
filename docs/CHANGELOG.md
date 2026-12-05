@@ -2,6 +2,11 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.15.0 · Screenplay download
+
+- **Download screenplay** button on the script page. It saves a plain-text `.txt` in screenplay layout: title block, a heading for each scene with its id and timing, action lines (visual, framing, on-screen text), character cues with dialogue, and your review notes in brackets.
+- The file is built from the scenes on the page, so it includes unsaved edits. Save a version first to keep a record.
+
 ## 3.14.0 · Mood boards focused on feeling
 
 - **Feeling, audio and motion** for every scene: what the viewer should feel, the audio that carries it, and the motion. Shown on the previs page.
