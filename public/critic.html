@@ -117,6 +117,18 @@
       </div>
     </div>
 
+    <div class="card" style="margin-bottom:22px;border-left:4px solid var(--brand)">
+      <div class="toolbar" style="margin:0 0 8px;justify-content:space-between">
+        <h3 style="margin:0">📋 Copy Fixes as Prompt</h3>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn" id="resetPromptBtn">↺ Reset from Gaps</button>
+          <button type="button" class="btn primary" id="copyPromptBtn">📋 Copy as Prompt</button>
+        </div>
+      </div>
+      <p class="stat" style="margin:0 0 8px">Edit the prompt below and paste it into your agent chat to fix the remaining gaps.</p>
+      <textarea id="fixPrompt" rows="7" style="width:100%;font-family:ui-monospace,monospace;font-size:13px"></textarea>
+    </div>
+
     <h2>3. Scene-by-Scene Edit Decision List (EDL)</h2>
     <div class="card" style="overflow-x:auto">
       <table>
@@ -212,6 +224,35 @@
       }).join('');
 
       showSlide(0);
+
+      function buildPromptText() {
+        const pageGaps = pages.filter(p => p.gaps.length).map(p => `- ${p.title} (${p.score}/100): ${p.gaps.join('; ')}`);
+        return [
+          'Fix the following production & page readiness gaps for the Delivery Pilot Skool intro video:',
+          '',
+          '## Production Gaps (EDL)',
+          '- Replace Kokoro bm_daniel VO (11/11 scenes) with recorded voiceover',
+          '- Record face-cam A-Roll for S1-S10 (full-frame on S2 & S7)',
+          '- Capture real screens/footage: S2 GitHub 600+ repos + Skool page, S5 Skool Business Agent courses, S6 Udemy + LinkedIn + gateway.deliverypilot.net + HUD, S9 cohort clips, S11 dramatic change footage',
+          '',
+          '## Page Readiness Gaps',
+          ...pageGaps,
+          '',
+          'After fixing, re-run hyperframes check --json, render the next MP4, update /player and /review, commit, push, and deploy to Fly.io.'
+        ].join('\n');
+      }
+
+      const promptBox = document.getElementById('fixPrompt');
+      promptBox.value = buildPromptText();
+      document.getElementById('resetPromptBtn').onclick = () => { promptBox.value = buildPromptText(); };
+      document.getElementById('copyPromptBtn').onclick = async (e) => {
+        const btn = e.currentTarget;
+        try {
+          await navigator.clipboard.writeText(promptBox.value);
+          btn.textContent = '✓ Copied!';
+          setTimeout(() => { btn.textContent = '📋 Copy as Prompt'; }, 1600);
+        } catch {}
+      };
     })();
   </script>
   <script>
