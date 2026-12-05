@@ -10,7 +10,7 @@
   <div id="nav"></div>
   <main>
     <h1>🎯 Objectives and key results</h1>
-    <p class="stat" style="margin-top:-8px">OKR page <b>v1.2</b> · app <b data-app-version>…</b> · <a href="/docs/CHANGELOG.md" target="_blank" rel="noopener">changelog</a></p>
+    <p class="stat" style="margin-top:-8px">OKR page <b>v1.3</b> · app <b data-app-version>…</b> · <a href="/docs/CHANGELOG.md" target="_blank" rel="noopener">changelog</a></p>
     <p class="lead">What this project is for, what I understood from your messages, and the measurable results behind it. Give feedback on any item. <b>Collect feedback</b> copies everything into one block for me, then clears the notes once the copy succeeds.</p>
 
     <h2>🧭 What I understood</h2>
@@ -95,11 +95,20 @@
 
     // v1.2: round 1 notes were applied to the script (v3), so the old v1 notes are removed.
     localStorage.removeItem('dp-okr-notes-v1');
-    const STATUS_KEY = 'dp-okr-status-v2';
+    localStorage.removeItem('dp-okr-status-v2');
+    const STATUS_KEY = 'dp-okr-status-v3';
     const NOTE_KEY = 'dp-okr-notes-v2';
     const ROUNDS_KEY = 'dp-okr-rounds-v2';
-    // Seeded statuses: a script (v3) exists, so the script key result is In progress.
-    const DEFAULT_STATUS = { 'O1.KR1': 'In progress', 'O3.KR2': 'In progress' };
+    // Seeded statuses from the script v3 content: it covers building and fixing AI systems (mission),
+    // Cambridge and the onsite cities, the roadmap and free courses, and versioned script work.
+    const DEFAULT_STATUS = {
+      'O1.KR1': 'In progress', // script v3 locked draft, placeholders remain
+      'O2.KR1': 'In progress', // mission and vision are in the script (S3)
+      'O2.KR2': 'In progress', // onsite cities in the script (S9)
+      'O3.KR2': 'In progress', // script versions saved
+      'O4.KR1': 'In progress', // roadmap in the script (S10)
+      'O4.KR2': 'In progress', // free courses in the script (S8, S10)
+    };
     let status = JSON.parse(localStorage.getItem(STATUS_KEY) || JSON.stringify(DEFAULT_STATUS));
     let rounds = Number(localStorage.getItem(ROUNDS_KEY) || 0);
     let notes = JSON.parse(localStorage.getItem(NOTE_KEY) || '{"general":"","items":{}}');

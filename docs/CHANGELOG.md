@@ -2,6 +2,13 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.5.0 · OKRs updated from script content
+
+- **OKR menu:** OKRs is now the first menu item.
+- **Statuses:** O1.KR1, O2.KR1, O2.KR2, O3.KR2, O4.KR1 and O4.KR2 are In progress, because script v3 already covers the mission, onsite cities, roadmap and free courses. Footage (O1.KR2) and publishing (O1.KR4) stay Not started.
+- **OKR page v1.3:** status storage moved to `dp-okr-status-v3`, so the new seeded statuses apply.
+- **Copy cleanup:** the About page and skill checklist no longer say Monday; the schedule is weekly on Eventbrite, mostly Wednesdays, dates to confirm.
+
 ## 3.4.0 · Script workshop split view
 
 - **Split view:** our editable script on the left, the competitor reference on the right (read only, sticky, with its own version selector).

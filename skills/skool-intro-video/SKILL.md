@@ -30,7 +30,7 @@ Canonical spec: [`docs/MASTER_SPEC_v3.md`](../../docs/MASTER_SPEC_v3.md). This f
    - The Skool link on the end card matches the community URL.
    - On-screen text is at least 40 px at 1920 wide and stays inside the safe area.
    - Audio peaks below -1 dBTP, integrated loudness about -14 LUFS.
-   - Every `[CONFIRM …]` value (day rate, Monday schedule) is verified.
+   - Every `[CONFIRM …]` value (day rate by locale, onsite dates) is verified.
 
 ## Status
 
