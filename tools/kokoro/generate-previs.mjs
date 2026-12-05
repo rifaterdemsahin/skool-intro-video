@@ -12,9 +12,11 @@ const KOKORO_URL = process.env.KOKORO_URL || 'http://localhost:8880/v1/audio/spe
 const VOICE = process.env.KOKORO_VOICE || 'bm_daniel';
 
 const manifest = JSON.parse(await readFile(MANIFEST_PATH, 'utf8'));
+const only = new Set(process.argv.slice(2));
 await mkdir(AUDIO_DIR, { recursive: true });
 
 for (const frame of manifest.frames) {
+  if (only.size && !only.has(frame.id)) continue;
   const text = (frame.vo || '').trim();
   if (!text) {
     console.log(`Skipping ${frame.id} (empty vo)`);

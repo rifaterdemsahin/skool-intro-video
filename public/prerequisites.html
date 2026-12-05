@@ -35,6 +35,7 @@
       <button class="btn" data-tab="mac" id="tab-mac">macOS (Homebrew)</button>
       <button class="btn" data-tab="linux" id="tab-linux">Ubuntu / Debian</button>
       <button class="btn" data-tab="kokoro" id="tab-kokoro">Kokoro + Docker</button>
+      <button class="btn" data-tab="ollama" id="tab-ollama">Ollama (Local Image)</button>
       <button class="btn" data-tab="deepinfra" id="tab-deepinfra">DeepInfra (Previs)</button>
       <button class="btn" data-tab="fly" id="tab-fly">Fly.io</button>
     </div>
@@ -70,6 +71,20 @@ npm start        # http://localhost:8080</code></pre>
 node tools/kokoro/generate-previs.mjs</code></pre>
       <h3>4. Stop Kokoro and Colima when done</h3>
       <pre><code>bash tools/kokoro/stop.sh</code></pre>
+    </div>
+    <div id="panel-ollama" class="card" style="display:none">
+      <h3>1. Check local Ollama models</h3>
+      <pre><code>ollama --version
+ollama list   # e.g. x/z-image-turbo:latest (12 GB)</code></pre>
+      <h3>2. Note on Ollama v0.32.6+ image generation</h3>
+      <p class="stat">Ollama removed its experimental native image-generation runner in <code>v0.32.6</code>. On Ollama <code>0.40.x</code>, calling <code>/api/generate</code> with <code>x/z-image-turbo:latest</code> returns <code>{"error":"image generation models are not currently supported"}</code>.</p>
+      <h3>3. Ways to run Flux locally on macOS</h3>
+      <pre><code># Option A: mflux (native Apple Silicon MLX Flux2 Klein, cached in ~/.cache/huggingface/hub)
+uv tool install mflux
+mflux-generate-flux2 --model flux2-klein-4b --quantize 4 --prompt "your prompt" --width 1280 --height 720 --steps 4 --output out.png
+
+# Option B: Pin Ollama to v0.32.5 (last version with native image runner)
+# Option C: Use DeepInfra FLUX-1-schnell via previs.py (see DeepInfra tab)</code></pre>
     </div>
     <div id="panel-deepinfra" class="card" style="display:none">
       <h3>1. Access and API key</h3>
@@ -120,6 +135,7 @@ curl -s https://skool-intro-video.fly.dev/healthz</code></pre>
           <tr><td>Edit and render</td><td>Your video editor, 1920×1080 30 fps</td><td>Two cuts: Path A and Path B</td><td><span class="pill green">$0 to start</span></td></tr>
           <tr><td>Transcripts (optional)</td><td>Python 3.14, faster-whisper</td><td>Check your takes against the script</td><td><span class="pill green">$0</span></td></tr>
           <tr><td>Previs voiceover (Kokoro)</td><td>Docker, Colima, Kokoro (port 8880)</td><td>Generates S1–S11 MP3 voiceovers for <code>/previs</code></td><td><span class="pill green">$0 (local)</span></td></tr>
+          <tr><td>Local image gen (Ollama / mflux)</td><td>Ollama &le;0.32.5 (<code>x/z-image-turbo</code>) or <code>mflux</code></td><td>Local Flux / Z-Image generation (Ollama 0.40+ disabled image runner)</td><td><span class="pill green">$0 (local)</span></td></tr>
           <tr><td>Previs frames (DeepInfra)</td><td>Python 3, <code>DEEPINFRA_API_KEY</code></td><td>Generates FLUX-1-schnell mood boards in <code>previs.py</code></td><td><span class="pill gold">~$0.01 / image</span></td></tr>
           <tr><td>Hosting</td><td>Fly.io account and CLI</td><td>Public site and script versions</td><td><span class="pill gold">pay-as-you-go</span></td></tr>
           <tr><td>Community</td><td>Skool account</td><td>Where the video is posted</td><td><span class="pill green">$0</span></td></tr>
@@ -175,7 +191,7 @@ curl -s https://skool-intro-video.fly.dev/healthz</code></pre>
     };
     updateCount();
 
-    const tabs = { mac: 'panel-mac', linux: 'panel-linux', kokoro: 'panel-kokoro', deepinfra: 'panel-deepinfra', fly: 'panel-fly' };
+    const tabs = { mac: 'panel-mac', linux: 'panel-linux', kokoro: 'panel-kokoro', ollama: 'panel-ollama', deepinfra: 'panel-deepinfra', fly: 'panel-fly' };
     function showTab(name) {
       for (const [k, id] of Object.entries(tabs)) {
         document.getElementById(id).style.display = k === name ? 'block' : 'none';

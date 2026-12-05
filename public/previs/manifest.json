@@ -1,6 +1,6 @@
 {
   "model": "black-forest-labs/FLUX-1-schnell",
-  "budget_usd": 2.0,
+  "budget_usd": 2,
   "frames": [
     {
       "id": "S1",
@@ -34,9 +34,9 @@
       "audio": "soft piano over room tone, no swell",
       "motion": "eye-level, steady, minimal cuts",
       "vo_audio": "audio/S2.mp3",
-      "source": "presenter",
-      "image": null,
-      "prompt": null
+      "source": "generated",
+      "image": "generated/S2.png",
+      "prompt": "a quiet Cambridge study desk overlooking historic spires at dusk, glowing code nodes and warm lamp light, a feeling of trust and warmth, cinematic editorial 2D illustration, mood-led, dark navy background #0b1020, amber #f59e0b and cyan #38bdf8 accents, wide 16:9 composition, lots of empty space for captions, no text, no logos, no real people, no faces"
     },
     {
       "id": "S3",
@@ -82,7 +82,7 @@
       "framing": "Face + screen",
       "stage": "S5 · Path A: Delivery Pilot",
       "title": "PATH A · Secure, adapt and train your bots",
-      "vo": "Delivery Pilot is for business owners. The bots running your business need to be secured, adapted and trained over time, and we help with that. We share our wins and learn from each other. We'll help you set up bots to manage, market and sell the way you want, in a changing world. We won't hand you the secrets. We'll show you how to find them yourself. There's no single way to run a business here. You can start with the business agent courses.",
+      "vo": "Delivery Pilot is not just for business owners—it's for anyone building with AI. The bots running your business or workflow need to be secured, adapted and trained over time, and we help with that. We share our wins and learn from each other. We'll help you set up bots to manage, market and sell the way you want, in a changing world. We won't hand you the secrets. We'll show you how to find them yourself. There's no single way to run a business here. You can start with the business agent courses.",
       "visual": "Face left, screen recording of the Delivery Pilot roadmap page right [record it].",
       "feel": "grounded, capable, in control",
       "audio": "steady pulse, tight percussion",
@@ -100,7 +100,7 @@
       "framing": "Face + B-roll",
       "stage": "S6 · Path B: Forward Deployed Engineer",
       "title": "PATH B · Recruiter calls · 30k LinkedIn network · about 1% of contractors · 40+ contracts delivered",
-      "vo": "I've ridden the tech waves before. My LinkedIn network is about 30,000 people, and I'm one of about 1 percent of contractors worldwide who have delivered 40-plus contracts. That's why we help you get recruiter calls, and give you tools to win enterprise customers, like live overlay tools. And there isn't just one role to aim for. Many new roles are opening up, such as the forward deployed engineer. Focus on getting certifications, and we'll help you find your path.",
+      "vo": "I've ridden the tech waves before. My LinkedIn network is about 30,000 people, and I'm one of about 1 percent of contractors worldwide who have delivered 40-plus contracts. That's why we help you get recruiter calls, and give you tools to win enterprise customers, like live overlay tools. I've used AI agents to build this myself—humans and automations working together. And there isn't just one role to aim for. Many new roles are opening up, such as the forward deployed engineer. Focus on getting certifications, and we'll help you find your path.",
       "visual": "Face left; a three-column card on the right: CONTRACT / BUSINESS / EMPLOYEE, each card lights up as it's named.",
       "feel": "ambition, momentum, opportunity",
       "audio": "rising build, brighter synth",
@@ -124,9 +124,9 @@
       "audio": "near silence or quiet piano, no swell",
       "motion": "still frame, no zoom",
       "vo_audio": "audio/S7.mp3",
-      "source": "presenter",
-      "image": null,
-      "prompt": null
+      "source": "generated",
+      "image": "generated/S7.png",
+      "prompt": "an open calm library table with two warm lanterns and no clutter, a feeling of honesty and zero pressure, cinematic editorial 2D illustration, mood-led, dark navy background #0b1020, amber #f59e0b and cyan #38bdf8 accents, wide 16:9 composition, lots of empty space for captions, no text, no logos, no real people, no faces"
     },
     {
       "id": "S8",
@@ -190,7 +190,7 @@
       "framing": "End card",
       "stage": "S11 · CTA",
       "title": "Not get-rich-fast · Students always free · Sign up and request access",
-      "vo": "We're not a ten-thousand-a-month company, and this isn't 'I did it, so you can do it'. This isn't a get-rich-fast offer. It's an evolving community, where we grow at the same pace and build the content together from your feedback. Students are always free. Sign up and request access. See you in the community. I hope to learn from you too. Bye for now!",
+      "vo": "We're not a ten-thousand-a-month company, and this isn't 'I did it, so you can do it'. This isn't a get-rich-fast offer. We accept the reality of the change, and we understand we are all in this together. It's an evolving community, where we grow at the same pace and build the content together from your feedback. Students are always free. Sign up and request access. See you in the community. I hope to learn from you too. Bye for now!",
       "visual": "End card: Delivery Pilot mark on navy, link and button, hold 4 seconds.",
       "feel": "invitation, relief, ready to start",
       "audio": "resolving chord, end-card hit",

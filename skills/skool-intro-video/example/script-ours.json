@@ -50,7 +50,7 @@
       "name": "Path A: Delivery Pilot",
       "path": "Path A · Business owners",
       "framing": "Face + screen",
-      "vo": "Delivery Pilot is for business owners. The bots running your business need to be secured, adapted and trained over time, and we help with that. We share our wins and learn from each other. We'll help you set up bots to manage, market and sell the way you want, in a changing world. We won't hand you the secrets. We'll show you how to find them yourself. There's no single way to run a business here. You can start with the business agent courses.",
+      "vo": "Delivery Pilot is not just for business owners—it's for anyone building with AI. The bots running your business or workflow need to be secured, adapted and trained over time, and we help with that. We share our wins and learn from each other. We'll help you set up bots to manage, market and sell the way you want, in a changing world. We won't hand you the secrets. We'll show you how to find them yourself. There's no single way to run a business here. You can start with the business agent courses.",
       "onscreen": "PATH A · Secure, adapt and train your bots",
       "visual": "Face left, screen recording of the Delivery Pilot roadmap page right [record it]."
     },
@@ -60,7 +60,7 @@
       "name": "Path B: Forward Deployed Engineer",
       "path": "Path B · Forward Deployed Engineers",
       "framing": "Face + B-roll",
-      "vo": "I've ridden the tech waves before. My LinkedIn network is about 30,000 people, and I'm one of about 1 percent of contractors worldwide who have delivered 40-plus contracts. That's why we help you get recruiter calls, and give you tools to win enterprise customers, like live overlay tools. And there isn't just one role to aim for. Many new roles are opening up, such as the forward deployed engineer. Focus on getting certifications, and we'll help you find your path.",
+      "vo": "I've ridden the tech waves before. My LinkedIn network is about 30,000 people, and I'm one of about 1 percent of contractors worldwide who have delivered 40-plus contracts. That's why we help you get recruiter calls, and give you tools to win enterprise customers, like live overlay tools. I've used AI agents to build this myself—humans and automations working together. And there isn't just one role to aim for. Many new roles are opening up, such as the forward deployed engineer. Focus on getting certifications, and we'll help you find your path.",
       "onscreen": "PATH B · Recruiter calls · 30k LinkedIn network · about 1% of contractors · 40+ contracts delivered",
       "visual": "Face left; a three-column card on the right: CONTRACT / BUSINESS / EMPLOYEE, each card lights up as it's named."
     },
@@ -110,7 +110,7 @@
       "name": "CTA",
       "path": "Core",
       "framing": "End card",
-      "vo": "We're not a ten-thousand-a-month company, and this isn't 'I did it, so you can do it'. This isn't a get-rich-fast offer. It's an evolving community, where we grow at the same pace and build the content together from your feedback. Students are always free. Sign up and request access. See you in the community. I hope to learn from you too. Bye for now!",
+      "vo": "We're not a ten-thousand-a-month company, and this isn't 'I did it, so you can do it'. This isn't a get-rich-fast offer. We accept the reality of the change, and we understand we are all in this together. It's an evolving community, where we grow at the same pace and build the content together from your feedback. Students are always free. Sign up and request access. See you in the community. I hope to learn from you too. Bye for now!",
       "onscreen": "Not get-rich-fast · Students always free · Sign up and request access",
       "visual": "End card: Delivery Pilot mark on navy, link and button, hold 4 seconds."
     }

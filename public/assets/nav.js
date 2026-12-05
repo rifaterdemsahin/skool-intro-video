@@ -9,6 +9,7 @@
     { href: '/format', label: '🖼️ Format', key: 'format' },
     { href: '/previs', label: '🎬 Previs', key: 'previs' },
     { href: '/workflow', label: '🔄 Workflow', key: 'workflow' },
+    { href: '/sanity', label: '🩺 Sanity', key: 'sanity' },
     { href: '/videos', label: '🎬 Videos', key: 'videos' },
     { href: '/spec', label: '📐 Master spec', key: 'spec' },
     { href: '/prerequisites', label: '✅ Prerequisites', key: 'prerequisites' },

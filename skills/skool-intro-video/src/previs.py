@@ -32,17 +32,19 @@ FOOTAGE = {
     'S10': 'footage/S10-sunday.jpg',    # "Every Sunday" live card
     'S11': 'footage/S11-app.jpg',       # Skool app download
 }
-# Scenes that show you on camera: they need your footage, not a generated face.
-PRESENTER_SCENES = {'S2', 'S7'}
+# Scenes that show you on camera only (empty when all scenes have generated mood boards or footage).
+PRESENTER_SCENES = set()
 
 STYLE = ('cinematic editorial 2D illustration, mood-led, dark navy background #0b1020, amber #f59e0b and cyan #38bdf8 accents, '
          'wide 16:9 composition, lots of empty space for captions, no text, no logos, no real people, no faces')
 PROMPTS = {
     'S1': 'a doorway of warm light opening onto a horizon, a feeling of curiosity and of being in the right place',
+    'S2': 'a quiet Cambridge study desk overlooking historic spires at dusk, glowing code nodes and warm lamp light, a feeling of trust and warmth',
     'S3': 'a bright horizon with a skyline of new towers, distant doors releasing light, a feeling of hope and possibility',
     'S4': 'a crossroads with two calm paths, one toward a small workshop and one toward a large tower, a feeling of choice and respect',
     'S5': 'a bot sealed inside a glass shield beside a small shop, a feeling of control and steady capability',
     'S6': 'a rising arrow of connected contract badges and network nodes, a feeling of momentum and opportunity',
+    'S7': 'an open calm library table with two warm lanterns and no clutter, a feeling of honesty and zero pressure',
     'S9': 'a warm meetup room with silhouettes around a table and map-pin lights for four UK cities, a feeling of belonging',
 }
 
