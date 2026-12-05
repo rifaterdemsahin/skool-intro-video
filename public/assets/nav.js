@@ -34,9 +34,15 @@
     link.innerHTML = '🎯 OKRs' + (total ? ` <span style="background:#22c55e;color:#06210f;border-radius:999px;padding:0 7px;font-size:12px;font-weight:800">✓ ${total}</span>` : '');
   };
   window.refreshNavBadge();
+  const pill = (text, title) => `<span title="${title}" style="margin-left:6px;background:var(--brand);color:#111;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800;white-space:nowrap">${text}</span>`;
+  fetch('/api/scripts?doc=ours').then(r => r.json()).then(s => {
+    const latest = (s.versions || []).slice(-1)[0];
+    const b = nav.querySelector('.brand');
+    if (b && latest) b.insertAdjacentHTML('beforeend', pill('Script ' + latest.label.split(' ')[0], latest.label));
+  }).catch(() => {});
   fetch('/healthz').then(r => r.json()).then(d => {
     const b = nav.querySelector('.brand');
-    if (b && d.version) b.insertAdjacentHTML('beforeend', ` <span class="stat" style="font-size:12px;font-weight:600">v${d.version}</span>`);
+    if (b && d.version) b.insertAdjacentHTML('beforeend', pill('App v' + d.version, 'App version'));
     window.APP_VERSION = d.version;
     document.querySelectorAll('[data-app-version]').forEach(el => el.textContent = 'v' + d.version);
   }).catch(() => {});

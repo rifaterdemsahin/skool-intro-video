@@ -2,6 +2,11 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.19.0 · Vision line, version in top menu
+
+- **Script v13:** S3 vision adds that humans advance and reach abundance while AI and robotics take on the admin, and that people become more creative and focus on delivering value.
+- **Top menu:** two version pills next to the logo, **Script v…** (latest saved script) and **App v…** (deployed app). They use the accent colour so they stand out.
+
 ## 3.18.0 · Shareable previs frames, copy animation, script v12
 
 - **Previs URL:** the address changes to the frame you are on (for example `/previs#S8`). Open it to land on that frame. **🔗 Copy link to this frame** copies it.
