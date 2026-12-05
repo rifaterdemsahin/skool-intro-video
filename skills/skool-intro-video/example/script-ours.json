@@ -1,8 +1,8 @@
 {
   "doc": "ours",
-  "title": "Delivery Pilot — Skool intro video (ours) · v2 two paths",
+  "title": "Delivery Pilot — Skool intro video (ours) · v3 feedback applied",
   "format": "1920x1080 landscape. Face cam (own face and own voice), screen and B-roll overlays. ~150 wpm. A 9:16 cut is optional later.",
-  "source": "About copy (mission, vision, tiers, roadmap), the walkthrough video.mp4 (classroom, free courses, onsite), and the FDE brief from Rifat. Items in [BRACKETS] need your input before recording. Confirm the day rate and the onsite schedule before publishing.",
+  "source": "About copy, walkthrough (Sunday live), your feedback on the OKR page: weekly onsite on Eventbrite (mostly Wednesdays), rates vary by locale, real proof from Sude and Marianna (pending permission), free courses for students. Items in [BRACKETS] need your input before recording.",
   "scenes": [
     {
       "id": "S1",
@@ -20,7 +20,7 @@
       "name": "Who",
       "path": "Core",
       "framing": "Face full",
-      "vo": "I'm Rifat Erdem Sahin. Delivery Pilot is a community that builds AI systems, fixes them, and makes them simple enough for communities to adapt.",
+      "vo": "I'm Rifat Erdem Sahin. Delivery Pilot is a community that builds AI systems, fixes them, and makes them simple enough for communities to adapt. We collect real-life feedback from our members and mix it with the online audience.",
       "onscreen": "Rifat Erdem Sahin · Founder, Delivery Pilot",
       "visual": "Face. Name lower-third appears at 0:08."
     },
@@ -40,7 +40,7 @@
       "name": "Two paths",
       "path": "Core",
       "framing": "Face full",
-      "vo": "There are two ways in. If you own a business, you're on the Delivery Pilot path. If you build for a living, you're on the Forward Deployed Engineer path.",
+      "vo": "There are two ways in. If you own a business, you're on the Delivery Pilot path. If you build for a living, you're on the Forward Deployed Engineer path. Forward Deployed Engineer is one of several new roles, and more are coming.",
       "onscreen": "PATH A: Business owners → Delivery Pilot   |   PATH B: Builders → Forward Deployed Engineer",
       "visual": "Split screen at the end of the line: two cards, left and right, with a divider that draws down the centre."
     },
@@ -50,8 +50,8 @@
       "name": "Path A: Delivery Pilot",
       "path": "Path A · Business owners",
       "framing": "Face + screen",
-      "vo": "Delivery Pilot is for business owners who want AI to deliver results. You learn to scope, ship and run AI systems for your own business, and we have a roadmap built for Delivery Pilots.",
-      "onscreen": "PATH A · Business owners · Scope → Ship → Run",
+      "vo": "Delivery Pilot is for business owners and for people entering the new AI roles. We help you build and fix bots, so you can manage your own bots, or serve enterprises as a managed service. We have a roadmap built for Delivery Pilots.",
+      "onscreen": "PATH A · Build and fix bots · Own them, or manage them for enterprises",
       "visual": "Face left, screen recording of the Delivery Pilot roadmap page right [record it]."
     },
     {
@@ -60,42 +60,52 @@
       "name": "Path B: Forward Deployed Engineer",
       "path": "Path B · Forward Deployed Engineers",
       "framing": "Face + B-roll",
-      "vo": "Forward Deployed Engineers are one of the new roles created by the AI era. They work alongside the customer, build and ship in production, and they're paid from 250 to 1,000 dollars a day. We go beyond theory into high-level engineering discussion, for people coming into AI transformation. Whether your target is a contract rate, a business, or an employee role, that's the goal we work toward.",
-      "onscreen": "FORWARD DEPLOYED ENGINEER · $250–$1,000 / day [CONFIRM RANGE] · contract · business · employee",
+      "vo": "Forward Deployed Engineers are one of the new roles created by the AI era. They work alongside the customer, build and ship in production, and day rates vary by location. We go beyond theory into high-level engineering discussion, for people coming into AI transformation. Whether your target is a contract rate, a business, or an employee role, that's the goal we work toward.",
+      "onscreen": "FORWARD DEPLOYED ENGINEER · day rates vary by location [CONFIRM per locale] · contract · business · employee",
       "visual": "Face left; a three-column card on the right: CONTRACT / BUSINESS / EMPLOYEE, each card lights up as it's named."
     },
     {
       "id": "S7",
+      "time": "",
+      "name": "Real members",
+      "path": "Core",
+      "framing": "Face + B-roll",
+      "vo": "Real members, real results. Sude is getting her certification. Marianna is getting clients. That's what we're here for.",
+      "onscreen": "[PERMISSION: confirm Sude and Marianna agree to be named]  ·  Sude: certification  ·  Marianna: clients",
+      "visual": "Two member cards side by side, each with a photo or screenshot with permission. Replace with real screenshots."
+    },
+    {
+      "id": "S8",
       "time": "0:58-1:10",
       "name": "Classroom",
       "path": "Core",
       "framing": "Face + screen",
-      "vo": "In the classroom you build AI agents to frontier-lab standards. Courses include Claude Certified Associate, Developer and Architect, and each one has assignments. Your challenges are business and enterprise challenges, not toy exercises.",
-      "onscreen": "CLASSROOM: Claude Certified Associate · Developer · Architect · assignments",
+      "vo": "In the classroom you build AI agents to frontier-lab standards. Courses include Claude Certified Associate, Developer and Architect, and each one has assignments. Your challenges are business and enterprise challenges. All courses are free for all students, to help close the gap for juniors who aren't getting hired.",
+      "onscreen": "FREE for all students · Claude Certified Associate · Developer · Architect · assignments",
       "visual": "Face left; course cards stacked right, with assignment checkboxes ticking."
     },
     {
-      "id": "S8",
+      "id": "S9",
       "time": "1:10-1:26",
       "name": "Onsite and community",
       "path": "Core",
       "framing": "Face + map",
-      "vo": "Our onsite meetings are happening in Cambridge, London, Reading and Oxford. Monday onsite training is booked on Eventbrite, so you can meet the community face to face and network for roles and business opportunities. The community supports this onsite transformation, and we expect to go beyond these four cities, with our community members as partners.",
-      "onscreen": "ONSITE: Cambridge · London · Reading · Oxford  ·  Monday training on Eventbrite  ·  Community members = partners",
-      "visual": "UK map with four pins lighting in sequence (Cambridge, London, Reading, Oxford), then a dotted path extending outward. Eventbrite logo as a plain text tag, not a logo file, until the brand is cleared."
-    },
-    {
-      "id": "S9",
-      "time": "1:26-1:34",
-      "name": "Roadmap and free courses",
-      "path": "Core",
-      "framing": "Face full",
-      "vo": "We have a roadmap for Delivery Pilots, and we give out free courses for all students. Start with the roadmap, then post your phase.",
-      "onscreen": "Roadmap for Delivery Pilots  ·  FREE courses for all students",
-      "visual": "Face; two badges pop in: ROADMAP and FREE FOR STUDENTS."
+      "vo": "Our onsite training runs weekly on Eventbrite, mostly on Wednesdays, and dates can change. We meet in Cambridge, London, Reading and Oxford, so you can meet the community face to face and network for roles and business opportunities. The community supports this onsite transformation, and we expect to go beyond these four cities, with our community members as partners.",
+      "onscreen": "ONSITE: Cambridge · London · Reading · Oxford · weekly on Eventbrite (mostly Wednesdays) · dates can change",
+      "visual": "UK map with Cambridge lit first, then London, Reading and Oxford. Dotted path extends outward. Eventbrite shown as plain text, not a logo file."
     },
     {
       "id": "S10",
+      "time": "1:26-1:34",
+      "name": "Roadmap, Sunday live and free courses",
+      "path": "Core",
+      "framing": "Face full",
+      "vo": "We meet live every Sunday, so bring your code and your challenges. We have a roadmap for Delivery Pilots, and we give out free courses for all students. Start with the roadmap, then post your phase.",
+      "onscreen": "SUNDAY LIVE · Roadmap for Delivery Pilots · FREE courses for all students",
+      "visual": "Face; two badges pop in: ROADMAP and FREE FOR STUDENTS."
+    },
+    {
+      "id": "S11",
       "time": "1:34-1:40",
       "name": "CTA",
       "path": "Core",
