@@ -227,10 +227,10 @@
         return lines.join('\n');
       }
 
-      const appVer = document.querySelector('meta[name="app-version"]')?.content || '3.26.0';
+      const appVer = document.querySelector('meta[name="app-version"]')?.content || '3.27.0';
       const parts = appVer.split('.').map(Number);
       const nextVer = parts.length === 3 && !parts.some(Number.isNaN) ? `${parts[0]}.${parts[1] + 1}.0` : `${appVer}-next`;
-      document.getElementById('edlVerBadge').textContent = `v${appVer} (Render v3) → v${nextVer} (Render v4)`;
+      document.getElementById('edlVerBadge').textContent = `v${appVer} (Render v4) → v${nextVer} (Render v5)`;
 
       const edlBox = document.getElementById('edlPrompt');
       edlBox.value = buildEdlPromptText(mf.frames || [], startMap, appVer, nextVer);
@@ -308,14 +308,14 @@
 
     const PROD_GAPS = {
       S1: ['🔴 Own VO needed', '🔴 Face-cam A-roll'],
-      S2: ['🔴 Own VO needed', '🔴 Full face-cam A-roll', '🔴 GitHub 600+ repos screenshot', '🔴 Skool main page capture'],
+      S2: ['🔴 Own VO needed', '🔴 Full face-cam A-roll', '✓ GitHub & Skool captures added in v4'],
       S3: ['🔴 Own VO needed', '🔴 Face-cam PiP', '🔴 Pilot/resources B-roll clip'],
       S4: ['🔴 Own VO needed', '🔴 Face-cam A-roll'],
-      S5: ['🔴 Own VO needed', '🔴 Face-cam PiP', '🔴 Skool Business Agent courses capture'],
-      S6: ['🔴 Own VO needed', '🔴 Face-cam PiP', '🔴 Udemy + LinkedIn + gateway.deliverypilot.net + HUD'],
-      S7: ['🔴 Own VO needed', '🔴 Full face-cam A-roll'],
+      S5: ['🔴 Own VO needed', '🔴 Face-cam PiP', '✓ Skool Roadmap capture added in v4'],
+      S6: ['🔴 Own VO needed', '🔴 Face-cam PiP', '✓ Gateway capture added in v4', '🔴 Udemy + LinkedIn + HUD captures'],
+      S7: ['🔴 Own VO needed', '🔴 Full face-cam A-roll', '✓ Community photo added in v4'],
       S8: ['🔴 Own VO needed', '🔴 Face-cam PiP'],
-      S9: ['🔴 Own VO needed', '🔴 Face-cam PiP', '🔴 Onsite/Sunday cohort recording clip'],
+      S9: ['🔴 Own VO needed', '🔴 Face-cam PiP', '✓ Community photo added in v4'],
       S10: ['🔴 Own VO needed', '🔴 Face-cam PiP'],
       S11: ['🔴 Own VO needed', '🔴 Dramatic change footage clip'],
     };
@@ -352,10 +352,10 @@
         return lines.join('\n');
       }
 
-      const appVer = document.querySelector('meta[name="app-version"]')?.content || '3.26.0';
+      const appVer = document.querySelector('meta[name="app-version"]')?.content || '3.27.0';
       const parts = appVer.split('.').map(Number);
       const nextVer = parts.length === 3 && !parts.some(Number.isNaN) ? `${parts[0]}.${parts[1] + 1}.0` : `${appVer}-next`;
-      document.getElementById('edlVerBadge').textContent = `v${appVer} (Render v3) → v${nextVer} (Render v4)`;
+      document.getElementById('edlVerBadge').textContent = `v${appVer} (Render v4) → v${nextVer} (Render v5)`;
 
       const edlBox = document.getElementById('edlPrompt');
       edlBox.value = buildEdlPromptText(mf.frames || [], startMap, appVer, nextVer);

@@ -2,6 +2,11 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.27.0 · Render v4 with real web captures & updated EDL gaps
+
+- **Real Captures in Render v4 (`skool-intro-v4.mp4`):** Captured and integrated live screenshots of `github.com/rifaterdemsahin` (S2), `skool.com/delivery-pilot-8938` (S2), Skool Roadmap (S5), `gateway.deliverypilot.net` (S6), and community photography (`S10-community.jpg` in S7 & S9).
+- **Updated `/player`, `/review`, and `/critic`:** Pointed default player and review to `skool-intro-v4.mp4`, updated resolved capture gaps on `/critic`, and bumped EDL next-version target to `v3.28.0 (Render v5)`.
+
 ## 3.26.0 · Critic & EDL page, red gap indicators & HyperFrames v3 render
 
 - **Critic & EDL (`/critic`):** Added a 3-stage (Pre-Prod, Prod, Post-Prod) Edit Decision List & Critic page highlighting all Voiceover, Face-Cam A-Roll, and Screen-Capture gaps in red.
