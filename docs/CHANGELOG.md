@@ -2,6 +2,12 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.22.0 · PDF storyboard sheets
+
+- **⬇ PDF: this frame** prints the frame you are on (for example `/previs#S5`) as one landscape page. **⬇ PDF: all frames** prints one page per frame.
+- Each page has four sections: 1 picture, 2 script (voice-over and on-screen text), 3 look and feel (feeling, sound, motion, visual), 4 feedback (your scene notes and general notes).
+- The PDF is made by the browser print dialog. Choose **Save as PDF** as the destination.
+
 ## 3.21.0 · Music as inspiration only
 
 - **Music card** no longer has a player. It shows each frame's mood, and links to free libraries to browse for inspiration: YouTube Audio Library, Incompetech, Pixabay, Mixkit, Free Music Archive, Freesound. Nothing is played, downloaded or stored.

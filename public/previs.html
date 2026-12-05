@@ -35,6 +35,23 @@
     #player:fullscreen { background: #070b16; padding: 20px; display: flex; gap: 18px; align-items: center; height: 100vh; box-sizing: border-box; }
     #player:fullscreen #fsNotes { display: flex; height: 92vh; }
     #player:fullscreen .frame { flex: 1; min-width: 0; aspect-ratio: 16 / 9; }
+    #printView { display: none; }
+    @media print {
+      @page { size: A4 landscape; margin: 10mm; }
+      #nav, main, footer, .nav { display: none !important; }
+      #printView { display: block !important; color: #000; background: #fff; font-family: system-ui, sans-serif; }
+      .sheet { height: 186mm; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr 1fr; gap: 4mm; break-after: page; page-break-after: always; }
+      .sheet:last-child { break-after: auto; page-break-after: auto; }
+      .sheet .head { grid-column: 1 / -1; border-bottom: 2px solid #000; padding-bottom: 2mm; }
+      .sheet .head h2 { margin: 0; font-size: 16pt; }
+      .sheet .head p { margin: 1mm 0 0; font-size: 10pt; color: #333; }
+      .sheet .box { border: 1px solid #777; border-radius: 3mm; padding: 3mm; overflow: hidden; }
+      .sheet .box h4 { margin: 0 0 2mm; font-size: 10pt; text-transform: uppercase; letter-spacing: .05em; }
+      .sheet .box p { margin: 0 0 1.5mm; font-size: 10pt; line-height: 1.35; }
+      .sheet .box img { width: 100%; height: 100%; object-fit: contain; }
+      .sheet .pic { grid-row: 2 / 4; display: flex; align-items: center; justify-content: center; }
+      .sheet .ph { color: #666; font-size: 10pt; text-align: center; }
+    }
   </style>
 </head>
 <body data-page="previs">
@@ -51,6 +68,8 @@
       <button class="btn" id="last">Last ⏭</button>
       <button class="btn" id="full">⛶ Full screen</button>
       <button class="btn" id="copyLink">🔗 Copy link to this frame</button>
+      <button class="btn" id="pdfOne">⬇ PDF: this frame</button>
+      <button class="btn" id="pdfAll">⬇ PDF: all frames</button>
       <span class="stat" id="counter"></span>
       <span class="stat" id="clock"></span>
     </div>
@@ -121,6 +140,7 @@
     <h2>Keys</h2>
     <p class="stat">← Back · → Forward · Space Play or pause · Home First · End Last</p>
   </main>
+  <div id="printView"></div>
   <footer>Frames come from <code>public/previs/manifest.json</code>. Generate pending frames with <code>skills/skool-intro-video/src/previs.py</code>.</footer>
 
   <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
@@ -247,6 +267,28 @@
       try { await navigator.clipboard.writeText(lines.join('\n')); st.textContent = 'Copied all feedback.'; flash(document.getElementById('copyAll'), '✓ Copied!'); }
       catch { st.textContent = 'Clipboard blocked by the browser.'; }
     };
+    // ----- PDF: one landscape page per frame, four sections (print dialog → Save as PDF) -----
+    function sheetHTML(f) {
+      const n = notes.scenes[f.id] || '';
+      const pic = f.image
+        ? `<img src="/previs/${esc(f.image)}" alt="${esc(f.id)}">`
+        : `<div class="ph">${esc(f.visual || 'No picture yet')}<br>${f.source === 'presenter' ? 'Record this on camera' : ''}</div>`;
+      return `<section class="sheet">
+        <div class="head"><h2>${esc(f.id)} · ${esc(f.name)} · ${esc(f.time)}</h2><p>${esc(f.framing || '')} · Path: ${esc(f.path || 'Core')}</p></div>
+        <div class="box pic"><div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center">${pic}</div></div>
+        <div class="box"><h4>2 · Script</h4><p><b>Voice-over:</b> ${esc(f.vo)}</p><p><b>On screen:</b> ${esc(f.title || '')}</p></div>
+        <div class="box"><h4>3 · Look and feel</h4><p><b>Feeling:</b> ${esc(f.feel || '')}</p><p><b>Sound:</b> ${esc(f.audio || '')}</p><p><b>Motion:</b> ${esc(f.motion || '')}</p><p><b>Visual:</b> ${esc(f.visual || '')}</p></div>
+        <div class="box"><h4>4 · Feedback</h4><p>${n.trim() ? esc(n) : '<i>No notes yet.</i>'}</p>${notes.general.trim() ? `<p><b>General:</b> ${esc(notes.general)}</p>` : ''}</div>
+      </section>`;
+    }
+    function printFrames(list) {
+      if (!list.length) return;
+      document.getElementById('printView').innerHTML = list.map(sheetHTML).join('');
+      window.print();
+    }
+    document.getElementById('pdfOne').onclick = () => printFrames(frames[i] ? [frames[i]] : []);
+    document.getElementById('pdfAll').onclick = () => printFrames(frames);
+
     function flash(btn, msg) {
       const old = btn.dataset.label || btn.textContent;
       btn.dataset.label = old;
