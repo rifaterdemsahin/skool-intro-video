@@ -2,6 +2,10 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.7.1 · AI Systems Society named
+
+- The competitor is named AI Systems Society (skool.com/aisystems) in the sanity checks, the review and the script page headings.
+
 ## 3.7.0 · Sanity check and AI review
 
 - **Sanity check** on the script page: runtime against the 60–120 s target, long scenes, missing fields, duplicate ids, open placeholders, unsourced rates/claims, must-have mentions, and the competitor gap checklist. It runs live on the editor.

@@ -126,14 +126,14 @@
     }
     // competitor gap checklist
     const hasProof = scenes.some(s => /proof|member|real member/i.test(`${s.name} ${s.path}`));
-    out.push(hasProof ? ['ok', 'Competitor gap: a real member proof scene exists'] : ['warn', 'Competitor gap: no real member proof scene']);
+    out.push(hasProof ? ['ok', 'AI Systems Society gap: a real member proof scene exists'] : ['warn', 'AI Systems Society gap: no real member proof scene']);
     const last = scenes[scenes.length - 1];
     const hasCta = last && /join|link|skool\.com/i.test(`${last.vo} ${last.onscreen}`);
-    out.push(hasCta ? ['ok', 'Competitor gap: last scene has a clear join call to action'] : ['warn', 'Competitor gap: last scene has no clear join call to action']);
+    out.push(hasCta ? ['ok', 'AI Systems Society gap: last scene has a clear join call to action'] : ['warn', 'AI Systems Society gap: last scene has no clear join call to action']);
     const hasGuarantee = /guarantee/i.test(all);
     out.push(hasGuarantee ? ['warn', 'Guarantee mentioned: confirm it is real and sourced'] : ['ok', 'No guarantee claimed (add one only if Rifat offers it)']);
     const hasValueStack = scenes.some(s => /(roadmap.*free|free.*roadmap|sunday.*free|free.*sunday)/i.test(`${s.vo} ${s.onscreen}`));
-    out.push(hasValueStack ? ['ok', 'Competitor gap: value is listed together (roadmap, free, Sunday)'] : ['warn', 'Competitor gap: no single “what you get” moment (roadmap, free, Sunday together)']);
+    out.push(hasValueStack ? ['ok', 'AI Systems Society gap: value is listed together (roadmap, free, Sunday)'] : ['warn', 'AI Systems Society gap: no single “what you get” moment (roadmap, free, Sunday together)']);
     return out;
   }
   function renderSanity() {

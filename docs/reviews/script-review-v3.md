@@ -32,11 +32,11 @@ Reviewed: `skills/skool-intro-video/example/script-ours.json` (11 scenes) agains
 6. **No single “what you get” moment.** Members should see the list once: roadmap, Sunday live, free courses, classroom assignments, onsite.
 7. **The CTA (S11) says “link below”.** On a landscape video, put the URL on screen and on the end card.
 
-## 3. Competitor offer: what they do and what we can honestly copy
+## 3. AI Systems Society offer: what they do and what we can honestly copy
 
-The competitor (AI Systems Society) sells with: a results hook, a value stack with values, a crossed-out “usual” price, a guarantee with a deadline, review cards with tenure tags, and one JOIN button.
+AI Systems Society (skool.com/aisystems) sells with: a results hook, a value stack with values, a crossed-out “usual” price, a guarantee with a deadline, review cards with tenure tags, and one JOIN button.
 
-| Competitor device | Our position | Honest idea for us |
+| AI Systems Society device | Our position | Honest idea for us |
 |---|---|---|
 | Results hook with a number | We open on the category | Open with a real member result from Sude or Marianna, once they agree. |
 | Itemised value stack | Our value is scattered across scenes | One “What you get” card: roadmap, Sunday live, free courses, classroom with assignments, onsite in four cities. Don't attach made-up values. |
@@ -46,7 +46,7 @@ The competitor (AI Systems Society) sells with: a results hook, a value stack wi
 | Urgency | None | Real onsite dates from Eventbrite on screen (“Next: Wednesday, [date]”). No fake scarcity. |
 | One CTA with price | Link “below” | One CTA card: **Join free → read the roadmap → post your phase**, with the URL on screen. |
 
-**Where we are stronger, and should say so early:**
+**Where we are stronger than AI Systems Society, and should say so early:**
 - Two paths: business owners and new AI roles, not one funnel.
 - Free courses for students, aimed at the junior hiring gap.
 - Real-life feedback mixed with the online audience.
