@@ -159,4 +159,10 @@
     window.APP_VERSION = d.version;
     document.querySelectorAll('[data-app-version]').forEach((el) => { el.textContent = 'v' + d.version; });
   }).catch(() => {});
+
+  if (!document.querySelector('script[src*="/assets/critic.js"]')) {
+    const cs = document.createElement('script');
+    cs.src = '/assets/critic.js';
+    document.body.appendChild(cs);
+  }
 })();

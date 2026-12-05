@@ -1,0 +1,72 @@
+// Shared Page Readiness & Critic Score Registry + per-page Critic Slideshow Strip.
+// Automatically mounts on every page via nav.js and powers /critic.
+(function () {
+  const PAGES = [
+    { key: 'index', href: '/', title: '🏠 About', score: 95, readiness: 'Ready', strengths: 'Clear Delivery Pilot claims & source of truth.', gaps: [], next: 'Keep synced with final offer.' },
+    { key: 'okr', href: '/okr', title: '🎯 OKRs', score: 90, readiness: 'Ready', strengths: 'Measurable objectives with local feedback badge.', gaps: [], next: 'Confirm final launch targets.' },
+    { key: 'script', href: '/script', title: '✍️ Script', score: 92, readiness: 'Ready', strengths: 'Script v14 locked with Delivery Pilots vision & Screenplay view.', gaps: ['Own voice read-through timing'], next: 'Record final takes using Teleprompter.' },
+    { key: 'competitor', href: '/competitor', title: '🆚 Competitor', score: 94, readiness: 'Ready', strengths: 'Beat sheet & structure benchmarked cleanly.', gaps: [], next: 'Reference only.' },
+    { key: 'storyboard', href: '/storyboard', title: '🎞️ Storyboard', score: 88, readiness: 'Ready', strengths: 'Reference frames mapped from existing samples.', gaps: [], next: 'Match camera framing during shoot.' },
+    { key: 'format', href: '/format', title: '🖼️ Format', score: 96, readiness: 'Ready', strengths: '1920x1080 zones locked (stage, title, visual, presenter).', gaps: [], next: 'Use as final edit template.' },
+    { key: 'broll', href: '/broll', title: '🎞️ B-roll', score: 74, readiness: 'Needs Shoot', strengths: '11/11 previs visuals ready (8 Flux + 3 footage).', gaps: ['S2 GitHub/Skool capture', 'S5 Roadmap capture', 'S6 Udemy/LinkedIn/Gateway/HUD', 'S11 Dramatic change footage'], next: 'Capture real screens & B-roll clips.' },
+    { key: 'previs', href: '/previs', title: '🎬 Previs', score: 94, readiness: 'Ready', strengths: 'All 11 frames + Kokoro bm_daniel VO autoplay + PDF export.', gaps: ['Replace Kokoro VO with real voice in final'], next: 'Use for pacing sign-off.' },
+    { key: 'player', href: '/player', title: '▶️ Player', score: 92, readiness: 'Ready', strengths: 'HyperFrames seekable player with v3 MP4 download.', gaps: [], next: 'Review v3 cut end-to-end.' },
+    { key: 'review', href: '/review', title: '📝 Review', score: 90, readiness: 'In Review', strengths: 'Versioned review notes, red gap callouts, Clear/Download/Implement.', gaps: ['Own VO needed (11/11)', 'Face-cam A-Roll needed (10/11)'], next: 'Watch v3 and log any final notes.' },
+    { key: 'critic', href: '/critic', title: '🎭 Critic & EDL', score: 94, readiness: 'Ready', strengths: '3-stage EDL (Pre-Prod, Prod, Post-Prod), red gaps, page slideshow.', gaps: [], next: 'Work down the red Production gaps.' },
+    { key: 'ai-studio-feedback', href: '/ai-studio-feedback', title: '🤖 AI Studio', score: 92, readiness: 'Ready', strengths: 'v14 improvements logged & Skool title hooks.', gaps: [], next: 'Pick final Skool title.' },
+    { key: 'videos', href: '/videos', title: '🎬 Videos', score: 85, readiness: 'Ready', strengths: 'Reference sample videos & transcripts.', gaps: ['Upload final Skool intro MP4'], next: 'Add final rendered cut when shot.' },
+    { key: 'sanity', href: '/sanity', title: '🩺 Sanity', score: 95, readiness: 'Ready', strengths: 'Live 200 OK checks for images, Kokoro MP3s & WPM pacing.', gaps: [], next: 'Re-run after swapping real footage.' },
+    { key: 'cost', href: '/cost', title: '💸 Cost', score: 96, readiness: 'Ready', strengths: 'Full ledger: $0.06 DeepInfra + $0 local Kokoro/mflux/HyperFrames.', gaps: [], next: 'Update if paid stock/music is added.' },
+    { key: 'workflow', href: '/workflow', title: '🔄 Workflow', score: 95, readiness: 'Ready', strengths: 'UML Activity, Sequence & Component diagrams + live step tracker.', gaps: [], next: 'Keep current step updated.' },
+    { key: 'spec', href: '/spec', title: '📐 Master spec', score: 96, readiness: 'Ready', strengths: 'Reusable spec/MASTER_SPEC.md reflecting v3.26.0.', gaps: [], next: 'Copy spec/ for future videos.' },
+    { key: 'prerequisites', href: '/prerequisites', title: '✅ Prerequisites', score: 94, readiness: 'Ready', strengths: 'macOS, Linux, Kokoro+Docker, Ollama/mflux, DeepInfra & Fly.io.', gaps: [], next: 'Check off before new machine setup.' },
+    { key: 'tools', href: '/tools', title: '🧰 Tools', score: 92, readiness: 'Ready', strengths: 'Kokoro Docker + Samsung drive scripts documented.', gaps: [], next: 'Run start.sh when re-voicing.' },
+    { key: 'skills', href: '/skills', title: '🧩 Skills', score: 92, readiness: 'Ready', strengths: 'Links to spec/skills/skool-intro-video/ files.', gaps: [], next: 'Reuse in future projects.' },
+  ];
+
+  window.DP_CRITIC_PAGES = PAGES;
+
+  function mountStrip() {
+    const main = document.querySelector('main');
+    if (!main || document.getElementById('criticPageStrip')) return;
+    const pageKey = document.body.dataset.page || 'index';
+    let idx = Math.max(0, PAGES.findIndex((p) => p.key === pageKey));
+
+    const strip = document.createElement('section');
+    strip.id = 'criticPageStrip';
+    strip.style.cssText = 'margin-top:24px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:14px 16px;';
+    main.appendChild(strip);
+
+    function render() {
+      const p = PAGES[idx];
+      const hasGaps = p.gaps.length > 0;
+      const color = p.score >= 90 ? 'var(--ok)' : p.score >= 80 ? 'var(--brand)' : 'var(--bad)';
+      const gapsHtml = hasGaps
+        ? `<div style="margin-top:6px;color:var(--bad);font-size:13px"><b>🔴 Gaps:</b> ${p.gaps.join(' · ')}</div>`
+        : `<div style="margin-top:6px;color:var(--ok);font-size:13px"><b>✓ No blocking gaps</b></div>`;
+
+      strip.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span style="font-weight:800;font-size:14px">🎭 Critic Slide (${idx + 1}/${PAGES.length}):</span>
+            <a href="${p.href}" style="font-weight:700;text-decoration:none">${p.title}</a>
+            <span style="background:${color};color:#111;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800">${p.score}/100 · ${p.readiness}</span>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <button type="button" class="btn" id="csPrev" style="padding:4px 10px;font-size:12px">◀ Prev</button>
+            <button type="button" class="btn" id="csNext" style="padding:4px 10px;font-size:12px">Next ▶</button>
+            <a class="btn primary" href="/critic" style="padding:4px 10px;font-size:12px;text-decoration:none">Full Critic &amp; EDL →</a>
+          </div>
+        </div>
+        <div class="stat" style="font-size:13px;margin-top:6px">${p.strengths} <b>Next:</b> ${p.next}</div>
+        ${gapsHtml}
+      `;
+      strip.querySelector('#csPrev').onclick = () => { idx = (idx - 1 + PAGES.length) % PAGES.length; render(); };
+      strip.querySelector('#csNext').onclick = () => { idx = (idx + 1) % PAGES.length; render(); };
+    }
+    render();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountStrip);
+  else mountStrip();
+})();
