@@ -2,6 +2,12 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.12.1 · 7-minute target and claims
+
+- **Target:** the video is 7 minutes. Sanity check now targets 6.5–7.5 min (390–450 s).
+- **Script v10:** S3 uses the AI jobs and resources claim as Rifat wrote it. S6 uses the recruiter-call claims: about 30k LinkedIn network, about 1% of contractors globally, 40+ contracts delivered.
+- **Open:** these are Rifat’s own claims. Keep the numbers accurate before publishing.
+
 ## 3.12.0 · Script v9 and storyboard page v1.1
 
 - **Script v9:** storyboard feedback applied to S1 and S3–S11. S7 is now “No hard sales” (no proof scene). Timings are recalculated from word counts. Claims that need evidence are marked [CONFIRM].

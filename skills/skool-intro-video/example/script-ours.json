@@ -1,8 +1,8 @@
 {
   "doc": "ours",
-  "title": "Delivery Pilot — Skool intro video (ours) · v9 storyboard feedback applied",
+  "title": "Delivery Pilot — Skool intro video (ours) · v10 · 7-minute target",
   "format": "1920x1080 landscape. Face cam (own face and own voice), screen and B-roll overlays. ~150 wpm. A 9:16 cut is optional later.",
-  "source": "v8 with storyboard feedback applied (S1, S3–S11). Timings recalculated from word counts at 150 wpm. Claims marked [CONFIRM] need evidence before publishing.",
+  "source": "Target is a 7-minute video (about 420 s). Claims are Rifat's own: AI unlocks new jobs and resources; pilots get resources from unknown places; ~30k LinkedIn network; about 1% of contractors globally with 40+ contracts delivered.",
   "scenes": [
     {
       "id": "S1",
@@ -26,17 +26,17 @@
     },
     {
       "id": "S3",
-      "time": "1:08-1:32",
+      "time": "1:08-1:38",
       "name": "Mission and vision",
       "path": "Core",
       "framing": "Face + B-roll",
-      "vo": "We are not tied to one frontier lab. We show different ways of working. We believe the future is bright, with more jobs rather than fewer. Pilots can gather resources and create abundance. My passion is self-learning, and I want to help the community get there. We show our work to each other, to motivate ourselves and help others.",
-      "onscreen": "MISSION · VISION · [CONFIRM: 'more jobs' and 'abundance' claims]",
+      "vo": "We are not tied to one frontier lab. We show different ways of working. We believe the future is bright, with more jobs rather than fewer. With AI, new jobs and new resources will be unlocked, and pilots will get these resources from places that are not known yet. My passion is self-learning, and I want to help the community get there. We show our work to each other, to motivate ourselves and help others.",
+      "onscreen": "MISSION · VISION · With AI: new jobs and new resources unlocked",
       "visual": "Face at left third; two text cards slide in on the right, one per line. Cut to a city-skyline B-roll for the 'future' line."
     },
     {
       "id": "S4",
-      "time": "1:32-2:00",
+      "time": "1:38-2:06",
       "name": "Two paths",
       "path": "Core",
       "framing": "Face full",
@@ -46,7 +46,7 @@
     },
     {
       "id": "S5",
-      "time": "2:00-2:33",
+      "time": "2:06-2:39",
       "name": "Path A: Delivery Pilot",
       "path": "Path A · Business owners",
       "framing": "Face + screen",
@@ -56,17 +56,17 @@
     },
     {
       "id": "S6",
-      "time": "2:33-3:00",
+      "time": "2:39-3:08",
       "name": "Path B: Forward Deployed Engineer",
       "path": "Path B · Forward Deployed Engineers",
       "framing": "Face + B-roll",
-      "vo": "I've ridden the tech waves before. My LinkedIn is in the references. I created a free course on becoming an IT contractor, inside the community. We help you get recruiter calls, and give you tools to close enterprise customers, such as live overlay tools. We're not selling one role. There are many new roles, like the forward deployed engineer, possible in the new world. Focus on getting certifications.",
-      "onscreen": "PATH B · Forward deployed engineer and new roles · [CONFIRM: recruiter calls]",
+      "vo": "I've ridden the tech waves before. My LinkedIn network is about 30,000 people. I'm one of about 1 percent of contractors globally who have delivered 40-plus contracts. That's why we help you get recruiter calls, and give you tools to close enterprise customers, such as live overlay tools. We're not selling one role. There are many new roles, like the forward deployed engineer, possible in the new world. Focus on getting certifications.",
+      "onscreen": "PATH B · Recruiter calls · 30k LinkedIn network · about 1% of contractors · 40+ contracts delivered",
       "visual": "Face left; a three-column card on the right: CONTRACT / BUSINESS / EMPLOYEE, each card lights up as it's named."
     },
     {
       "id": "S7",
-      "time": "3:00-3:26",
+      "time": "3:08-3:35",
       "name": "No hard sales",
       "path": "Core",
       "framing": "Face full",
@@ -76,7 +76,7 @@
     },
     {
       "id": "S8",
-      "time": "3:26-3:41",
+      "time": "3:35-3:49",
       "name": "Classroom",
       "path": "Core",
       "framing": "Face + screen",
@@ -86,7 +86,7 @@
     },
     {
       "id": "S9",
-      "time": "3:41-4:02",
+      "time": "3:49-4:11",
       "name": "Onsite and community",
       "path": "Core",
       "framing": "Face + map",
@@ -96,7 +96,7 @@
     },
     {
       "id": "S10",
-      "time": "4:02-4:22",
+      "time": "4:11-4:31",
       "name": "Roadmap, Sunday live and free courses",
       "path": "Core",
       "framing": "Face full",
@@ -106,7 +106,7 @@
     },
     {
       "id": "S11",
-      "time": "4:22-4:44",
+      "time": "4:31-4:52",
       "name": "CTA",
       "path": "Core",
       "framing": "End card",

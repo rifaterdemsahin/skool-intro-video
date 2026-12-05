@@ -94,8 +94,9 @@
     const secs = Math.round((words / WPM) * 60);
     if (!scenes.length) { out.push(['fail', 'No scenes in the editor']); }
     // length
-    if (secs >= 60 && secs <= 120) out.push(['ok', `Runtime ${secs}s (${words} words) is inside the 60–120 s target`]);
-    else out.push(['warn', `Runtime ${secs}s (${words} words). Target is 60–120 s. Trim about ${Math.max(0, Math.round(words - 270))} words to reach 120 s.`]);
+    if (secs >= 390 && secs <= 450) out.push(['ok', `Runtime ${secs}s (${words} words) is inside the 6.5–7.5 min target (7 min)`]);
+    else if (secs < 390) out.push(['warn', `Runtime ${secs}s (${words} words). Target is about 7 min (420 s). Add about ${Math.round((390 - secs) / 60 * 150)} words.`]);
+    else out.push(['warn', `Runtime ${secs}s (${words} words). Target is about 7 min (420 s). Trim about ${Math.round((secs - 450) / 60 * 150)} words.`]);
     // per scene
     const ids = scenes.map(s => s.id);
     const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
