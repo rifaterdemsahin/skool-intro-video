@@ -2,6 +2,12 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.8.0 · Competitor page and readable script
+
+- **Competitor page** (menu: 🆚 Competitor, second item): AI Systems Society's pitch as a readable spoken script, with each scene's on-screen line and our answer, plus their links (skool.com/aisystems and the About page).
+- **Script rewritten:** the earlier beat sheet is replaced. Lines are in our own words, not their wording or testimonials.
+- **Script page:** the competitor panel now shows “Our answer” instead of “Gap for us”.
+
 ## 3.7.1 · AI Systems Society named
 
 - The competitor is named AI Systems Society (skool.com/aisystems) in the sanity checks, the review and the script page headings.

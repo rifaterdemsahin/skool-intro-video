@@ -4,6 +4,7 @@
     { href: '/okr', label: '🎯 OKRs', key: 'okr' },
     { href: '/', label: '🏠 About', key: 'index' },
     { href: '/script', label: '✍️ Script', key: 'script' },
+    { href: '/competitor', label: '🆚 Competitor', key: 'competitor' },
     { href: '/storyboard', label: '🎞️ Storyboard', key: 'storyboard' },
     { href: '/videos', label: '🎬 Videos', key: 'videos' },
     { href: '/spec', label: '📐 Master spec', key: 'spec' },

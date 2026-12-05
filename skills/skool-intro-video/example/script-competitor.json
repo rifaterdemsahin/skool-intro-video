@@ -1,64 +1,90 @@
 {
   "doc": "competitor",
-  "title": "Competitor reference — AI Systems Society (skool.com/aisystems)",
-  "format": "Beat sheet of the competitor's About-page pitch, paraphrased in our own words. No copied claims, prices or testimonials.",
-  "source": "Public About page, read in-browser. Their on-page video was not accessible, so this is a beat sheet of the About-page pitch, not a transcript of a video.",
+  "title": "AI Systems Society: competitor script",
+  "format": "Readable spoken script reconstructed from the public About page, in our own words. Not their wording, not a transcript of a video.",
+  "source": "Public About page, read in the browser on 2026-12-05. Their offer, prices, member counts and review text can change. Re-check before using any number.",
+  "links": [
+    {
+      "label": "AI Systems Society on Skool",
+      "url": "https://www.skool.com/aisystems"
+    },
+    {
+      "label": "About page (where the pitch is)",
+      "url": "https://www.skool.com/aisystems/about"
+    }
+  ],
   "scenes": [
     {
       "id": "C1",
-      "time": "0:00-0:05",
-      "name": "Results hook",
-      "vo": "Results first: they open on a specific income milestone reached in a fixed number of days.",
-      "onscreen": "Headline: a before/after result with a timeframe.",
-      "visual": "Creator face + big number. Gap for us: we open on the category, not a result."
+      "time": "0:00-0:08",
+      "name": "Result hook",
+      "path": "Competitor pitch",
+      "vo": "Want to make money with AI? Here is a creator who says he went from zero to a real monthly income in a short, fixed number of days.",
+      "onscreen": "Headline: a result with a timeframe",
+      "visual": "Our answer: open on the people we serve (business owners and new AI roles), then a real result once a member agrees to be named."
     },
     {
       "id": "C2",
-      "time": "0:05-0:12",
+      "time": "0:08-0:16",
       "name": "Promise",
-      "vo": "Promise a complete system you can copy, not advice.",
-      "onscreen": "'Everything I used, copy and paste.'",
-      "visual": "Creator at desk. Gap for us: we don't say what members get in concrete terms."
+      "path": "Competitor pitch",
+      "vo": "Inside, you get the systems he used, not theory. Copy them, paste them, and run them.",
+      "onscreen": "Headline: the systems are included, copy-ready",
+      "visual": "Our answer: say what members actually do in the first week, in plain words."
     },
     {
       "id": "C3",
-      "time": "0:12-0:22",
+      "time": "0:16-0:30",
       "name": "Value stack",
-      "vo": "Itemized stack: each system is named with a value next to it, then a total that is far above the price.",
-      "onscreen": "Itemized list with strikethrough values and a total.",
-      "visual": "Checklist builds line by line. Gap for us: no value stack at all."
+      "path": "Competitor pitch",
+      "vo": "The bundle lists bots and systems for offers, marketing, sales and delivery, a 100-day course with one task a day, a group call, and video help. Each item has its own value, and the total is far above the monthly price.",
+      "onscreen": "An itemised list with values and a total",
+      "visual": "Our answer: one 'what you get' card that lists roadmap, Sunday live, free courses, classroom assignments and onsite. No made-up values."
     },
     {
       "id": "C4",
-      "time": "0:22-0:30",
-      "name": "Price anchor and offer",
-      "vo": "Show a crossed-out 'usual' price, then the discounted monthly price, with a time-limited tag.",
-      "onscreen": "Usual price struck through, today's price large, 'spots left' style urgency.",
-      "visual": "Price card. Gap for us: tiers are shown, but no anchor and no urgency device."
+      "time": "0:30-0:40",
+      "name": "Price anchor",
+      "path": "Competitor pitch",
+      "vo": "The membership is shown as a discount from a higher usual monthly price, and today it is listed at 47 dollars a month.",
+      "onscreen": "Struck-through usual price, today's price",
+      "visual": "Our answer: real prices only. Free to start, online $1 entry, onsite $25. No 'usual' price."
     },
     {
       "id": "C5",
-      "time": "0:30-0:38",
+      "time": "0:40-0:48",
       "name": "Guarantee",
-      "vo": "State a concrete guarantee with a deadline and the rule the member must follow.",
-      "onscreen": "GUARANTEE box with a day count.",
-      "visual": "Shield icon. Gap for us: none. Only add one if Rifat actually offers it."
+      "path": "Competitor pitch",
+      "vo": "They promise a paying client within 100 days, or your money back, if you do the daily work and track it.",
+      "onscreen": "Guarantee box with a day count",
+      "visual": "Our answer: no guarantee until Rifat offers one. Say what is free, not what is refundable."
     },
     {
       "id": "C6",
-      "time": "0:38-0:45",
+      "time": "0:48-1:00",
       "name": "Social proof",
-      "vo": "Stack member reviews with a rating and a 'still a paying member after N days' tag.",
-      "onscreen": "Star rating, reviewer names, tenure tags.",
-      "visual": "Review cards scroll. Gap for us: no reviews. Use real ones only."
+      "path": "Competitor pitch",
+      "vo": "Member reviews are stacked on the page, each with a rating and a note on how long the member has stayed. The page shows a 4.9 rating from 14 reviews, and 714 members.",
+      "onscreen": "Star rating, reviewer names, tenure tags",
+      "visual": "Our answer: real names with permission only (Sude, Marianna), once they agree."
     },
     {
       "id": "C7",
-      "time": "0:45-0:50",
-      "name": "CTA",
-      "vo": "One button: join at the monthly price.",
-      "onscreen": "JOIN button with price.",
-      "visual": "Button pulse. Gap for us: our CTA is free-to-join, which is a stronger low-friction first step."
+      "time": "1:00-1:06",
+      "name": "Urgency",
+      "path": "Competitor pitch",
+      "vo": "The page says only a few spots are left at this price.",
+      "onscreen": "Scarcity line: limited places at this price",
+      "visual": "Our answer: real onsite dates from Eventbrite only. No invented scarcity."
+    },
+    {
+      "id": "C8",
+      "time": "1:06-1:12",
+      "name": "Call to action",
+      "path": "Competitor pitch",
+      "vo": "Join at 47 dollars a month, and start the 100-day course today.",
+      "onscreen": "JOIN button with the price",
+      "visual": "Our answer: one clear next step. Join Delivery Pilot free, read the roadmap, post your phase."
     }
   ]
 }

@@ -325,7 +325,7 @@
         <div class="scene-head"><span class="pill">${esc(s.id)}</span><b>${esc(s.name)}</b><span class="stat">${esc(s.time)}</span></div>
         <p style="margin:6px 0">${esc(s.vo)}</p>
         <div class="stat" style="font-size:13px">ON-SCREEN: ${esc(s.onscreen)}</div>
-        <div class="stat" style="font-size:13px;margin-top:4px">GAP FOR US: ${esc(s.visual)}</div>
+        <div class="stat" style="font-size:13px;margin-top:4px">OUR ANSWER: ${esc(s.visual)}</div>
       </div>`).join('');
   }
   $('compVersion').addEventListener('change', (e) => showComp(comp.versions.find(v => v.id === e.target.value)));
