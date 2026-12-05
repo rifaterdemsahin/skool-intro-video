@@ -70,6 +70,7 @@
       <button class="btn" id="copyLink">🔗 Copy link to this frame</button>
       <button class="btn" id="pdfOne">⬇ PDF: this frame</button>
       <button class="btn" id="pdfAll">⬇ PDF: all frames</button>
+      <label class="chip" style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" id="autoAudio" checked> 🔊 Auto-play VO</label>
       <span class="stat" id="counter"></span>
       <span class="stat" id="clock"></span>
     </div>
@@ -104,6 +105,10 @@
         <div class="card"><span class="pill green">Motion</span><p id="motionText" style="margin:6px 0"></p></div>
       </div>
       <p style="font-size:18px;line-height:1.5;margin:8px 0" id="voText"></p>
+      <div class="toolbar" style="margin:8px 0;gap:10px;align-items:center">
+        <audio id="voAudio" controls preload="auto" style="height:36px;max-width:100%"></audio>
+        <span class="stat" id="voStatus"></span>
+      </div>
       <div class="stat" id="promptText" style="font-size:13px"></div>
     </div>
 
@@ -149,7 +154,32 @@
     let frames = [];
     let i = 0;
     let timer = null;
+    let playing = false;
+    const voAudio = document.getElementById('voAudio');
+    const autoAudio = document.getElementById('autoAudio');
+    const voStatus = document.getElementById('voStatus');
     const SRC = { footage: ['Existing footage', 'var(--ok)'], generated: ['Generated', 'var(--accent)'], pending: ['Pending: not generated yet', 'var(--brand)'], presenter: ['Your footage needed', 'var(--bad)'], placeholder: ['Placeholder', 'var(--muted)'] };
+
+    function playVo() {
+      const f = frames[i];
+      if (!f || !f.vo_audio) return;
+      voStatus.textContent = '';
+      const p = voAudio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          voStatus.textContent = 'Browser blocked autoplay — click anywhere or press ▶ Play to hear Kokoro VO.';
+          const resume = () => {
+            if (autoAudio.checked || playing) {
+              voAudio.play().then(() => { voStatus.textContent = ''; }).catch(() => {});
+            }
+            document.removeEventListener('pointerdown', resume);
+            document.removeEventListener('keydown', resume);
+          };
+          document.addEventListener('pointerdown', resume, { once: true });
+          document.addEventListener('keydown', resume, { once: true });
+        });
+      }
+    }
 
     // seconds from a "m:ss-m:ss" label
     function dur(t) {
@@ -196,19 +226,59 @@
       document.getElementById('clock').textContent = `At ${clock(elapsedAt(i))} of ${clock(elapsedAt(frames.length))}`;
       document.querySelectorAll('#strip .chip').forEach((c, k) => c.classList.toggle('on', k === i));
       document.querySelector('#strip .chip.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+
+      clearTimeout(timer);
+      timer = null;
+      if (f.vo_audio) {
+        voAudio.style.display = '';
+        voAudio.src = `/previs/${encodeURI(f.vo_audio)}?v={{APP_VERSION}}`;
+        voAudio.currentTime = 0;
+        if (autoAudio.checked || playing) playVo();
+      } else {
+        voAudio.pause();
+        voAudio.removeAttribute('src');
+        voAudio.load();
+        voAudio.style.display = 'none';
+        voStatus.textContent = 'No Kokoro audio for this frame.';
+      }
+      if (playing && !f.vo_audio) {
+        timer = setTimeout(advance, dur(f.time) * 1000);
+      }
     }
 
-    function stop() { clearTimeout(timer); timer = null; document.getElementById('play').textContent = '▶ Play'; }
-    function play() {
-      document.getElementById('play').textContent = '⏸ Pause';
-      const tick = () => {
-        if (i >= frames.length - 1) { stop(); return; }
-        show(i + 1);
-        timer = setTimeout(tick, dur(frames[i].time) * 1000);
-      };
-      timer = setTimeout(tick, dur(frames[i].time) * 1000);
+    function advance() {
+      if (!playing) return;
+      if (i >= frames.length - 1) { stop(); return; }
+      show(i + 1);
     }
-    document.getElementById('play').onclick = () => (timer ? stop() : play());
+    voAudio.addEventListener('ended', () => {
+      if (playing) advance();
+    });
+    voAudio.addEventListener('error', () => {
+      if (playing) {
+        clearTimeout(timer);
+        timer = setTimeout(advance, dur(frames[i].time) * 1000);
+      }
+    });
+
+    function stop() {
+      playing = false;
+      clearTimeout(timer);
+      timer = null;
+      voAudio.pause();
+      document.getElementById('play').textContent = '▶ Play';
+    }
+    function play() {
+      playing = true;
+      document.getElementById('play').textContent = '⏸ Pause';
+      const f = frames[i];
+      if (f && f.vo_audio) {
+        playVo();
+      } else if (f) {
+        timer = setTimeout(advance, dur(f.time) * 1000);
+      }
+    }
+    document.getElementById('play').onclick = () => (playing ? stop() : play());
     document.getElementById('prev').onclick = () => { stop(); show(i - 1); };
     document.getElementById('next').onclick = () => { stop(); show(i + 1); };
     document.getElementById('first').onclick = () => { stop(); show(0); };

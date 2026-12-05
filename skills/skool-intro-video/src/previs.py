@@ -77,6 +77,8 @@ def build_manifest(scenes):
             'title': s.get('onscreen', ''), 'vo': s['vo'], 'visual': s.get('visual', ''),
         }
         entry.update(FEELING.get(sid, {'feel': '', 'audio': '', 'motion': ''}))
+        vo_audio = f'audio/{sid}.mp3'
+        entry['vo_audio'] = vo_audio if (OUT / vo_audio).exists() else None
         gen_img = f'generated/{sid}.png'
         if sid in FOOTAGE:
             entry.update(source='footage', image=FOOTAGE[sid], prompt=None)

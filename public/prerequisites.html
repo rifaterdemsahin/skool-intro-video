@@ -23,7 +23,7 @@
     <h2>📋 Setup checklist</h2>
     <div class="card">
       <div class="toolbar">
-        <span class="stat"><b id="doneCount">0</b> / 7 done</span>
+        <span class="stat"><b id="doneCount">0</b> / <b id="totalCount">10</b> done</span>
         <button class="btn" id="resetChecks">Reset</button>
         <span class="stat">Saved in this browser only.</span>
       </div>
@@ -34,6 +34,8 @@
     <div class="toolbar" role="tablist">
       <button class="btn" data-tab="mac" id="tab-mac">macOS (Homebrew)</button>
       <button class="btn" data-tab="linux" id="tab-linux">Ubuntu / Debian</button>
+      <button class="btn" data-tab="kokoro" id="tab-kokoro">Kokoro + Docker</button>
+      <button class="btn" data-tab="deepinfra" id="tab-deepinfra">DeepInfra (Previs)</button>
       <button class="btn" data-tab="fly" id="tab-fly">Fly.io</button>
     </div>
     <div id="panel-mac" class="card">
@@ -55,6 +57,45 @@ sudo apt install -y nodejs</code></pre>
 npm start        # http://localhost:8080</code></pre>
       <h3>3. Check the tools</h3>
       <pre><code>node --version && ffmpeg -version | head -n 1 && curl -s localhost:8080/healthz</code></pre>
+    </div>
+    <div id="panel-kokoro" class="card" style="display:none">
+      <h3>1. Install Colima and Docker CLI (macOS)</h3>
+      <pre><code>brew install colima docker</code></pre>
+      <h3>2. Start Docker + Kokoro TTS container (port 8880)</h3>
+      <p class="stat">Uses <code>tools/kokoro/env.sh</code> (stores VM disk, images and model cache on <code>/Volumes/Samsung/Kokoro-TTS</code>).</p>
+      <pre><code>bash tools/kokoro/start.sh
+# Kokoro API docs: http://localhost:8880/docs</code></pre>
+      <h3>3. Test and generate previs voiceovers</h3>
+      <pre><code>bash tools/kokoro/test.sh
+node tools/kokoro/generate-previs.mjs</code></pre>
+      <h3>4. Stop Kokoro and Colima when done</h3>
+      <pre><code>bash tools/kokoro/stop.sh</code></pre>
+    </div>
+    <div id="panel-deepinfra" class="card" style="display:none">
+      <h3>1. Access and API key</h3>
+      <p class="stat">Create an API key at <a href="https://deepinfra.com/dash/api_keys" target="_blank" rel="noopener">deepinfra.com/dash/api_keys</a>. Keep it in your environment variable <code>DEEPINFRA_API_KEY</code> — never commit or write it to disk.</p>
+      <h3>2. Run the previs frame generator</h3>
+      <pre><code># Preview what would be generated and the cost cap ($2.00 max, ~$0.01/image)
+python3 skills/skool-intro-video/src/previs.py --dry-run
+
+# Generate pending frames with FLUX-1-schnell
+DEEPINFRA_API_KEY=your_key_here python3 skills/skool-intro-video/src/previs.py
+
+# Rebuild manifest.json only (no API calls)
+python3 skills/skool-intro-video/src/previs.py --manifest-only</code></pre>
+      <h3>3. Request code used in <code>skills/skool-intro-video/src/previs.py</code></h3>
+      <pre><code>body = json.dumps({
+  'prompt': f['prompt'],
+  'width': 1280,
+  'height': 720,
+  'num_inference_steps': 4,
+}).encode()
+req = urllib.request.Request(
+  'https://api.deepinfra.com/v1/inference/black-forest-labs/FLUX-1-schnell',
+  data=body,
+  headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'},
+  method='POST',
+)</code></pre>
     </div>
     <div id="panel-fly" class="card" style="display:none">
       <h3>1. Install and log in to the Fly.io CLI</h3>
@@ -78,6 +119,8 @@ curl -s https://skool-intro-video.fly.dev/healthz</code></pre>
           <tr><td>Reference frames</td><td>ffmpeg</td><td>Storyboard thumbnails and web copies</td><td><span class="pill green">$0</span></td></tr>
           <tr><td>Edit and render</td><td>Your video editor, 1920×1080 30 fps</td><td>Two cuts: Path A and Path B</td><td><span class="pill green">$0 to start</span></td></tr>
           <tr><td>Transcripts (optional)</td><td>Python 3.14, faster-whisper</td><td>Check your takes against the script</td><td><span class="pill green">$0</span></td></tr>
+          <tr><td>Previs voiceover (Kokoro)</td><td>Docker, Colima, Kokoro (port 8880)</td><td>Generates S1–S11 MP3 voiceovers for <code>/previs</code></td><td><span class="pill green">$0 (local)</span></td></tr>
+          <tr><td>Previs frames (DeepInfra)</td><td>Python 3, <code>DEEPINFRA_API_KEY</code></td><td>Generates FLUX-1-schnell mood boards in <code>previs.py</code></td><td><span class="pill gold">~$0.01 / image</span></td></tr>
           <tr><td>Hosting</td><td>Fly.io account and CLI</td><td>Public site and script versions</td><td><span class="pill gold">pay-as-you-go</span></td></tr>
           <tr><td>Community</td><td>Skool account</td><td>Where the video is posted</td><td><span class="pill green">$0</span></td></tr>
         </tbody>
@@ -87,6 +130,8 @@ curl -s https://skool-intro-video.fly.dev/healthz</code></pre>
     <h2>🔗 Related</h2>
     <div class="grid cols-3">
       <a class="card" href="/script" style="text-decoration:none;color:inherit">✍️ <b>Script workshop</b><p class="stat">Teleprompter for your takes.</p></a>
+      <a class="card" href="/previs" style="text-decoration:none;color:inherit">🎬 <b>Previs</b><p class="stat">Frames with Kokoro VO autoplay.</p></a>
+      <a class="card" href="/tools" style="text-decoration:none;color:inherit">🧰 <b>Tools</b><p class="stat">Kokoro &amp; Samsung drive setup.</p></a>
       <a class="card" href="/storyboard" style="text-decoration:none;color:inherit">🎞️ <b>Storyboard</b><p class="stat">Start board for the shoot.</p></a>
       <a class="card" href="/skills/skool-intro-video/SETUP.md" style="text-decoration:none;color:inherit">🧩 <b>SETUP.md</b><p class="stat">Full setup and deploy steps.</p></a>
     </div>
@@ -99,11 +144,15 @@ curl -s https://skool-intro-video.fly.dev/healthz</code></pre>
       'Install Node 20 or newer',
       'Install ffmpeg',
       'Run npm start and open localhost:8080',
+      'Install Colima and Docker CLI (for Kokoro TTS)',
+      'Start Kokoro container (bash tools/kokoro/start.sh) and test',
+      'Set DEEPINFRA_API_KEY and run previs.py --dry-run',
       'Set up camera, mic and a quiet room for your own takes',
       'Read the script on /script in teleprompter view once',
       'Install and log in to the Fly.io CLI',
       'Confirm the live site at skool-intro-video.fly.dev responds',
     ];
+    document.getElementById('totalCount').textContent = ITEMS.length;
     const KEY = 'dp-prereq-checks';
     const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
     const list = document.getElementById('checklist');
@@ -126,7 +175,7 @@ curl -s https://skool-intro-video.fly.dev/healthz</code></pre>
     };
     updateCount();
 
-    const tabs = { mac: 'panel-mac', linux: 'panel-linux', fly: 'panel-fly' };
+    const tabs = { mac: 'panel-mac', linux: 'panel-linux', kokoro: 'panel-kokoro', deepinfra: 'panel-deepinfra', fly: 'panel-fly' };
     function showTab(name) {
       for (const [k, id] of Object.entries(tabs)) {
         document.getElementById(id).style.display = k === name ? 'block' : 'none';
