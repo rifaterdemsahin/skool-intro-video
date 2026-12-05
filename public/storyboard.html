@@ -18,6 +18,19 @@
       <div class="stat" id="timeNote" style="margin-top:8px"></div>
     </div>
 
+    <h2>Feedback notes</h2>
+    <div class="card">
+      <p class="stat">Write notes on any scene card, or a general note below. Notes save in this browser. Then press <b>Copy all feedback</b> and paste it to Claude.</p>
+      <label class="stat" style="display:block;margin-top:8px"><b>General notes</b> (pacing, tone, mission, onsite line)</label>
+      <textarea id="generalNote" placeholder="e.g. Hook is too slow. Keep the Eventbrite line on screen longer."></textarea>
+      <div class="toolbar">
+        <button class="btn primary" id="copyFeedback">📋 Copy all feedback</button>
+        <button class="btn" id="clearNotes">Clear all notes</button>
+        <span class="status" id="noteStatus"></span>
+        <span class="stat" id="noteCount"></span>
+      </div>
+    </div>
+
     <h2>Start board</h2>
     <p class="stat">One card per scene. The picture is a reference frame from the walkthrough at the nearest moment, not a final shot. Amber cards still have placeholders.</p>
     <div class="grid cols-3" id="board"></div>
@@ -79,6 +92,55 @@
       return p.startsWith('Path ' + document.getElementById('cut').value);
     };
 
+    // ---- feedback notes (saved per browser) ----
+    const NOTE_KEY = 'dp-storyboard-notes-v1';
+    let notes = JSON.parse(localStorage.getItem(NOTE_KEY) || '{"general":"","scenes":{}}');
+    notes.scenes = notes.scenes || {};
+    notes.general = notes.general || '';
+    const saveNotes = () => {
+      localStorage.setItem(NOTE_KEY, JSON.stringify(notes));
+      const n = Object.values(notes.scenes).filter(v => v && v.trim()).length + (notes.general.trim() ? 1 : 0);
+      document.getElementById('noteCount').textContent = n + ' note(s) saved';
+    };
+    const noteStatus = (msg, cls = '') => { const el = document.getElementById('noteStatus'); el.textContent = msg; el.className = 'status ' + cls; };
+
+    document.getElementById('generalNote').value = notes.general;
+    document.getElementById('generalNote').addEventListener('input', (e) => { notes.general = e.target.value; saveNotes(); });
+    document.getElementById('board').addEventListener('input', (e) => {
+      const id = e.target.dataset.note;
+      if (!id) return;
+      notes.scenes[id] = e.target.value;
+      saveNotes();
+    });
+    document.getElementById('clearNotes').onclick = () => {
+      if (!confirm('Clear all feedback notes in this browser?')) return;
+      notes = { general: '', scenes: {} };
+      document.getElementById('generalNote').value = '';
+      saveNotes();
+      drawCut();
+      noteStatus('Cleared.', 'ok');
+    };
+    document.getElementById('copyFeedback').onclick = async () => {
+      const cut = document.getElementById('cut').selectedOptions[0].textContent;
+      const label = window.__label || 'current script';
+      const lines = [`# Storyboard feedback`, `Script: ${label}`, `Cut: ${cut}`, ''];
+      if (notes.general.trim()) lines.push('## General', notes.general.trim(), '');
+      const scenes = allScenes.filter(cutOf);
+      const withNotes = scenes.filter(s => (notes.scenes[s.id] || '').trim());
+      if (withNotes.length) {
+        lines.push('## Scenes');
+        for (const s of withNotes) lines.push(`- **${s.id} ${s.name}** (${s.time}, ${s.path}): ${notes.scenes[s.id].trim()}`);
+      }
+      if (!notes.general.trim() && !withNotes.length) { noteStatus('No notes to copy yet.', 'err'); return; }
+      try {
+        await navigator.clipboard.writeText(lines.join('\n'));
+        noteStatus('Copied. Paste it to Claude.', 'ok');
+      } catch {
+        noteStatus('Clipboard blocked by the browser.', 'err');
+      }
+    };
+    saveNotes();
+
     function drawCut() {
       const scenes = allScenes.filter(cutOf);
       const total = scenes.reduce((n, s) => n + (toSec(s.time) || 5), 0);
@@ -104,6 +166,8 @@
           <div class="stat" style="font-size:13px">ON-SCREEN: ${esc(s.onscreen)}</div>
           <div class="stat" style="font-size:13px;margin-top:4px">SHOT: ${esc(s.visual)}</div>
           ${hasPlaceholder ? '<div class="flag" style="margin-top:6px;font-size:13px">⚠ has placeholder to resolve</div>' : ''}
+          <label class="stat" style="display:block;margin-top:10px"><b>Note</b></label>
+          <textarea data-note="${esc(s.id)}" placeholder="Feedback on ${esc(s.id)}…" style="min-height:56px">${esc(notes[s.id] || '')}</textarea>
         </div>`;
       }).join('');
       document.getElementById('rows').innerHTML = scenes.map((s, i) => `
