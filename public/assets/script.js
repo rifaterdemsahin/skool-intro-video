@@ -85,6 +85,67 @@
       `<option value="${esc(v.id)}" ${v.id === ours.selectedId ? 'selected' : ''}>${esc(v.label)} · ${new Date(v.createdAt).toLocaleDateString()}</option>`).join('');
   }
 
+  // ---------- sanity checks (run on the editor's current scenes) ----------
+  const CLAIM_RE = /six-figure|guarantee|guaranteed|100%|usual price|only \d+ (spots|seats)|limited (time|spots|seats)|promoted directly|\$\s?\d|£\s?\d/i;
+  function runSanity() {
+    const out = []; // [level, text]: ok | warn | fail
+    const all = scenes.map(s => `${s.vo} ${s.onscreen} ${s.visual} ${s.path} ${s.name}`).join(' ').toLowerCase();
+    const words = scenes.reduce((n, s) => n + wordCount(s.vo), 0);
+    const secs = Math.round((words / WPM) * 60);
+    if (!scenes.length) { out.push(['fail', 'No scenes in the editor']); }
+    // length
+    if (secs >= 60 && secs <= 120) out.push(['ok', `Runtime ${secs}s (${words} words) is inside the 60–120 s target`]);
+    else out.push(['warn', `Runtime ${secs}s (${words} words). Target is 60–120 s. Trim about ${Math.max(0, Math.round(words - 270))} words to reach 120 s.`]);
+    // per scene
+    const ids = scenes.map(s => s.id);
+    const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
+    if (dup.length) out.push(['fail', `Duplicate scene ids: ${[...new Set(dup)].join(', ')}`]);
+    for (const s of scenes) {
+      const w = wordCount(s.vo);
+      if (!w) out.push(['fail', `${s.id} has no voiceover`]);
+      else if (w > 60) out.push(['warn', `${s.id} ${s.name}: ${w} words (~${Math.round(w / WPM * 60)} s). Split or trim.`]);
+      if (!s.visual) out.push(['warn', `${s.id} has no visual/shot`]);
+      if (!s.onscreen) out.push(['warn', `${s.id} has no on-screen text`]);
+    }
+    // placeholders
+    const ph = scenes.filter(s => /\[[^\]]*\]/.test(`${s.vo} ${s.onscreen} ${s.visual}`));
+    if (ph.length) out.push(['warn', `Placeholders still open: ${ph.map(s => s.id).join(', ')}`]);
+    else out.push(['ok', 'No bracketed placeholders left']);
+    // unsourced claims
+    const claims = scenes.filter(s => CLAIM_RE.test(`${s.vo} ${s.onscreen}`));
+    if (claims.length) out.push(['warn', `Claim needs a source or removal (rate, guarantee, urgency or outcome): ${claims.map(s => s.id).join(', ')}`]);
+    else out.push(['ok', 'No unsourced claims, rates or urgency in the text']);
+    // must-have content
+    const musts = [
+      ['Cambridge onsite', 'cambridge'], ['Eventbrite', 'eventbrite'], ['Sunday live', 'sunday'],
+      ['free courses', 'free'], ['roadmap', 'roadmap'], ['mission', 'mission'], ['Skool link or community URL', 'skool'],
+      ['Path A', 'path a'], ['Path B', 'path b'],
+    ];
+    for (const [label, key] of musts) {
+      out.push(all.includes(key) ? ['ok', `Mentions ${label}`] : ['warn', `Missing: ${label}`]);
+    }
+    // competitor gap checklist
+    const hasProof = scenes.some(s => /proof|member|real member/i.test(`${s.name} ${s.path}`));
+    out.push(hasProof ? ['ok', 'Competitor gap: a real member proof scene exists'] : ['warn', 'Competitor gap: no real member proof scene']);
+    const last = scenes[scenes.length - 1];
+    const hasCta = last && /join|link|skool\.com/i.test(`${last.vo} ${last.onscreen}`);
+    out.push(hasCta ? ['ok', 'Competitor gap: last scene has a clear join call to action'] : ['warn', 'Competitor gap: last scene has no clear join call to action']);
+    const hasGuarantee = /guarantee/i.test(all);
+    out.push(hasGuarantee ? ['warn', 'Guarantee mentioned: confirm it is real and sourced'] : ['ok', 'No guarantee claimed (add one only if Rifat offers it)']);
+    const hasValueStack = scenes.some(s => /(roadmap.*free|free.*roadmap|sunday.*free|free.*sunday)/i.test(`${s.vo} ${s.onscreen}`));
+    out.push(hasValueStack ? ['ok', 'Competitor gap: value is listed together (roadmap, free, Sunday)'] : ['warn', 'Competitor gap: no single “what you get” moment (roadmap, free, Sunday together)']);
+    return out;
+  }
+  function renderSanity() {
+    const icon = { ok: '✓', warn: '⚠', fail: '✗' };
+    const color = { ok: 'var(--ok)', warn: 'var(--brand)', fail: 'var(--bad)' };
+    const res = runSanity();
+    const count = (l) => res.filter(r => r[0] === l).length;
+    $('sanityList').innerHTML =
+      `<div class="stat" style="margin-bottom:8px">✓ ${count('ok')} · ⚠ ${count('warn')} · ✗ ${count('fail')}</div>` +
+      res.map(([l, t]) => `<div style="padding:3px 0"><span style="color:${color[l]};font-weight:800">${icon[l]}</span> ${esc(t)}</div>`).join('');
+  }
+
   function stats() {
     const words = scenes.reduce((n, s) => n + wordCount(s.vo), 0);
     $('sceneCount').textContent = scenes.length;
@@ -92,6 +153,7 @@
     $('runtime').textContent = `${Math.round((words / WPM) * 60)}s`;
     const ph = scenes.filter(s => /\[[^\]]*\]/.test((s.vo || '') + ' ' + (s.onscreen || ''))).length;
     $('flags').textContent = ph ? `⚠ ${ph} scene(s) still have [placeholders]` : '';
+    renderSanity();
   }
 
   function render() {
@@ -290,6 +352,11 @@
     if (e.key === 'ArrowLeft') showTeleprompter(tpIndex - 1);
     if (e.key === 'Escape') $('tp').style.display = 'none';
   });
+
+  fetch('/docs/reviews/script-review-v3.md')
+    .then(r => r.ok ? r.text() : Promise.reject(r.status))
+    .then(md => { $('review').innerHTML = window.marked ? marked.parse(md) : '<pre>' + esc(md) + '</pre>'; })
+    .catch(() => { $('review').innerHTML = '<p class="stat flag">Could not load the review.</p>'; });
 
   Promise.all([loadOurs(false), loadComp()])
     .then(() => setStatus(`Loaded ${ours.versions.length} version(s) of ours and ${comp.versions.length} of the competitor reference.`, 'ok'))

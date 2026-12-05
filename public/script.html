@@ -41,6 +41,7 @@
     <div class="split">
       <section>
         <h2 style="margin-top:0">Ours · editable</h2>
+        <div class="card" id="sanity" style="margin-bottom:14px"><b>🔍 Sanity check</b> <span class="stat">runs on the script in the editor</span><div id="sanityList" style="margin-top:8px"></div></div>
         <div id="scenes"></div>
 
         <div class="card" style="margin-top:18px">
@@ -75,6 +76,9 @@
           <div class="stat" id="compFormat" style="margin-top:4px"></div>
         </div>
         <div id="compScenes"></div>
+
+        <h2>🧠 AI review and ideas</h2>
+        <div class="card md" id="review"><p class="stat">Loading review…</p></div>
       </aside>
     </div>
   </main>
@@ -93,6 +97,7 @@
   </div>
 
   <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
   <script src="/assets/script.js?v={{APP_VERSION}}"></script>
 </body>
 </html>

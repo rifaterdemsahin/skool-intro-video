@@ -2,6 +2,12 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.7.0 · Sanity check and AI review
+
+- **Sanity check** on the script page: runtime against the 60–120 s target, long scenes, missing fields, duplicate ids, open placeholders, unsourced rates/claims, must-have mentions, and the competitor gap checklist. It runs live on the editor.
+- **AI review and ideas** on the script page, from `docs/reviews/script-review-v3.md`: the numbers, the quality review, the competitor comparison, and the decisions needed from you.
+- **Finding:** v3 is about 435 words, about 174 s at 150 wpm. The earlier “about 100 s” was wrong. Target 100–120 s.
+
 ## 3.6.1 · Visual/shot changes in versions
 
 - **Save records changes:** saving a version lists every field changed against the selected version, including the new visual/shot text, in the version notes.
