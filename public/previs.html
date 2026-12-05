@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="app-version" content="{{APP_VERSION}}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Previs · Delivery Pilot intro video</title>
+  <link rel="stylesheet" href="/assets/site.css?v={{APP_VERSION}}">
+  <style>
+    .frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #070b16; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .zone { position: absolute; }
+    .stage { left: 0; right: 0; top: 0; height: 14%; display: flex; align-items: center; gap: 12px; padding: 0 3%; background: #101a33; border-bottom: 1px solid var(--line); }
+    .stage .tag { font-weight: 800; color: #111; background: var(--brand); border-radius: 999px; padding: 2px 10px; font-size: clamp(10px, 1.1vw, 16px); }
+    .stage .name { font-weight: 700; color: var(--muted); font-size: clamp(10px, 1.2vw, 17px); }
+    .title { left: 3%; top: 21%; width: 83%; height: 13%; display: flex; align-items: center; }
+    .title h3 { margin: 0; font-size: clamp(16px, 3vw, 44px); line-height: 1.15; }
+    .visual { left: 28%; top: 37%; width: 67%; height: 52%; border-radius: 12px; overflow: hidden; background: #0d1426; border: 1px dashed #2a3a62; display: flex; align-items: center; justify-content: center; }
+    .visual img { width: 100%; height: 100%; object-fit: cover; }
+    .visual .ph { color: var(--muted); padding: 3%; text-align: center; font-size: clamp(10px, 1.3vw, 18px); }
+    .presenter { left: 2%; top: 43%; width: 23%; height: 54%; border-radius: 12px; overflow: hidden; border: 2px solid var(--brand); background: #0d1426; display: flex; align-items: center; justify-content: center; }
+    .presenter img { width: 100%; height: 100%; object-fit: cover; }
+    .presenter .ph { color: var(--muted); font-size: clamp(9px, 1vw, 14px); text-align: center; padding: 6px; }
+    .caption { left: 28%; top: 90%; width: 67%; height: 8%; display: flex; align-items: center; padding: 0 1%; gap: 12px; background: #0b1224; border-radius: 8px; }
+    .caption span { font-size: clamp(9px, 1.2vw, 16px); }
+    .chip { border: 1px solid var(--line); background: #131a30; color: var(--muted); border-radius: 10px; padding: 6px 10px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
+    .chip.on { background: var(--brand); color: #111; border-color: var(--brand); font-weight: 800; }
+    .strip { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0; }
+    .src { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  </style>
+</head>
+<body data-page="previs">
+  <div id="nav"></div>
+  <main>
+    <h1>🎬 Previs</h1>
+    <p class="lead">A frame for every scene, in the format layout, with its script line. Step through with the buttons or the arrow keys. Frames come from existing footage where it works, and are generated only for the rest.</p>
+
+    <div class="toolbar">
+      <button class="btn" id="first">⏮ First</button>
+      <button class="btn" id="prev">◀ Back</button>
+      <button class="btn primary" id="play">▶ Play</button>
+      <button class="btn" id="next">Forward ▶</button>
+      <button class="btn" id="last">Last ⏭</button>
+      <span class="stat" id="counter"></span>
+      <span class="stat" id="clock"></span>
+    </div>
+    <div class="strip" id="strip"></div>
+
+    <div class="frame" id="frame">
+      <div class="stage zone"><span class="tag" id="stageTag">S1</span><span class="name" id="stageName"></span></div>
+      <div class="title zone"><h3 id="titleText"></h3></div>
+      <div class="visual zone" id="visual"></div>
+      <div class="caption zone"><span id="captionText"></span></div>
+      <div class="presenter zone" id="presenter"><div class="ph" id="presenterPh">Your photo<br>public/media/presenter.jpg</div></div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="toolbar">
+        <span class="src" id="srcBadge"></span>
+        <span class="stat" id="shotText"></span>
+      </div>
+      <p style="font-size:18px;line-height:1.5;margin:8px 0" id="voText"></p>
+      <div class="stat" id="promptText" style="font-size:13px"></div>
+    </div>
+
+    <h2>Keys</h2>
+    <p class="stat">← Back · → Forward · Space Play or pause · Home First · End Last</p>
+  </main>
+  <footer>Frames come from <code>public/previs/manifest.json</code>. Generate pending frames with <code>skills/skool-intro-video/src/previs.py</code>.</footer>
+
+  <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
+  <script>
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    let frames = [];
+    let i = 0;
+    let timer = null;
+    const SRC = { footage: ['Existing footage', 'var(--ok)'], generated: ['Generated', 'var(--accent)'], pending: ['Pending: not generated yet', 'var(--brand)'], presenter: ['Your footage needed', 'var(--bad)'], placeholder: ['Placeholder', 'var(--muted)'] };
+
+    // seconds from a "m:ss-m:ss" label
+    function dur(t) {
+      const [a, b] = String(t).split('-');
+      const p = (x) => { const [m, s] = (x || '0:0').split(':').map(Number); return m * 60 + s; };
+      return Math.max(3, p(b) - p(a));
+    }
+    function clock(n) { return `${Math.floor(n / 60)}:${String(Math.round(n % 60)).padStart(2, '0')}`; }
+    function elapsedAt(k) { return frames.slice(0, k).reduce((n, f) => n + dur(f.time), 0); }
+
+    function show(k) {
+      if (!frames.length) return;
+      i = Math.max(0, Math.min(frames.length - 1, k));
+      const f = frames[i];
+      document.getElementById('stageTag').textContent = f.id;
+      document.getElementById('stageName').textContent = f.stage.replace(/^S\d+ · /, '');
+      document.getElementById('titleText').textContent = f.title || f.name;
+      document.getElementById('captionText').textContent = f.path || '';
+      const v = document.getElementById('visual');
+      v.innerHTML = f.image
+        ? `<img src="/previs/${esc(f.image)}?v={{APP_VERSION}}" alt="${esc(f.id)} frame">`
+        : `<div class="ph">${esc(f.visual || 'No visual yet')}<br><br><b>${f.source === 'presenter' ? 'Record this on your camera' : 'Not generated yet'}</b></div>`;
+      const p = document.getElementById('presenter');
+      p.style.display = /end card/i.test(f.framing || '') ? 'none' : 'flex';
+      const [label, color] = SRC[f.source] || SRC.placeholder;
+      const b = document.getElementById('srcBadge');
+      b.textContent = label; b.style.background = color; b.style.color = '#111';
+      document.getElementById('shotText').textContent = `${f.id} · ${f.time} · ${f.name} · ${f.framing || ''}`;
+      document.getElementById('voText').textContent = f.vo;
+      document.getElementById('promptText').textContent = f.prompt ? `Prompt: ${f.prompt}` : '';
+      document.getElementById('counter').textContent = `Frame ${i + 1} / ${frames.length}`;
+      document.getElementById('clock').textContent = `At ${clock(elapsedAt(i))} of ${clock(elapsedAt(frames.length))}`;
+      document.querySelectorAll('#strip .chip').forEach((c, k) => c.classList.toggle('on', k === i));
+      document.querySelector('#strip .chip.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+
+    function stop() { clearTimeout(timer); timer = null; document.getElementById('play').textContent = '▶ Play'; }
+    function play() {
+      document.getElementById('play').textContent = '⏸ Pause';
+      const tick = () => {
+        if (i >= frames.length - 1) { stop(); return; }
+        show(i + 1);
+        timer = setTimeout(tick, dur(frames[i].time) * 1000);
+      };
+      timer = setTimeout(tick, dur(frames[i].time) * 1000);
+    }
+    document.getElementById('play').onclick = () => (timer ? stop() : play());
+    document.getElementById('prev').onclick = () => { stop(); show(i - 1); };
+    document.getElementById('next').onclick = () => { stop(); show(i + 1); };
+    document.getElementById('first').onclick = () => { stop(); show(0); };
+    document.getElementById('last').onclick = () => { stop(); show(frames.length - 1); };
+    document.addEventListener('keydown', (e) => {
+      if (e.target.closest('input, textarea, select')) return;
+      if (e.key === 'ArrowLeft') { stop(); show(i - 1); }
+      if (e.key === 'ArrowRight') { stop(); show(i + 1); }
+      if (e.key === 'Home') { stop(); show(0); }
+      if (e.key === 'End') { stop(); show(frames.length - 1); }
+      if (e.key === ' ') { e.preventDefault(); document.getElementById('play').click(); }
+    });
+
+    fetch('/previs/manifest.json')
+      .then(r => r.json())
+      .then(m => {
+        frames = m.frames;
+        document.getElementById('strip').innerHTML = frames.map((f, k) => `<button class="chip" data-k="${k}">${esc(f.id)} ${esc(f.name)}</button>`).join('');
+        document.getElementById('strip').addEventListener('click', (e) => {
+          const k = e.target.dataset.k;
+          if (k !== undefined) { stop(); show(Number(k)); }
+        });
+        show(0);
+      })
+      .catch(err => { document.getElementById('voText').textContent = 'Could not load previs: ' + err.message; });
+  </script>
+</body>
+</html>

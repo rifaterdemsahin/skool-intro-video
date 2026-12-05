@@ -2,6 +2,12 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.13.0 · Previs player and frame plan
+
+- **Previs page** (menu: 🎬 Previs): one frame per scene in the format layout, with its script line, back and forward buttons, play, keyboard keys, and a scene strip.
+- **Footage first:** S8, S10 and S11 use existing footage frames from video.mp4. The Monday VIP frame is left out because it conflicts with the Wednesday onsite schedule. The v7 and CTA samples are not used: they have the old deliverypilot.net link and an unconfirmed presenter.
+- **Generation:** `skills/skool-intro-video/src/previs.py` generates the six scenes that have no usable footage (S1, S3, S4, S5, S6, S9). It reads `DEEPINFRA_API_KEY` from the environment, with a $2 cap and a 20-image limit. Nothing is generated until a key is provided.
+
 ## 3.12.1 · 7-minute target and claims
 
 - **Target:** the video is 7 minutes. Sanity check now targets 6.5–7.5 min (390–450 s).
