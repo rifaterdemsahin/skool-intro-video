@@ -40,6 +40,7 @@
       <button class="btn primary" id="play">▶ Play</button>
       <button class="btn" id="next">Forward ▶</button>
       <button class="btn" id="last">Last ⏭</button>
+      <button class="btn" id="full">⛶ Full screen</button>
       <span class="stat" id="counter"></span>
       <span class="stat" id="clock"></span>
     </div>
@@ -66,6 +67,30 @@
       <p style="font-size:18px;line-height:1.5;margin:8px 0" id="voText"></p>
       <div class="stat" id="promptText" style="font-size:13px"></div>
     </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin-top:0">🎵 Music for this scene</h3>
+      <p class="stat" id="musicMood"></p>
+      <audio id="musicAudio" controls preload="none" style="width:100%;margin:8px 0"></audio>
+      <p class="stat" id="musicHelp"></p>
+      <p class="stat">Find a free track, then save it as <code id="musicPath"></code> in <code>public/previs/music/</code>. Check the licence and any credit line before you use it. Free sources:
+        <a href="https://pixabay.com/music/" target="_blank" rel="noopener">Pixabay Music</a> ·
+        <a href="https://www.youtube.com/audiolibrary" target="_blank" rel="noopener">YouTube Audio Library</a> ·
+        <a href="https://freemusicarchive.org/" target="_blank" rel="noopener">Free Music Archive</a>
+      </p>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin-top:0">📝 Feedback on this scene</h3>
+      <textarea id="sceneNote" rows="3" style="width:100%" placeholder="What should change in this frame, its feeling, or its sound?"></textarea>
+      <div class="toolbar" style="margin-top:8px">
+        <button class="btn primary" id="copyAll">📋 Copy all feedback</button>
+        <span class="status" id="fbStatus"></span>
+      </div>
+    </div>
+
+    <h2>General feedback</h2>
+    <textarea id="generalNote" rows="3" style="width:100%" placeholder="Overall feeling, pacing, music direction, anything else"></textarea>
 
     <h2>How to read a frame</h2>
     <div class="card"><p class="stat">Each frame is a mood board, not a final shot. It shows the feeling the viewer should leave with, the audio and motion that carry it, and the script line. Change any of those in <code>skills/skool-intro-video/src/previs.py</code>, then regenerate.</p></div>
@@ -115,6 +140,16 @@
       document.getElementById('audioText').textContent = f.audio || '';
       document.getElementById('motionText').textContent = f.motion || '';
       document.getElementById('promptText').textContent = f.prompt ? `Prompt: ${f.prompt}` : '';
+      document.getElementById('sceneNote').value = notes.scenes[f.id] || '';
+      const mood = (f.audio || '').split(',')[0].trim();
+      const q = encodeURIComponent(mood || 'calm');
+      document.getElementById('musicMood').innerHTML = `Mood: <b>${esc(f.feel || '')}</b> · Sound: ${esc(f.audio || '')}. Search: <a href="https://pixabay.com/music/search/${q}/" target="_blank" rel="noopener">Pixabay</a> · <a href="https://freemusicarchive.org/search?quicksearch=${q}" target="_blank" rel="noopener">Free Music Archive</a>`;
+      const audio = document.getElementById('musicAudio');
+      const path = `/previs/music/${f.id}.mp3`;
+      document.getElementById('musicPath').textContent = `${f.id}.mp3`;
+      audio.src = `${path}?v={{APP_VERSION}}`;
+      document.getElementById('musicHelp').textContent = '';
+      audio.onerror = () => { document.getElementById('musicHelp').textContent = `No track yet. Save one as ${f.id}.mp3 in public/previs/music/.`; };
       document.getElementById('counter').textContent = `Frame ${i + 1} / ${frames.length}`;
       document.getElementById('clock').textContent = `At ${clock(elapsedAt(i))} of ${clock(elapsedAt(frames.length))}`;
       document.querySelectorAll('#strip .chip').forEach((c, k) => c.classList.toggle('on', k === i));
@@ -144,6 +179,36 @@
       if (e.key === 'End') { stop(); show(frames.length - 1); }
       if (e.key === ' ') { e.preventDefault(); document.getElementById('play').click(); }
     });
+
+    // ----- feedback notes (local, copied as one block) -----
+    const NOTE_KEY = 'dp-previs-notes-v1';
+    const notes = JSON.parse(localStorage.getItem(NOTE_KEY) || '{"general":"","scenes":{}}');
+    notes.scenes = notes.scenes || {};
+    notes.general = notes.general || '';
+    const saveNotes = () => localStorage.setItem(NOTE_KEY, JSON.stringify(notes));
+    document.getElementById('sceneNote').addEventListener('input', (e) => {
+      if (!frames[i]) return;
+      notes.scenes[frames[i].id] = e.target.value;
+      saveNotes();
+    });
+    document.getElementById('generalNote').value = notes.general;
+    document.getElementById('generalNote').addEventListener('input', (e) => { notes.general = e.target.value; saveNotes(); });
+    document.getElementById('copyAll').onclick = async () => {
+      const lines = ['# Previs feedback', `Frames: ${frames.length}`, ''];
+      for (const f of frames) {
+        const t = (notes.scenes[f.id] || '').trim();
+        if (t) lines.push(`## ${f.id} · ${f.time} · ${f.name}`, `Feeling: ${f.feel || ''}`, `Audio: ${f.audio || ''}`, `Feedback: ${t}`, '');
+      }
+      if (notes.general.trim()) lines.push('## General', notes.general.trim(), '');
+      const st = document.getElementById('fbStatus');
+      if (lines.length <= 4) { st.textContent = 'No feedback written yet.'; return; }
+      try { await navigator.clipboard.writeText(lines.join('\n')); st.textContent = 'Copied all feedback.'; }
+      catch { st.textContent = 'Clipboard blocked by the browser.'; }
+    };
+    document.getElementById('full').onclick = () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.getElementById('frame').requestFullscreen?.();
+    };
 
     fetch('/previs/manifest.json')
       .then(r => r.json())

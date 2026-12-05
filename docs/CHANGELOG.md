@@ -2,6 +2,12 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.16.0 · Previs feedback, full screen and music slots
+
+- **Feedback per scene** with a notes box, saved in the browser. **Copy all feedback** copies every scene note and the general note as one block.
+- **Full screen** button shows the mood frame on its own. Arrow keys still work.
+- **Music per scene:** each frame shows its mood and sound direction, search links to free libraries (Pixabay, Free Music Archive), and a player for `public/previs/music/<id>.mp3`. No music is bundled: add a track you have checked for licence and credit.
+
 ## 3.15.1 · Sample presenter picture on previs
 
 - **Previs page** presenter column now shows `public/assets/presenter-1.png` on every frame except the end card. It is a sample image, not a confirmed photo of you. Replace the file with your own photo when you have one.
