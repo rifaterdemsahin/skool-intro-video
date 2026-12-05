@@ -2,6 +2,10 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.15.1 · Sample presenter picture on previs
+
+- **Previs page** presenter column now shows `public/assets/presenter-1.png` on every frame except the end card. It is a sample image, not a confirmed photo of you. Replace the file with your own photo when you have one.
+
 ## 3.15.0 · Screenplay download
 
 - **Download screenplay** button on the script page. It saves a plain-text `.txt` in screenplay layout: title block, a heading for each scene with its id and timing, action lines (visual, framing, on-screen text), character cues with dialogue, and your review notes in brackets.
