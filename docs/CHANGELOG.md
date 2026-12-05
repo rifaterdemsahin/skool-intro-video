@@ -2,6 +2,10 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.5.1 · Fix stale script page
+
+- **Script page:** static files now revalidate on every load (`no-cache`), so a browser no longer runs an old `script.js` after a deploy. This fixes `Cannot read properties of null (reading 'value')`.
+
 ## 3.5.0 · OKRs updated from script content
 
 - **OKR menu:** OKRs is now the first menu item.

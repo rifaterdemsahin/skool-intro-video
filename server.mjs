@@ -108,7 +108,7 @@ async function serveFile(res, baseDir, relPath) {
   }
   if (!info.isFile()) return false;
   const type = MIME[extname(target).toLowerCase()] || 'application/octet-stream';
-  res.writeHead(200, { 'content-type': type, 'cache-control': 'public, max-age=300' });
+  res.writeHead(200, { 'content-type': type, 'cache-control': 'no-cache' });
   res.end(await readFile(target));
   return true;
 }
