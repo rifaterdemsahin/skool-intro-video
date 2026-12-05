@@ -194,6 +194,9 @@ const server = createServer(async (req, res) => {
       return send(res, 404, 'not found', 'text/plain');
     }
 
+    if (path === '/player' || path === '/player/') {
+      return (await serveFile(res, PUBLIC, 'video/player.html')) || send(res, 404, 'not found', 'text/plain');
+    }
     const clean = path.replace(/^\/+/, '').replace(/\/+$/, '');
     if (CLEAN_PAGES.has(clean)) {
       return (await serveFile(res, PUBLIC, `${clean}.html`)) || send(res, 404, 'not found', 'text/plain');

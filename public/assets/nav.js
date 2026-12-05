@@ -8,6 +8,7 @@
     { href: '/storyboard', label: '🎞️ Storyboard', key: 'storyboard' },
     { href: '/format', label: '🖼️ Format', key: 'format' },
     { href: '/previs', label: '🎬 Previs', key: 'previs' },
+    { href: '/player', label: '▶️ Player', key: 'player' },
     { href: '/workflow', label: '🔄 Workflow', key: 'workflow' },
     { href: '/sanity', label: '🩺 Sanity', key: 'sanity' },
     { href: '/videos', label: '🎬 Videos', key: 'videos' },

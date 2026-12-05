@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Delivery Pilot · Skool Intro Video</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #0b1020;
+        --panel: #101a33;
+        --line: #22304f;
+        --ink: #e7ecf7;
+        --muted: #9aa6c4;
+        --brand: #f59e0b;
+        --accent: #38bdf8;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: radial-gradient(circle at 70% 25%, #131f3d 0%, #0b1020 75%);
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+      .scene-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        padding: 54px 96px;
+      }
+      .stage-bar {
+        position: absolute;
+        left: 96px;
+        right: 96px;
+        top: 54px;
+        height: 76px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 0 28px;
+        background: rgba(16, 26, 51, 0.92);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+      }
+      .tag {
+        background: var(--brand);
+        color: #111;
+        font-weight: 800;
+        font-size: 24px;
+        padding: 6px 18px;
+        border-radius: 999px;
+      }
+      .stage-name {
+        font-weight: 700;
+        font-size: 28px;
+        color: var(--ink);
+      }
+      .path-pill {
+        margin-left: auto;
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--accent);
+        background: rgba(56, 189, 248, 0.12);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        padding: 6px 16px;
+        border-radius: 999px;
+      }
+      .headline {
+        position: absolute;
+        left: 96px;
+        right: 96px;
+        top: 152px;
+        height: 120px;
+        display: flex;
+        align-items: center;
+      }
+      .headline h2 {
+        font-size: 46px;
+        line-height: 1.18;
+        font-weight: 800;
+        color: #ffffff;
+        letter-spacing: -0.02em;
+      }
+      .visual-box {
+        position: absolute;
+        left: 520px;
+        top: 288px;
+        width: 1304px;
+        height: 536px;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 2px solid var(--line);
+        background: #070b16;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      }
+      .visual-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .presenter {
+        position: absolute;
+        left: 96px;
+        top: 324px;
+        width: 384px;
+        height: 500px;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 3px solid var(--brand);
+        background: #0d1426;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      }
+      .presenter img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .caption-bar {
+        position: absolute;
+        left: 96px;
+        right: 96px;
+        bottom: 48px;
+        min-height: 112px;
+        background: rgba(11, 18, 36, 0.94);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 16px 26px;
+        display: flex;
+        align-items: center;
+      }
+      .caption-bar p {
+        font-size: 20px;
+        line-height: 1.32;
+        color: var(--ink);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="240.43"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <section id="s1" class="scene clip" data-start="0" data-duration="10.08" data-track-index="0" style="z-index:10">
+        <div class="scene-inner">
+          <div class="stage-bar">
+            <span class="tag">S1</span>
+            <span class="stage-name">Hook</span>
+            <span class="path-pill">Core</span>
+          </div>
+          <div class="headline"><h2>Delivery Pilot Skool · Build AI skills or automate your business</h2></div>
+          <div class="visual-box">
+            <img class="visual-img" src="assets/images/S1.png" alt="S1" />
+          </div>
+          <div class="presenter"><img src="assets/images/presenter-1.png" alt="Presenter" /></div>
+          <div class="caption-bar"><p>Stop scrolling. If you want to build real AI skills, land enterprise work, or automate your business without the hype—welcome to the Delivery Pilot Skool community.</p></div>
+        </div>
+      </section>
+      <section id="s2" class="scene clip" data-start="10.08" data-duration="44.06" data-track-index="0" style="z-index:11">
+        <div class="scene-inner">
+          <div class="stage-bar">
+            <span class="tag">S2</span>
+            <span class="stage-name">Who</span>
+            <span class="path-pill">Core</span>
+          </div>
+          <div class="headline"><h2>Rifat Erdem Sahin · Founder, Delivery Pilot</h2></div>
+          <div class="visual-box">
+            <img class="visual-img" src="assets/images/S2.png" alt="S2" />
+          </div>
+          <div class="presenter"><img src="assets/images/presenter-1.png" alt="Presenter" /></div>
+          <div class="caption-bar"><p>Hi, I&#39;m Rifat Erdem Sahin, from Cambridge, UK. Delivery Pilot is a friendly community where we build AI systems, fix them, and make them simple enough for you to adapt. We gather real-life feedback from our members and mix it with the online audience. I&#39;ve worked at Microsoft, IBM, Accenture, Capgemini and Goldman Sachs, and I have over 600 repos on GitHub. I love the creative process, and I love sharing it. I know newcomers can find the new economy hard to get into, and I want to help. This is not a hard-sell community. Our goal is to make it easier for you to help yourself and grow through self-learning. We also connect you with partners in the community who can help with your roadmap.</p></div>
+        </div>
+      </section>
+      <section id="s3" class="scene clip" data-start="54.14" data-duration="22.03" data-track-index="0" style="z-index:12">
+        <div class="scene-inner">
+          <div class="stage-bar">
+            <span class="tag">S3</span>
+            <span class="stage-name">Mission and vision</span>
+            <span class="path-pill">Core</span>
+          </div>
+          <div class="headline"><h2>MISSION · VISION · With AI: new jobs and new resources unlocked</h2></div>
+          <div class="visual-box">
+            <img class="visual-img" src="assets/images/S3.png" alt="S3" />
+          </div>
+          <div class="presenter"><img src="assets/images/presenter-1.png" alt="Presenter" /></div>
+          <div class="caption-bar"><p>We&#39;re not tied to one frontier lab. We show you different ways of working. We believe the future is bright, with more jobs rather than fewer. We expect humans to advance and reach abundance, while AI and robotics take on the admin. We become more creative and focus on delivering value. With AI, new jobs and new resources will unlock, and pilots will find these resources in places we don&#39;t know yet. I&#39;m passionate about self-learning, and I&#39;d love to help you get there. We share our work with each other, to keep each other motivated.</p></div>
+        </div>
+      </section>
+      <section id="s4" class="scene clip" data-start="76.17" data-duration="19.51" data-track-index="0" style="z-index:13">
+        <div class="scene-inner">
+          <div class="stage-bar">
+            <span class="tag">S4</span>
+            <span class="stage-name">Two paths</span>
+            <span class="path-pill">Core</span>
+          </div>
+          <div class="headline"><h2>TWO PATHS · One-person company or enterprise · Find your ikigai</h2></div>
+          <div class="visual-box">
+            <img class="visual-img" src="assets/images/S4.png" alt="S4" />
+          </div>
+          <div class="presenter"><img src="assets/images/presenter-1.png" alt="Presenter" /></div>
+          <div class="caption-bar"><p>Maybe you run a one-person company, or maybe you work for a large enterprise. Either way, welcome! This isn&#39;t only for people who want to run a business. It&#39;s about freedom, and about what&#39;s real for you. If running a business feels right, go for it. If it isn&#39;t for you, that&#39;s completely fine. Everyone has a different ikigai, and we&#39;ll help you find yours along the way.</p></div>
+        </div>
+      </section>
+      <section id="s5" class="scene clip" data-start="95.68" data-duration="26.78" data-track-index="0" style="z-index:14">
+        <div class="scene-inner">
+          <div class="stage-bar">
+            <span class="tag">S5</span>
+            <span class="stage-name">Path A: Delivery Pilot</span>
+            <span class="path-pill">Path A · Business owners</span>
+          </div>
+          <div class="headline"><h2>PATH A · Secure, adapt and train your bots</h2></div>
+          <div class="visual-box">
+            <img class="visual-img" src="assets/images/S5.png" alt="S5" />
+          </div>
+          <div class="presenter"><img src="assets/images/presenter-1.png" alt="Presenter" /></div>
+          <div class="caption-bar"><p>Delivery Pilot is not just for business owners—it&#39;s for anyone building with AI. The bots running your business or workflow need to be secured, adapted and trained over time, and we help with that. We share our wins and learn from each other. We&#39;ll help you set up bots to manage, market and sell the way you want, in a changing world. We won&#39;t hand you the secrets. We&#39;ll show you how to find them yourself. There&#39;s no single way to run a business here. You can start with the business agent courses.</p></div>
+        </div>
+      </section>
+      <section id="s6" class="scene clip" data-start="122.46" data-duration="31.92" data-track-index="0" style="z-index:15">
+        <div class="scene-inner">
+          <div class="stage-bar">
+            <span class="tag">S6</span>
+            <span class="stage-name">Path B: Forward Deployed Engineer</span>
+            <span class="path-pill">Path B · Forward Deployed Engineers</span>
+          </div>
+          <div class="headline"><h2>PATH B · Recruiter calls · 30k LinkedIn network · about 1% of contractors · 40+ contracts delivered</h2></div>
+          <div class="visual-box">
+            <img class="visual-img" src="assets/images/S6.png" alt="S6" />
+          </div>
+          <div class="presenter"><img src="assets/images/presenter-1.png" alt="Presenter" /></div>
+          <div class="caption-bar"><p>I&#39;ve ridden the tech waves before. My LinkedIn network is about 30,000 people, and I&#39;m one of about 1 percent of contractors worldwide who have delivered 40-plus contracts. That&#39;s why we help you get recruiter calls, and give you tools to win enterprise customers, like live overlay tools. I&#39;ve used AI agents to build this myself—humans and automations working together. And there isn&#39;t just one role to aim for. Many new roles are opening up, such as the forward deployed engineer. Focus on getting certifications, and we&#39;ll help you find your path.</p></div>
+        </div>
+      </section>
+      <section id="s7" class="scene clip" data-start="154.38" data-duration="18.91" data-track-index="0" style="z-index:16">
+        <div class="scene-inner">
+          <div class="stage-bar">
+            <span class="tag">S7</span>
+            <span class="stage-name">No hard sales</span>
+            <span class="path-pill">Core</span>
+          </div>
+          <div class="headline"><h2>No hard sales · No promises · A journey together</h2></div>
+          <div class="visual-box">
+            <img class="visual-img" src="assets/images/S7.png" alt="S7" />
+          </div>
+          <div class="presenter"><img src="assets/images/presenter-1.png" alt="Presenter" /></div>
+          <div class="caption-bar"><p>No hard sales, and no promises. This is a self-learning journey. I can&#39;t promise to build you a ten-thousand-dollar-a-month business, and I know this isn&#39;t for everyone. It&#39;s a journey, and I&#39;m looking for long-term friends to grow with. Here, we learn from each other, not compete with each other. Come and join us, and reach out to others on the same journey.</p></div>
+        </div>
+      </section>
+      <section id="s8" class="scene clip" data-start="173.29" data-duration="11.14" data-track-index="0" style="z-index:17">
+        <div class="scene-inner">
+          <div class="stage-bar">
+            <span class="tag">S8</span>
+            <span class="stage-name">Classroom</span>
+            <span class="path-pill">Core</span>
+          </div>
+          <div class="headline"><h2>CLASSROOM · No-code and coded basics · No single-vendor dependence</h2></div>
+          <div class="visual-box">
+            <img class="visual-img" src="assets/images/S8-classroom.jpg" alt="S8" />
+          </div>
+          <div class="presenter"><img src="assets/images/presenter-1.png" alt="Presenter" /></div>
+          <div class="caption-bar"><p>These are the building blocks for a future job or business. The more pilots there are, the less authoritarian the system becomes. We teach the basics, in no-code and coded versions, so you&#39;re ready to run your business and fix it when it needs fixing. You won&#39;t have to depend on one frontier vendor.</p></div>
+        </div>
+      </section>
+      <section id="s9" class="scene clip" data-start="184.43" data-duration="17.45" data-track-index="0" style="z-index:18">
+        <div class="scene-inner">
+          <div class="stage-bar">
+            <span class="tag">S9</span>
+            <span class="stage-name">Onsite and community</span>
+            <span class="path-pill">Core</span>
+          </div>
+          <div class="headline"><h2>ONSITE · Cambridge · London · Reading · Oxford · Eventbrite</h2></div>
+          <div class="visual-box">
+            <img class="visual-img" src="assets/images/S9.png" alt="S9" />
+          </div>
+          <div class="presenter"><img src="assets/images/presenter-1.png" alt="Presenter" /></div>
+          <div class="caption-bar"><p>Onsite, we meet weekly on Eventbrite, mostly on Wednesdays, in Cambridge, London, Reading and Oxford. Come along, meet people, and help each other on the journey. The community creates the content, and I kick things off with the projects I&#39;m working on right now, to light the fire. We record the onsite meetings and share them in the community.</p></div>
+        </div>
+      </section>
+      <section id="s10" class="scene clip" data-start="201.88" data-duration="15.53" data-track-index="0" style="z-index:19">
+        <div class="scene-inner">
+          <div class="stage-bar">
+            <span class="tag">S10</span>
+            <span class="stage-name">Roadmap, Sunday live and free courses</span>
+            <span class="path-pill">Core</span>
+          </div>
+          <div class="headline"><h2>Roadmap · Sunday live · Free courses for all students</h2></div>
+          <div class="visual-box">
+            <img class="visual-img" src="assets/images/S10-sunday.jpg" alt="S10" />
+          </div>
+          <div class="presenter"><img src="assets/images/presenter-1.png" alt="Presenter" /></div>
+          <div class="caption-bar"><p>Our focus is learning from each other. It&#39;s like a real-time strategy game, where you learn from others. You&#39;re not just playing the game, you&#39;re trading knowledge with others. I&#39;m not here to motivate you. You learn for yourself, from others. We record cohorts and share as openly as we can. We meet live every Sunday, and every student gets free courses. Start with the roadmap, then post your phase, and say hello.</p></div>
+        </div>
+      </section>
+      <section id="s11" class="scene clip" data-start="217.41" data-duration="23.02" data-track-index="0" style="z-index:20">
+        <div class="scene-inner">
+          <div class="stage-bar">
+            <span class="tag">S11</span>
+            <span class="stage-name">CTA</span>
+            <span class="path-pill">Core</span>
+          </div>
+          <div class="headline"><h2>Not get-rich-fast · Students always free · Sign up and request access</h2></div>
+          <div class="visual-box">
+            <img class="visual-img" src="assets/images/S11-app.jpg" alt="S11" />
+          </div>
+          
+          <div class="caption-bar"><p>We&#39;re not a ten-thousand-a-month company, and this isn&#39;t &#39;I did it, so you can do it&#39;. This isn&#39;t a get-rich-fast offer. We accept the reality of the change, and we understand we are all in this together. It&#39;s an evolving community, where we grow at the same pace and build the content together from your feedback. Students are always free. Sign up and request access. See you in the community. I hope to learn from you too. Bye for now!</p></div>
+        </div>
+      </section>
+      <audio id="aud-s1" class="clip" data-start="0" data-duration="9.48" data-track-index="1" data-volume="0.95" src="assets/audio/S1.mp3"></audio>
+      <audio id="aud-s2" class="clip" data-start="10.08" data-duration="43.46" data-track-index="1" data-volume="0.95" src="assets/audio/S2.mp3"></audio>
+      <audio id="aud-s3" class="clip" data-start="54.14" data-duration="21.43" data-track-index="1" data-volume="0.95" src="assets/audio/S3.mp3"></audio>
+      <audio id="aud-s4" class="clip" data-start="76.17" data-duration="18.91" data-track-index="1" data-volume="0.95" src="assets/audio/S4.mp3"></audio>
+      <audio id="aud-s5" class="clip" data-start="95.68" data-duration="26.18" data-track-index="1" data-volume="0.95" src="assets/audio/S5.mp3"></audio>
+      <audio id="aud-s6" class="clip" data-start="122.46" data-duration="31.32" data-track-index="1" data-volume="0.95" src="assets/audio/S6.mp3"></audio>
+      <audio id="aud-s7" class="clip" data-start="154.38" data-duration="18.31" data-track-index="1" data-volume="0.95" src="assets/audio/S7.mp3"></audio>
+      <audio id="aud-s8" class="clip" data-start="173.29" data-duration="10.54" data-track-index="1" data-volume="0.95" src="assets/audio/S8.mp3"></audio>
+      <audio id="aud-s9" class="clip" data-start="184.43" data-duration="16.85" data-track-index="1" data-volume="0.95" src="assets/audio/S9.mp3"></audio>
+      <audio id="aud-s10" class="clip" data-start="201.88" data-duration="14.93" data-track-index="1" data-volume="0.95" src="assets/audio/S10.mp3"></audio>
+      <audio id="aud-s11" class="clip" data-start="217.41" data-duration="22.42" data-track-index="1" data-volume="0.95" src="assets/audio/S11.mp3"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+        // S1: 0s -> 10.08s
+        tl.fromTo("#s1 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 0);
+        tl.fromTo("#s1 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 0.10);
+        tl.fromTo("#s1 .visual-img", { scale: 1.0 }, { scale: 1.06, duration: 10.08, ease: "none" }, 0);
+        tl.to("#s1 .scene-inner", { opacity: 0, duration: 0.35, ease: "power2.in" }, 9.73);
+
+        // S2: 10.08s -> 54.14s
+        tl.fromTo("#s2 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 10.08);
+        tl.fromTo("#s2 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 10.18);
+        tl.fromTo("#s2 .visual-img", { scale: 1.0 }, { scale: 1.06, duration: 44.06, ease: "none" }, 10.08);
+        tl.to("#s2 .scene-inner", { opacity: 0, duration: 0.35, ease: "power2.in" }, 53.79);
+
+        // S3: 54.14s -> 76.17s
+        tl.fromTo("#s3 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 54.14);
+        tl.fromTo("#s3 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 54.24);
+        tl.fromTo("#s3 .visual-img", { scale: 1.0 }, { scale: 1.06, duration: 22.03, ease: "none" }, 54.14);
+        tl.to("#s3 .scene-inner", { opacity: 0, duration: 0.35, ease: "power2.in" }, 75.82);
+
+        // S4: 76.17s -> 95.68s
+        tl.fromTo("#s4 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 76.17);
+        tl.fromTo("#s4 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 76.27);
+        tl.fromTo("#s4 .visual-img", { scale: 1.0 }, { scale: 1.06, duration: 19.51, ease: "none" }, 76.17);
+        tl.to("#s4 .scene-inner", { opacity: 0, duration: 0.35, ease: "power2.in" }, 95.33);
+
+        // S5: 95.68s -> 122.46s
+        tl.fromTo("#s5 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 95.68);
+        tl.fromTo("#s5 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 95.78);
+        tl.fromTo("#s5 .visual-img", { scale: 1.0 }, { scale: 1.06, duration: 26.78, ease: "none" }, 95.68);
+        tl.to("#s5 .scene-inner", { opacity: 0, duration: 0.35, ease: "power2.in" }, 122.11);
+
+        // S6: 122.46s -> 154.38s
+        tl.fromTo("#s6 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 122.46);
+        tl.fromTo("#s6 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 122.56);
+        tl.fromTo("#s6 .visual-img", { scale: 1.0 }, { scale: 1.06, duration: 31.92, ease: "none" }, 122.46);
+        tl.to("#s6 .scene-inner", { opacity: 0, duration: 0.35, ease: "power2.in" }, 154.03);
+
+        // S7: 154.38s -> 173.29s
+        tl.fromTo("#s7 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 154.38);
+        tl.fromTo("#s7 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 154.48);
+        tl.fromTo("#s7 .visual-img", { scale: 1.0 }, { scale: 1.06, duration: 18.91, ease: "none" }, 154.38);
+        tl.to("#s7 .scene-inner", { opacity: 0, duration: 0.35, ease: "power2.in" }, 172.94);
+
+        // S8: 173.29s -> 184.43s
+        tl.fromTo("#s8 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 173.29);
+        tl.fromTo("#s8 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 173.39);
+        tl.fromTo("#s8 .visual-img", { scale: 1.0 }, { scale: 1.06, duration: 11.14, ease: "none" }, 173.29);
+        tl.to("#s8 .scene-inner", { opacity: 0, duration: 0.35, ease: "power2.in" }, 184.08);
+
+        // S9: 184.43s -> 201.88s
+        tl.fromTo("#s9 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 184.43);
+        tl.fromTo("#s9 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 184.53);
+        tl.fromTo("#s9 .visual-img", { scale: 1.0 }, { scale: 1.06, duration: 17.45, ease: "none" }, 184.43);
+        tl.to("#s9 .scene-inner", { opacity: 0, duration: 0.35, ease: "power2.in" }, 201.53);
+
+        // S10: 201.88s -> 217.41s
+        tl.fromTo("#s10 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 201.88);
+        tl.fromTo("#s10 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 201.98);
+        tl.fromTo("#s10 .visual-img", { scale: 1.0 }, { scale: 1.06, duration: 15.53, ease: "none" }, 201.88);
+        tl.to("#s10 .scene-inner", { opacity: 0, duration: 0.35, ease: "power2.in" }, 217.06);
+
+        // S11: 217.41s -> 240.43s
+        tl.fromTo("#s11 .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 217.41);
+        tl.fromTo("#s11 .headline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 217.51);
+        tl.fromTo("#s11 .visual-img", { scale: 1.0 }, { scale: 1.06, duration: 23.02, ease: "none" }, 217.41);
+        tl.to("#s11 .scene-inner", { opacity: 0, duration: 0.35, ease: "power2.in" }, 240.08);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

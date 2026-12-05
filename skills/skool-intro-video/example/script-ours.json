@@ -10,8 +10,8 @@
       "name": "Hook",
       "path": "Core",
       "framing": "Face full",
-      "vo": "Hi, and welcome! Ready for a self-learning journey built for the new AI world? If you want to make money, save money, grow your customer base, or get recognised for your AI skills, you're in the right place.",
-      "onscreen": "Self-learning journey for the new AI world",
+      "vo": "Stop scrolling. If you want to build real AI skills, land enterprise work, or automate your business without the hype—welcome to the Delivery Pilot Skool community.",
+      "onscreen": "Delivery Pilot Skool · Build AI skills or automate your business",
       "visual": "Face, centred. Subtle push-in. Dark navy lower-third bar. Ray kurtzwell predictions in the background. AGI and Brain Computer Interface"
     },
     {
@@ -22,7 +22,7 @@
       "framing": "Face full",
       "vo": "Hi, I'm Rifat Erdem Sahin, from Cambridge, UK. Delivery Pilot is a friendly community where we build AI systems, fix them, and make them simple enough for you to adapt. We gather real-life feedback from our members and mix it with the online audience. I've worked at Microsoft, IBM, Accenture, Capgemini and Goldman Sachs, and I have over 600 repos on GitHub. I love the creative process, and I love sharing it. I know newcomers can find the new economy hard to get into, and I want to help. This is not a hard-sell community. Our goal is to make it easier for you to help yourself and grow through self-learning. We also connect you with partners in the community who can help with your roadmap.",
       "onscreen": "Rifat Erdem Sahin · Founder, Delivery Pilot",
-      "visual": "Face. Name lower-third appears at 0:08. Cambridge UK background"
+      "visual": "Face. Name lower-third appears at 0:08. Classroom with a digital board being worked on for real-life feedback, plus a skills-gap transformation visual for newcomers."
     },
     {
       "id": "S3",
@@ -70,7 +70,7 @@
       "name": "No hard sales",
       "path": "Core",
       "framing": "Face full",
-      "vo": "No hard sales, and no promises. This is a self-learning journey. I can't promise to build you ten thousand businesses, and I know this isn't for everyone. It's a journey, and I'm looking for long-term friends to grow with. Here, we learn from each other, not compete with each other. Come and join us, and reach out to others on the same journey.",
+      "vo": "No hard sales, and no promises. This is a self-learning journey. I can't promise to build you a ten-thousand-dollar-a-month business, and I know this isn't for everyone. It's a journey, and I'm looking for long-term friends to grow with. Here, we learn from each other, not compete with each other. Come and join us, and reach out to others on the same journey.",
       "onscreen": "No hard sales · No promises · A journey together",
       "visual": "Face, plain background. Calm, no music swell. No testimonials on this scene."
     },

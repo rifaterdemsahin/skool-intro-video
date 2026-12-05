@@ -9,7 +9,10 @@
 
 Produce a ~90-second landscape intro video (1920×1080) for the **Delivery Pilot** Skool community (`skool.com/delivery-pilot-8938`), shot with the creator's own face and voice, in two paths (Delivery Pilot for business owners; Forward Deployed Engineers for builders). Using:
 
-- the updated **About** copy as the only source of claims,
+| Engine | [HyperFrames](https://hyperframes.heygen.com): HTML + CSS + GSAP on a paused, seekable timeline → MP4 (`1920×1080`, 30 fps) |
+| Interactive Player | `/player` (`public/video/player.html`) — live seekable composition player with Kokoro audio sync |
+| Phase 1 (Free Drafts) | Local Kokoro TTS (`:8880`, voice `bm_daniel`) + local `mflux` (`flux2-klein-4b`) mood boards → $0 iteration |
+| Phase 2 (Final Polish) | Own face-cam (`S2`, `S7`, presenter PiP) + real screen recordings (`S5`, `S6`) + HyperFrames delivery render |
 - the two existing **sample videos** for pacing (not wording),
 - a **competitor beat sheet** for structure only,
 - a **script workshop** where every change is versioned,
@@ -30,15 +33,18 @@ Produce a ~90-second landscape intro video (1920×1080) for the **Delivery Pilot
 ```
 skool-intro-video/
 ├── server.mjs              # zero-dependency Node server: static site + /api/scripts
-├── public/                 # pages: index, script, storyboard, videos, spec, skills
+├── public/                 # pages: index, script, storyboard, format, previs, workflow, sanity, player, videos, spec, prerequisites, tools, skills
 │   ├── assets/             # site.css, nav.js (shared menu), script.js (workshop)
 │   ├── media/              # compressed sample videos (web)
+│   ├── previs/             # manifest.json, generated/ (Flux), footage/, audio/ (Kokoro MP3s)
+│   ├── video/              # HyperFrames project: index.html, player.html, compositions/, renders/
 │   └── storyboard/         # reference frames from the samples
 ├── docs/
 │   ├── MASTER_SPEC_v3.md   # this file
 │   └── reference/MASTER_SPEC_v2.md
 ├── skills/
-│   └── skool-intro-video/  # SKILL.md, SETUP.md, example/, prompts/
+│   └── skool-intro-video/  # SKILL.md, SETUP.md, example/, prompts/, src/previs.py
+├── tools/kokoro/           # Docker + Colima scripts + generate-previs.mjs
 ├── data/                   # runtime script versions (git-ignored; Fly volume in production)
 ├── Dockerfile, fly.toml    # Fly.io deployment
 └── README.md
@@ -53,11 +59,12 @@ Storage: `DATA_DIR` (default `./data`). On Fly.io it is the mounted volume `dp_d
 | 1 | Facts | About copy, tier list | Sourced claims | Rifat | Done for v1 |
 | 2 | Script | Facts, samples | `script-ours` versions | Rifat, in `/script` | Done for v1 |
 | 3 | Storyboard | Latest script | Shot list, timeline | Site, `/storyboard` | Done |
-| 4 | Plates / B-roll | Shot prompts | Images, screen recordings | Rifat | Prompts ready |
-| 5 | Voiceover | Locked script | `vo.wav` + word timings | Rifat | Planned (SETUP §4) |
-| 6 | Render | Storyboard, plates, VO | 1080×1920 MP4 | Pipeline | Planned: port from cartoon pipeline |
-| 7 | QA | Rendered MP4 | Pass / fail on the gate | Rifat | Gate defined (SKILL §QA) |
-| 8 | Publish | QA-passed MP4 | Skool post | Rifat (manual) | Manual |
+| 4 | Plates / B-roll | Shot prompts | `generated/*.png` (`mflux` / DeepInfra) + `footage/*.jpg` | Rifat / `previs.py` | Ready (11/11) |
+| 5 | Voiceover (Phase 1) | Locked script | `public/previs/audio/S1..S11.mp3` via Kokoro (`:8880`) | `generate-previs.mjs` | Ready (11/11) |
+| 6 | HyperFrames Compose | `manifest.json`, audio, assets | `public/video/index.html` + `/player` | HyperFrames | Active |
+| 7 | Render | HyperFrames composition | `public/video/renders/skool-intro-v1.mp4` (`1920×1080` 30fps) | `hyperframes render` | Active |
+| 8 | QA & Sanity | Rendered MP4 + `/sanity` | Pass / fail on the gate | Rifat + `/sanity` | Gate defined |
+| 9 | Publish | QA-passed MP4 | Skool post + `fly deploy` | Rifat (manual) | Manual |
 
 ## 5. Script rules
 

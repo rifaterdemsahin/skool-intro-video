@@ -1,0 +1,60 @@
+{
+  "totalDuration": 240.43,
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "label": "S1 · Hook"
+    },
+    {
+      "id": "s2",
+      "start": 10.08,
+      "label": "S2 · Who"
+    },
+    {
+      "id": "s3",
+      "start": 54.14,
+      "label": "S3 · Mission and vision"
+    },
+    {
+      "id": "s4",
+      "start": 76.17,
+      "label": "S4 · Two paths"
+    },
+    {
+      "id": "s5",
+      "start": 95.68,
+      "label": "S5 · Path A: Delivery Pilot"
+    },
+    {
+      "id": "s6",
+      "start": 122.46,
+      "label": "S6 · Path B: Forward Deployed Engineer"
+    },
+    {
+      "id": "s7",
+      "start": 154.38,
+      "label": "S7 · No hard sales"
+    },
+    {
+      "id": "s8",
+      "start": 173.29,
+      "label": "S8 · Classroom"
+    },
+    {
+      "id": "s9",
+      "start": 184.43,
+      "label": "S9 · Onsite and community"
+    },
+    {
+      "id": "s10",
+      "start": 201.88,
+      "label": "S10 · Roadmap, Sunday live and free courses"
+    },
+    {
+      "id": "s11",
+      "start": 217.41,
+      "label": "S11 · CTA"
+    }
+  ]
+}

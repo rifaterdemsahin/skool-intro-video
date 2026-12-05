@@ -39,7 +39,7 @@ STYLE = ('cinematic editorial 2D illustration, mood-led, dark navy background #0
          'wide 16:9 composition, lots of empty space for captions, no text, no logos, no real people, no faces')
 PROMPTS = {
     'S1': 'a doorway of warm light opening onto a horizon, a feeling of curiosity and of being in the right place',
-    'S2': 'a quiet Cambridge study desk overlooking historic spires at dusk, glowing code nodes and warm lamp light, a feeling of trust and warmth',
+    'S2': 'a modern classroom with a glowing digital board being worked on and a visual bridge closing a skills gap to show transformation, a feeling of trust and warmth',
     'S3': 'a bright horizon with a skyline of new towers, distant doors releasing light, a feeling of hope and possibility',
     'S4': 'a crossroads with two calm paths, one toward a small workshop and one toward a large tower, a feeling of choice and respect',
     'S5': 'a bot sealed inside a glass shield beside a small shop, a feeling of control and steady capability',
