@@ -26,6 +26,8 @@
     .chip.on { background: var(--brand); color: #111; border-color: var(--brand); font-weight: 800; }
     .strip { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0; }
     .src { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .copied { animation: pop .5s ease; background: var(--ok) !important; color: #111 !important; border-color: var(--ok) !important; }
+    @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
   </style>
 </head>
 <body data-page="previs">
@@ -41,6 +43,7 @@
       <button class="btn" id="next">Forward ▶</button>
       <button class="btn" id="last">Last ⏭</button>
       <button class="btn" id="full">⛶ Full screen</button>
+      <button class="btn" id="copyLink">🔗 Copy link to this frame</button>
       <span class="stat" id="counter"></span>
       <span class="stat" id="clock"></span>
     </div>
@@ -151,6 +154,7 @@
       document.getElementById('musicHelp').textContent = '';
       audio.onerror = () => { document.getElementById('musicHelp').textContent = `No track yet. Save one as ${f.id}.mp3 in public/previs/music/.`; };
       document.getElementById('counter').textContent = `Frame ${i + 1} / ${frames.length}`;
+      history.replaceState(null, '', '#' + f.id);
       document.getElementById('clock').textContent = `At ${clock(elapsedAt(i))} of ${clock(elapsedAt(frames.length))}`;
       document.querySelectorAll('#strip .chip').forEach((c, k) => c.classList.toggle('on', k === i));
       document.querySelector('#strip .chip.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
@@ -202,8 +206,22 @@
       if (notes.general.trim()) lines.push('## General', notes.general.trim(), '');
       const st = document.getElementById('fbStatus');
       if (lines.length <= 4) { st.textContent = 'No feedback written yet.'; return; }
-      try { await navigator.clipboard.writeText(lines.join('\n')); st.textContent = 'Copied all feedback.'; }
+      try { await navigator.clipboard.writeText(lines.join('\n')); st.textContent = 'Copied all feedback.'; flash(document.getElementById('copyAll'), '✓ Copied!'); }
       catch { st.textContent = 'Clipboard blocked by the browser.'; }
+    };
+    function flash(btn, msg) {
+      const old = btn.dataset.label || btn.textContent;
+      btn.dataset.label = old;
+      btn.textContent = msg;
+      btn.classList.remove('copied');
+      void btn.offsetWidth;
+      btn.classList.add('copied');
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => { btn.textContent = old; btn.classList.remove('copied'); }, 1800);
+    }
+    document.getElementById('copyLink').onclick = async (e) => {
+      try { await navigator.clipboard.writeText(location.href); flash(e.currentTarget, '✓ Link copied'); }
+      catch { flash(e.currentTarget, 'Copy failed'); }
     };
     document.getElementById('full').onclick = () => {
       if (document.fullscreenElement) document.exitFullscreen();
@@ -219,7 +237,8 @@
           const k = e.target.dataset.k;
           if (k !== undefined) { stop(); show(Number(k)); }
         });
-        show(0);
+        const startIdx = frames.findIndex(f => '#' + f.id === location.hash);
+        show(startIdx >= 0 ? startIdx : 0);
       })
       .catch(err => { document.getElementById('voText').textContent = 'Could not load previs: ' + err.message; });
   </script>

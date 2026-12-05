@@ -2,6 +2,12 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.18.0 · Shareable previs frames, copy animation, script v12
+
+- **Previs URL:** the address changes to the frame you are on (for example `/previs#S8`). Open it to land on that frame. **🔗 Copy link to this frame** copies it.
+- **Copy animation:** the copy buttons flash "✓ Copied!" for a moment.
+- **Script v12:** feedback from the previs page applied. S8 "the more pilots there are, the less authoritarian the system becomes" (check the wording). S9 records and shares onsite meetings. S10 real-time strategy game analogy. S11 "see you in the community".
+
 ## 3.17.0 · Script v11, friendly tone
 
 - **Script v11:** every voice-over line rewritten in a friendly, warm tone. Facts, claims and scene order are the same as v10. Length is about 291 s (728 words), which is under the 7-minute maximum. The S3 and S6 claims are kept as you wrote them.

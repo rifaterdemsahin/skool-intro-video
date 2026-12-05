@@ -1,8 +1,8 @@
 {
   "doc": "ours",
-  "title": "Delivery Pilot — Skool intro video (ours) · v11 · friendly tone",
+  "title": "Delivery Pilot — Skool intro video (ours) · v12 · feedback applied",
   "format": "1920x1080 landscape. Face cam (own face and own voice), screen and B-roll overlays. ~150 wpm. A 9:16 cut is optional later.",
-  "source": "Target is a 7-minute video (about 420 s). Claims are Rifat's own: AI unlocks new jobs and resources; pilots get resources from unknown places; ~30k LinkedIn network; about 1% of contractors globally with 40+ contracts delivered. v11: friendly tone; same facts and claims as v10.",
+  "source": "Target is a 7-minute video (about 420 s). Claims are Rifat's own: AI unlocks new jobs and resources; pilots get resources from unknown places; ~30k LinkedIn network; about 1% of contractors globally with 40+ contracts delivered. v11: friendly tone; same facts and claims as v10. v12: feedback from the previs page applied to S8 to S11.",
   "scenes": [
     {
       "id": "S1",
@@ -76,41 +76,41 @@
     },
     {
       "id": "S8",
-      "time": "3:32-3:50",
+      "time": "3:32-3:54",
       "name": "Classroom",
       "path": "Core",
       "framing": "Face + screen",
-      "vo": "These are the building blocks for a future job or business. We teach the basics, in no-code and coded versions, so you're ready to run your business and fix it when it needs fixing. You won't have to depend on one frontier vendor.",
+      "vo": "These are the building blocks for a future job or business. The more pilots there are, the less authoritarian the system becomes. We teach the basics, in no-code and coded versions, so you're ready to run your business and fix it when it needs fixing. You won't have to depend on one frontier vendor.",
       "onscreen": "CLASSROOM · No-code and coded basics · No single-vendor dependence",
       "visual": "Face left; course cards stacked right, with assignment checkboxes ticking."
     },
     {
       "id": "S9",
-      "time": "3:50-4:09",
+      "time": "3:54-4:18",
       "name": "Onsite and community",
       "path": "Core",
       "framing": "Face + map",
-      "vo": "Onsite, we meet weekly on Eventbrite, mostly on Wednesdays, in Cambridge, London, Reading and Oxford. Come along, meet people, and help each other on the journey. The community creates the content, and I kick things off with the projects I'm working on right now, to light the fire.",
+      "vo": "Onsite, we meet weekly on Eventbrite, mostly on Wednesdays, in Cambridge, London, Reading and Oxford. Come along, meet people, and help each other on the journey. The community creates the content, and I kick things off with the projects I'm working on right now, to light the fire. We record the onsite meetings and share them in the community.",
       "onscreen": "ONSITE · Cambridge · London · Reading · Oxford · Eventbrite",
       "visual": "UK map with Cambridge lit first, then London, Reading and Oxford. Dotted path extends outward. Eventbrite shown as plain text, not a logo file."
     },
     {
       "id": "S10",
-      "time": "4:09-4:29",
+      "time": "4:18-4:47",
       "name": "Roadmap, Sunday live and free courses",
       "path": "Core",
       "framing": "Face full",
-      "vo": "Our focus is learning from each other. I'm not here to motivate you. You learn for yourself, from others. We record cohorts and share as openly as we can. We meet live every Sunday, and every student gets free courses. Start with the roadmap, then post your phase, and say hello.",
+      "vo": "Our focus is learning from each other. It's like a real-time strategy game, where you learn from others. You're not just playing the game, you're trading knowledge with others. I'm not here to motivate you. You learn for yourself, from others. We record cohorts and share as openly as we can. We meet live every Sunday, and every student gets free courses. Start with the roadmap, then post your phase, and say hello.",
       "onscreen": "Roadmap · Sunday live · Free courses for all students",
       "visual": "Face; two badges pop in: ROADMAP and FREE FOR STUDENTS."
     },
     {
       "id": "S11",
-      "time": "4:29-4:51",
+      "time": "4:47-5:12",
       "name": "CTA",
       "path": "Core",
       "framing": "End card",
-      "vo": "We're not a ten-thousand-a-month company, and this isn't 'I did it, so you can do it'. This isn't a get-rich-fast offer. It's an evolving community, where we grow at the same pace and build the content together from your feedback. Students are always free. Sign up and request access. We'd love to see you there!",
+      "vo": "We're not a ten-thousand-a-month company, and this isn't 'I did it, so you can do it'. This isn't a get-rich-fast offer. It's an evolving community, where we grow at the same pace and build the content together from your feedback. Students are always free. Sign up and request access. See you in the community. I hope to learn from you too. Bye for now!",
       "onscreen": "Not get-rich-fast · Students always free · Sign up and request access",
       "visual": "End card: Delivery Pilot mark on navy, link and button, hold 4 seconds."
     }
