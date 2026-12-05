@@ -108,7 +108,7 @@
             <div style="border-top:1px solid var(--line);padding:12px 0">
               <div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap">
                 <span class="pill gold">${esc(k.id)}</span>
-                <span style="flex:1;min-width:240px">${esc(k.text)}</span>
+                <span style="flex:1;min-width:240px">${esc(k.text)} <span data-check="${esc(k.id)}" class="ok" style="font-weight:800"></span></span>
                 <span class="stat">target: <b>${esc(k.target)}</b></span>
                 <select data-status="${esc(k.id)}" style="width:auto">
                   ${['Not started', 'In progress', 'Done', 'Blocked'].map(v => `<option ${(status[k.id] || 'Not started') === v ? 'selected' : ''}>${v}</option>`).join('')}
@@ -123,6 +123,12 @@
     function updateCount() {
       const n = Object.values(notes.items).filter(v => v && v.trim()).length + (notes.general.trim() ? 1 : 0);
       document.getElementById('noteCount').textContent = n + ' note(s) saved';
+      document.querySelectorAll('[data-check]').forEach(el => {
+        const has = (notes.items[el.dataset.check] || '').trim().length > 0;
+        el.textContent = has ? '✓ feedback collected' : '';
+        el.className = has ? 'ok' : '';
+      });
+      if (window.refreshNavBadge) window.refreshNavBadge();
     }
     const saveNotes = () => { localStorage.setItem(NOTE_KEY, JSON.stringify(notes)); updateCount(); };
     const noteStatus = (msg, cls = '') => { const el = document.getElementById('noteStatus'); el.textContent = msg; el.className = 'status ' + cls; };

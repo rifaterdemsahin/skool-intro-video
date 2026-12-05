@@ -19,4 +19,16 @@
       ${links.map(l => `<a class="link ${l.key === page ? 'active' : ''}" href="${l.href}">${l.label}</a>`).join('')}
       <a class="link" href="https://www.skool.com/delivery-pilot-8938" target="_blank" rel="noopener">Skool ↗</a>
     </div></header>`;
+  // Feedback badge on the OKRs menu item: count of items with collected feedback.
+  window.refreshNavBadge = function () {
+    const link = nav.querySelector('a[href="/okr"]');
+    if (!link) return;
+    let notes = {};
+    try { notes = JSON.parse(localStorage.getItem('dp-okr-notes-v1') || '{}'); } catch (e) {}
+    const items = Object.values(notes.items || {}).filter(v => v && v.trim()).length;
+    const general = notes.general && notes.general.trim() ? 1 : 0;
+    const total = items + general;
+    link.innerHTML = '🎯 OKRs' + (total ? ` <span style="background:#22c55e;color:#06210f;border-radius:999px;padding:0 7px;font-size:12px;font-weight:800">✓ ${total}</span>` : '');
+  };
+  window.refreshNavBadge();
 })();
