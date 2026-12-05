@@ -110,7 +110,9 @@
         <div class="toolbar" style="margin:0">
           <button class="btn primary" id="saveBtn">＋ Add note</button>
           <button class="btn" id="cancelBtn" hidden>Cancel</button>
-          <button class="btn" id="copyBtn" style="margin-left:auto">📋 Copy feedback</button>
+          <button class="btn" id="copyBtn" style="margin-left:auto">📋 Copy</button>
+          <button class="btn" id="downloadBtn">⬇ Download</button>
+          <button class="btn danger" id="clearAllBtn">🗑️ Clear all</button>
         </div>
         <div class="stat" id="count">0 NOTES</div>
         <div id="list" style="display:flex;flex-direction:column;gap:8px;max-height:380px;overflow:auto"></div>
@@ -308,10 +310,37 @@
       }
       if (!n.noTc && n.t != null) vid.currentTime = n.t;
     });
+    function feedbackMarkdown() {
+      return [
+        `# Video Review Feedback (${VERSION})`,
+        '',
+        ...notes.map((n, i) => `${i + 1}. **[${n.noTc ? 'GENERAL' : fmt(n.t)}] ${String(n.scene).toUpperCase()} · ${n.cat} · ${n.prio}**: ${n.text}`)
+      ].join('\n');
+    }
     document.getElementById('copyBtn').onclick = async () => {
       if (!notes.length) return;
-      const md = ['# Video Review Feedback', '', ...notes.map((n, i) => `${i + 1}. **[${n.noTc ? 'GENERAL' : fmt(n.t)}] ${String(n.scene).toUpperCase()} · ${n.cat} · ${n.prio}**: ${n.text}`)].join('\n');
-      try { await navigator.clipboard.writeText(md); document.getElementById('copyBtn').textContent = '✓ Copied!'; setTimeout(() => { document.getElementById('copyBtn').textContent = '📋 Copy feedback'; }, 1500); } catch {}
+      try {
+        await navigator.clipboard.writeText(feedbackMarkdown());
+        document.getElementById('copyBtn').textContent = '✓ Copied!';
+        setTimeout(() => { document.getElementById('copyBtn').textContent = '📋 Copy'; }, 1500);
+      } catch {}
+    };
+    document.getElementById('downloadBtn').onclick = () => {
+      if (!notes.length) return;
+      const blob = new Blob([feedbackMarkdown() + '\n'], { type: 'text/markdown;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `review-feedback-${VERSION}.md`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    };
+    document.getElementById('clearAllBtn').onclick = () => {
+      if (!notes.length) return;
+      notes = [];
+      localStorage.removeItem('dp-review-notes-v1');
+      save();
+      renderList();
+      drawTimeline();
     };
     document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
       const k = b.dataset.k;
