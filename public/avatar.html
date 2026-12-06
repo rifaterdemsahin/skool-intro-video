@@ -41,7 +41,7 @@
   <div id="nav"></div>
   <main>
     <h1>🧑‍🎤 Avatar</h1>
-    <p class="lead">Turn the anime portrait into a talking presenter for the A-roll window, one short clip at a time, using the current voice-over. Every prompt below has a copy button; paste them into Google Flow with the portrait as the start frame.</p>
+    <p class="lead">Turn the anime portrait into a talking presenter for the A-roll window, one short clip at a time, using the current voice-over. Every prompt below has a copy button and uses your Flow character <b>erdem</b> with the same locked look, so all clips match.</p>
 
     <div class="top">
       <div class="portrait">
@@ -57,18 +57,20 @@
         <div class="card">
           <h3 style="margin-top:0">Google Flow: how to use these prompts</h3>
           <ol class="steps">
-            <li>Open Google Flow → new project → <b>Frames to Video</b> (Veo 3.1).</li>
-            <li>Aspect ratio <b>9:16</b> (it crops cleanly into the tall A-roll window); 1 output per prompt.</li>
-            <li>Upload the portrait as the <b>first frame</b> for every clip, so the face stays the same.</li>
-            <li>Copy the clip prompt, paste, generate. Each clip is up to 8 s; lines are cut to fit.</li>
-            <li>Tick the clip here when you have a good take. Download each clip as <code>S1-01.mp4</code>, <code>S1-02.mp4</code>… and drop them in <code>public/video/assets/aroll/</code>.</li>
-            <li>Flow invents its own voice. To keep the Kokoro voice instead, mute the clip audio when editing (mouth shapes will be close, not exact), or use a lip-sync tool on the downloaded clips with <code>vo-full.mp3</code>.</li>
+            <li>Open Google Flow → your project → <b>Ingredients to Video</b> (Veo 3.1). Add your saved character <b>erdem</b> as the ingredient for <b>every</b> clip, and nothing else, so Flow has one face to copy.</li>
+            <li>If your Flow mode offers a start frame, also set the portrait above as the <b>first frame</b>. Character plus start frame is the most consistent combination.</li>
+            <li>Aspect ratio <b>9:16</b> (it crops cleanly into the tall A-roll window); 1 output per prompt; same model and settings for every clip.</li>
+            <li>Copy the clip prompt and paste it unchanged. Every prompt repeats the same locked character, wardrobe, background, light, framing and voice, word for word; don't edit those parts or the look drifts.</li>
+            <li>Reject any take where the hair, stubble, shirt, blazer, background or art style changes, and regenerate it. Tick <b>good take</b> here when it matches.</li>
+            <li>Download each clip as <code>S1-01.mp4</code>, <code>S1-02.mp4</code>… and drop them in <code>public/video/assets/aroll/</code>.</li>
+            <li>Flow invents its own voice. To keep the Kokoro voice instead, choose <b>Silent</b> below and mute the clip audio when editing (mouth shapes will be close, not exact), or use a lip-sync tool on the downloaded clips with <code>vo-full.mp3</code>.</li>
           </ol>
         </div>
       </div>
     </div>
 
-    <h2 style="margin-top:22px">1 · Character prompt (paste once, or keep in front of every clip)</h2>
+    <h2 style="margin-top:22px">1 · Character lock (already in every clip prompt)</h2>
+    <div class="bar"><label>Flow character name <input id="charName" style="width:140px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 8px"></label><span class="stat">Must match the name of your saved character in Flow exactly. Change it here and every prompt updates.</span></div>
     <div class="box"><pre id="charPrompt"></pre><button class="copy" data-copy="#charPrompt">Copy</button></div>
 
     <h2>2 · Clip prompts</h2>
@@ -88,8 +90,17 @@
   <script>
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const tc = (t) => { const m = Math.floor(t / 60), s = t - m * 60; return `${m}:${s.toFixed(1).padStart(4, '0')}`; };
-    const CHARACTER = 'A 2D anime-style illustrated man in his late 30s: short dark buzz-cut hair, light stubble, brown eyes, warm slight smile, white open-collar shirt under a dark navy blazer. Clean line art, soft cel shading, same look as the reference image. Background: soft grey studio blur with faint glowing blue circuit lines. He is the friendly, direct founder of an AI learning community.';
-    document.getElementById('charPrompt').textContent = CHARACTER;
+    const NAME_KEY = 'dp-avatar-char';
+    let NAME = localStorage.getItem(NAME_KEY) || 'erdem';
+    // One locked description, repeated word for word in every clip so the character never drifts.
+    const lock = () => `Character: ${NAME} (use the saved character "${NAME}" exactly as in its reference image; same face in every shot).
+Look (identical in every clip): 2D anime-style illustration of a man in his late 30s, short dark-brown buzz-cut hair, light even stubble, brown eyes, warm slight smile, white open-collar shirt with no tie, dark navy two-button blazer. Clean black line art, soft cel shading, warm skin tone.
+Setting (identical in every clip): soft grey studio background, blurred, with faint glowing blue circuit lines; soft frontal key light, gentle rim light; no other people, no props.
+Camera (identical in every clip): vertical 9:16, chest-up medium close-up, ${NAME} centred, eyes on the upper third, looking straight into the lens.
+Keep consistent: do not change hairstyle, facial hair, eye colour, clothing, background, lighting or art style; no glasses, no hats, no logos, no realistic or 3D rendering.`;
+    const renderLock = () => { document.getElementById('charPrompt').textContent = lock(); document.getElementById('charName').value = NAME; };
+    renderLock();
+    document.getElementById('charName').addEventListener('input', (e) => { NAME = e.target.value.trim() || 'erdem'; localStorage.setItem(NAME_KEY, NAME); renderLock(); if (data) render(); });
     const DONE_KEY = 'dp-avatar-done';
     let done = JSON.parse(localStorage.getItem(DONE_KEY) || '{}');
     let data = null, clips = [];
@@ -113,11 +124,11 @@
 
     function prompt(c, voice) {
       const len = Math.min(8, Math.max(3, Math.ceil(c.end - c.start)));
-      const move = ['gentle slow push-in', 'steady medium close-up', 'slight slow push-in', 'steady shot, tiny handheld drift'][c.idx % 4];
+      const move = c.idx % 2 ? 'very slow, subtle push-in' : 'static locked-off camera';
       if (voice === 'silent') {
-        return `${CHARACTER}\n\nShot: vertical 9:16 medium close-up, start from the reference image, ${move}. He talks to camera for about ${len} seconds, mouth moving naturally as if saying: "${c.text}" Natural blinks, small nods, relaxed shoulders. No sound, no music, no subtitles or on-screen text.`;
+        return `${lock()}\n\nAction (${len} s, ${move}): ${NAME} talks to camera, mouth moving naturally as if saying: "${c.text}" Natural blinks, small nods, relaxed shoulders, calm confident expression.\nAudio: none. No music, no subtitles, no on-screen text.`;
       }
-      return `${CHARACTER}\n\nShot: vertical 9:16 medium close-up, start from the reference image, ${move}. Looking straight into the camera, he says in a calm, warm British-English male voice at an unhurried pace:\n"${c.text}"\nLip movements match the words. Natural blinks, small nods, relaxed shoulders, about ${len} seconds. Quiet room, no music, no subtitles or on-screen text.`;
+      return `${lock()}\n\nAction (${len} s, ${move}): ${NAME} speaks to camera in a calm, warm British-English male voice at an unhurried pace, the same voice in every clip:\n"${c.text}"\nLip movements match the words. Natural blinks, small nods, relaxed shoulders, calm confident expression.\nAudio: voice only, quiet room, no music. No subtitles, no on-screen text.`;
     }
 
     function render() {
