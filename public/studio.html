@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="app-version" content="{{APP_VERSION}}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🎙️ Voiceover Studio · Delivery Pilot intro video</title>
+  <link rel="stylesheet" href="/assets/site.css?v={{APP_VERSION}}">
+  <style>
+    main { max-width: 1280px; }
+    .ctrl { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 10px 0; }
+    .ctrl label { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+    .ctrl input[type=range] { width: 130px; }
+    .ctrl select, .ctrl button { width: auto; background: #0d1426; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 11px; font: inherit; font-size: 13px; cursor: pointer; }
+    .ctrl button.primary { background: var(--brand); color: #111; border-color: var(--brand); font-weight: 800; }
+    .ctrl button.rec.on { background: #ef4444; border-color: #ef4444; color: #fff; }
+    .ctrl b.v { color: var(--text); min-width: 52px; display: inline-block; }
+    .hud { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+    .hud .chip { background: #0d1426; border: 1px solid var(--line); border-radius: 10px; padding: 5px 10px; font-size: 13px; }
+    .hud .chip b { font-size: 15px; margin-right: 4px; }
+    .hud .late { border-color: #f87171; color: #fca5a5; }
+    .hud .ok { border-color: #34d399; }
+
+    #prompter { position: relative; height: 64vh; min-height: 380px; background: #000; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    #band { position: absolute; left: 0; right: 0; height: 0; pointer-events: none; z-index: 3; }
+    #band::before, #band::after { content: '▶'; position: absolute; top: -13px; color: var(--brand); font-size: 18px; }
+    #band::before { left: 8px; } #band::after { right: 8px; transform: scaleX(-1); }
+    #fadeTop, #fadeBot { position: absolute; left: 0; right: 0; height: 22%; z-index: 2; pointer-events: none; }
+    #fadeTop { top: 0; background: linear-gradient(#000, transparent); }
+    #fadeBot { bottom: 0; background: linear-gradient(transparent, #000); }
+    #track { position: absolute; left: 0; right: 0; top: 0; padding: 0 7%; will-change: transform; }
+    #prompter.mirror #track { transform-origin: 50% 50%; }
+    .sc-head { color: var(--brand); font-weight: 900; letter-spacing: .12em; text-transform: uppercase; font-size: .42em; margin: 1.4em 0 .5em; opacity: .9; }
+    .ln { line-height: 1.32; margin: 0 0 .38em; font-weight: 700; color: #fff; transition: opacity .25s, filter .25s; }
+    .ln .w { transition: color .12s; }
+    .ln .w.read { color: #6b7280; }
+    .ln .w.now { color: var(--brand); }
+    body.focus .ln { opacity: .16; filter: blur(1.5px); }
+    body.focus .ln.cur { opacity: 1; filter: none; }
+    body.focus .ln.near { opacity: .4; filter: blur(.6px); }
+    body.focus .sc-head { opacity: .25; }
+    .pause-mark { color: #38bdf8; opacity: .6; font-weight: 400; }
+
+    #count { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; font-size: 160px; font-weight: 900; color: var(--brand); background: rgba(0,0,0,.7); z-index: 5; }
+    #meter { width: 120px; height: 8px; background: #0d1426; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+    #meter i { display: block; height: 100%; width: 0; background: #34d399; }
+    #takes { display: grid; gap: 8px; margin-top: 8px; }
+    .take { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 13px; }
+    .take audio { height: 32px; }
+    .keys { font-size: 12.5px; color: var(--muted); }
+    .keys kbd { background: #0d1426; border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; color: var(--text); }
+
+    /* Full-screen "focused output": only the prompter. */
+    body.full #nav, body.full h1, body.full .lead, body.full footer, body.full .below { display: none; }
+    body.full main { max-width: none; padding: 0; }
+    body.full .ctrl { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 10; margin: 0; opacity: .14; transition: opacity .2s; max-width: 96vw; }
+    body.full .ctrl:hover { opacity: 1; }
+    body.full .hud { position: fixed; right: 14px; top: 10px; z-index: 10; opacity: .7; }
+    body.full #prompter { position: fixed; inset: 0; height: 100vh; border: 0; border-radius: 0; }
+  </style>
+</head>
+<body data-page="studio" class="focus">
+  <div id="nav"></div>
+  <main>
+    <h1>🎙️ Voiceover Studio</h1>
+    <p class="lead">Read the latest voice-over from a teleprompter. Set the reading speed, keep your eyes on the highlighted line in focus mode, and record takes per scene straight from your mic.</p>
+
+    <div class="ctrl">
+      <button class="primary" id="play">▶ Start</button>
+      <button id="restart" title="Back to the start of the scene (R)">⟲</button>
+      <label>Scene <select id="scene"><option value="">All scenes</option></select></label>
+      <label>Speed <input type="range" id="wpm" min="80" max="220" step="1"><b class="v" id="wpmV"></b></label>
+      <button id="matchSpeed" title="Speed that matches the video's voice-over timing">Match video</button>
+      <label>Size <input type="range" id="size" min="28" max="110" step="2"><b class="v" id="sizeV"></b></label>
+      <label>Focus line <input type="range" id="bandPos" min="20" max="60" step="1"></label>
+      <label><input type="checkbox" id="focusT" checked> Focus mode</label>
+      <label><input type="checkbox" id="pausesT" checked> Pause at sentence ends</label>
+      <label><input type="checkbox" id="mirrorT"> Mirror</label>
+      <label><input type="checkbox" id="countT" checked> 3-2-1</label>
+      <button class="rec" id="rec" title="Record from your mic while the prompter runs">● Record</button>
+      <span id="meter"><i></i></span>
+      <button id="full" title="Full-screen focused output (F)">⛶ Focused output</button>
+    </div>
+    <div class="hud">
+      <span class="chip"><b id="hScene">—</b></span>
+      <span class="chip">Elapsed <b id="hEl">0:00</b></span>
+      <span class="chip" id="hTargetChip">Video slot <b id="hTarget">—</b></span>
+      <span class="chip">Words <b id="hWords">0</b></span>
+    </div>
+
+    <div id="prompter">
+      <div id="fadeTop"></div><div id="fadeBot"></div><div id="band"></div>
+      <div id="track"></div>
+      <div id="count"></div>
+    </div>
+
+    <div class="below">
+      <p class="keys"><kbd>Space</kbd> start / pause · <kbd>↑</kbd> <kbd>↓</kbd> line back / forward · <kbd>←</kbd> <kbd>→</kbd> slower / faster · <kbd>N</kbd> next scene · <kbd>R</kbd> restart scene · <kbd>F</kbd> focused output · <kbd>Esc</kbd> exit · scroll the prompter with the mouse wheel to jump.</p>
+      <h2>Takes</h2>
+      <p class="stat">Recordings stay in this browser until you download them. Name format: <code>S2-vo-take1.webm</code>. Drop the keepers into <code>public/video/assets/audio/</code> to replace the Kokoro voice.</p>
+      <div id="takes"><p class="stat">No takes yet.</p></div>
+    </div>
+  </main>
+  <footer>Voiceover Studio · text and timings from <code>/video/scenes.json</code> (latest render).</footer>
+  <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+    const P = JSON.parse(localStorage.getItem('dp-studio') || '{}');
+    const save = () => localStorage.setItem('dp-studio', JSON.stringify(P));
+    let data, lines = [], words = [], pos = 0, playing = false, last = 0, hold = 0, elapsed = 0;
+
+    // Build lines of the chosen scene(s). pos counts words; a sentence end adds a short hold.
+    function build() {
+      const sid = $('scene').value;
+      const scenes = data.scenes.filter((s) => !sid || s.id === sid);
+      lines = []; words = [];
+      let html = '';
+      scenes.forEach((s) => {
+        html += `<div class="sc-head" data-scene="${s.id}">${esc(s.label)}</div>`;
+        s.subs.forEach((u) => {
+          const ws = u.text.split(/\s+/).filter(Boolean);
+          const li = lines.length;
+          lines.push({ first: words.length, n: ws.length, scene: s });
+          html += `<p class="ln" id="ln${li}">${ws.map((w, k) => { words.push({ li, end: /[.!?]$/.test(w) }); return `<span class="w" id="w${words.length - 1}">${esc(w)}</span>`; }).join(' ')}${/[.!?]$/.test(u.text) ? ' <span class="pause-mark">/</span>' : ''}</p>`;
+        });
+      });
+      $('track').innerHTML = html;
+      $('hWords').textContent = words.length;
+      const target = scenes.reduce((a, s) => a + s.audioDur, 0);
+      $('hTarget').textContent = fmt(target);
+      $('hTarget').dataset.t = target;
+      pos = 0; elapsed = 0; render();
+    }
+
+    function matchWpm() {
+      const sid = $('scene').value;
+      const sc = data.scenes.filter((s) => !sid || s.id === sid);
+      const n = sc.reduce((a, s) => a + s.subs.reduce((b, u) => b + u.text.split(/\s+/).filter(Boolean).length, 0), 0);
+      const t = sc.reduce((a, s) => a + s.audioDur, 0);
+      const pauses = $('pausesT').checked ? sc.reduce((a, s) => a + s.subs.filter((u) => /[.!?]$/.test(u.text)).length, 0) * 0.45 : 0;
+      return Math.round((n / Math.max(1, t - pauses)) * 60);
+    }
+
+    function render() {
+      const i = Math.min(words.length - 1, Math.floor(pos));
+      const w = words[Math.max(0, i)]; if (!w) return;
+      const li = w.li, L = lines[li];
+      document.querySelectorAll('.ln.cur, .ln.near').forEach((e) => e.classList.remove('cur', 'near'));
+      $('ln' + li).classList.add('cur');
+      [li - 1, li + 1].forEach((k) => { const e = $('ln' + k); if (e) e.classList.add('near'); });
+      document.querySelectorAll('.w.read, .w.now').forEach((e) => e.classList.remove('read', 'now'));
+      for (let k = L.first; k < L.first + L.n; k++) { const e = $('w' + k); if (k < i) e.classList.add('read'); else if (k === i && playing) e.classList.add('now'); }
+      // Smooth scroll: interpolate between this line's and the next line's offset.
+      const el = $('ln' + li), nx = $('ln' + (li + 1));
+      const f = Math.min(1, Math.max(0, (pos - L.first) / L.n));
+      const firstRow = parseFloat(getComputedStyle(el).fontSize) * 0.66; // centre of the line's first row
+      const y = el.offsetTop + firstRow + (nx && playing ? (nx.offsetTop - el.offsetTop) * f : 0);
+      const bandY = $('prompter').clientHeight * (Number($('bandPos').value) / 100);
+      $('band').style.top = bandY + 'px';
+      $('track').style.transform = `translateY(${bandY - y}px)${$('mirrorT').checked ? ' scaleX(-1)' : ''}`;
+      $('hScene').textContent = L.scene.label;
+      $('hEl').textContent = fmt(elapsed);
+      const t = Number($('hTarget').dataset.t || 0);
+      $('hTargetChip').className = 'chip ' + (elapsed > t + 1 ? 'late' : elapsed > 0 ? 'ok' : '');
+    }
+
+    function tick(now) {
+      if (!playing) return;
+      const dt = Math.min(0.1, (now - last) / 1000); last = now;
+      elapsed += dt;
+      if (hold > 0) hold -= dt;
+      else {
+        const before = Math.floor(pos);
+        pos += dt * Number($('wpm').value) / 60;
+        const w = words[before];
+        if ($('pausesT').checked && Math.floor(pos) > before && w && w.end) hold = 0.45;
+      }
+      if (pos >= words.length) { pos = words.length - 0.001; stop(); }
+      render();
+      requestAnimationFrame(tick);
+    }
+
+    async function start() {
+      if (playing) return;
+      if (pos >= words.length - 0.01) { pos = 0; elapsed = 0; }
+      if ($('countT').checked) {
+        const c = $('count'); c.style.display = 'flex';
+        for (const n of [3, 2, 1]) { c.textContent = n; await new Promise((r) => setTimeout(r, 650)); }
+        c.style.display = 'none';
+      }
+      playing = true; last = performance.now(); $('play').textContent = '❚❚ Pause';
+      requestAnimationFrame(tick);
+    }
+    function stop() { playing = false; $('play').textContent = '▶ Start'; if (rec && rec.state === 'recording') toggleRec(); render(); }
+
+    // ---- mic recording
+    let rec = null, chunks = [], stream = null, takeN = {}, meterRaf = 0;
+    async function toggleRec() {
+      if (rec && rec.state === 'recording') { rec.stop(); return; }
+      try { stream = stream || await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
+      catch (e) { alert('Microphone not available: ' + e.message); return; }
+      const ac = new AudioContext(), an = ac.createAnalyser(); ac.createMediaStreamSource(stream).connect(an); an.fftSize = 512;
+      const buf = new Uint8Array(an.fftSize);
+      const loop = () => { an.getByteTimeDomainData(buf); let m = 0; buf.forEach((v) => (m = Math.max(m, Math.abs(v - 128)))); $('meter').firstElementChild.style.width = Math.min(100, m / 1.28) + '%'; $('meter').firstElementChild.style.background = m > 120 ? '#ef4444' : '#34d399'; meterRaf = requestAnimationFrame(loop); };
+      loop();
+      chunks = []; rec = new MediaRecorder(stream);
+      const scene = ($('scene').value || 'all').toUpperCase();
+      rec.ondataavailable = (e) => chunks.push(e.data);
+      rec.onstop = () => {
+        cancelAnimationFrame(meterRaf); ac.close(); $('meter').firstElementChild.style.width = 0;
+        $('rec').classList.remove('on'); $('rec').textContent = '● Record';
+        takeN[scene] = (takeN[scene] || 0) + 1;
+        const name = `${scene}-vo-take${takeN[scene]}.webm`, url = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType }));
+        if ($('takes').querySelector('p.stat')) $('takes').innerHTML = '';
+        $('takes').insertAdjacentHTML('afterbegin', `<div class="take"><b>${name}</b><span class="stat">${fmt(elapsed)} · target ${$('hTarget').textContent}</span><audio controls src="${url}"></audio><a class="btn" href="${url}" download="${name}">⬇ Download</a></div>`);
+      };
+      rec.start(); $('rec').classList.add('on'); $('rec').textContent = '■ Stop recording';
+      pos = 0; elapsed = 0; render(); start();
+    }
+
+    // ---- settings
+    const bind = (id, key, def, on) => { const e = $(id); const v = P[key] ?? def; if (e.type === 'checkbox') e.checked = v; else e.value = v; e.addEventListener('input', () => { P[key] = e.type === 'checkbox' ? e.checked : e.value; save(); on && on(); render(); }); on && on(); };
+    const applySize = () => { $('track').style.fontSize = $('size').value + 'px'; $('sizeV').textContent = $('size').value + 'px'; };
+    $('wpm').addEventListener('input', () => ($('wpmV').textContent = $('wpm').value + ' wpm'));
+
+    fetch('/video/scenes.json?v={{APP_VERSION}}').then((r) => r.json()).then((d) => {
+      data = d;
+      $('scene').innerHTML += d.scenes.map((s) => `<option value="${s.id}">${esc(s.label)}</option>`).join('');
+      $('scene').value = P.scene || '';
+      build();
+      bind('wpm', 'wpm', 160, () => ($('wpmV').textContent = $('wpm').value + ' wpm'));
+      bind('size', 'size', 56, applySize);
+      bind('bandPos', 'band', 38);
+      bind('focusT', 'focus', true, () => document.body.classList.toggle('focus', $('focusT').checked));
+      bind('pausesT', 'pauses', true);
+      bind('mirrorT', 'mirror', false);
+      bind('countT', 'count', true);
+      render();
+    });
+    $('scene').onchange = () => { P.scene = $('scene').value; save(); stop(); build(); };
+    $('matchSpeed').onclick = () => { $('wpm').value = matchWpm(); $('wpm').dispatchEvent(new Event('input')); };
+    $('play').onclick = () => (playing ? stop() : start());
+    $('restart').onclick = () => { stop(); pos = 0; elapsed = 0; render(); };
+    $('rec').onclick = toggleRec;
+    $('full').onclick = () => { document.body.classList.toggle('full'); if (document.body.classList.contains('full')) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.().catch(() => {}); setTimeout(render, 120); };
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) document.body.classList.remove('full'); setTimeout(render, 120); });
+    window.addEventListener('resize', () => data && render());
+    $('prompter').addEventListener('wheel', (e) => { e.preventDefault(); pos = Math.max(0, Math.min(words.length - 0.001, pos + Math.sign(e.deltaY) * 3)); render(); }, { passive: false });
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName) && e.target.type !== 'range' && e.target.type !== 'checkbox') return;
+      const lineJump = (d) => { const li = words[Math.floor(pos)].li + d; if (lines[li]) { pos = lines[li].first; render(); } };
+      const k = e.key;
+      if (k === ' ') { e.preventDefault(); playing ? stop() : start(); }
+      else if (k === 'ArrowDown') { e.preventDefault(); lineJump(1); }
+      else if (k === 'ArrowUp') { e.preventDefault(); lineJump(-1); }
+      else if (k === 'ArrowRight' || k === 'ArrowLeft') { e.preventDefault(); $('wpm').value = Number($('wpm').value) + (k === 'ArrowRight' ? 5 : -5); $('wpm').dispatchEvent(new Event('input')); }
+      else if (k === 'r' || k === 'R') $('restart').click();
+      else if (k === 'f' || k === 'F') $('full').click();
+      else if (k === 'n' || k === 'N') { const o = $('scene'); o.selectedIndex = (o.selectedIndex + 1) % o.options.length; o.onchange(); }
+      else if (k === 'Escape' && document.body.classList.contains('full')) $('full').click();
+    });
+  </script>
+</body>
+</html>

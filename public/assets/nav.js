@@ -11,6 +11,7 @@
         { href: '/script?view=play', label: '🎞️ Screenplay', key: 'screenplay' },
         { href: '/design', label: '🎨 Design', key: 'design' },
         { href: '/shotlist', label: '🎥 Shotlist', key: 'shotlist' },
+        { href: '/studio', label: '🎙️ Voiceover Studio', key: 'studio' },
         { href: '/competitor', label: '🆚 Competitor', key: 'competitor' },
       ],
     },
