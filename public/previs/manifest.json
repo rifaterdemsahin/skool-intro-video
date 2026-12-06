@@ -1,6 +1,6 @@
 {
   "model": "black-forest-labs/FLUX-1-schnell",
-  "budget_usd": 2.0,
+  "budget_usd": 2,
   "frames": [
     {
       "id": "S1",
@@ -99,7 +99,7 @@
       "path": "Path B · Forward Deployed Engineers",
       "framing": "Face + B-roll",
       "stage": "S6 · Path B: Forward Deployed Engineer",
-      "title": "PATH B · Recruiter calls · 30k LinkedIn network · about 1% of contractors · 40+ contracts delivered",
+      "title": "PATH B · Forward Deployed Engineer",
       "vo": "I've ridden the tech waves before. My LinkedIn network is about 30,000 people, and I'm one of about 1 percent of contractors worldwide who have delivered 40-plus contracts. That's why we help you get recruiter calls, and give you tools to win enterprise customers, like live overlay tools. I've used AI agents to build this myself—humans and automations working together. And there isn't just one role to aim for. Many new roles are opening up, such as the forward deployed engineer. Focus on getting certifications, and we'll help you find your path.",
       "visual": "Face left; a three-column card on the right: CONTRACT / BUSINESS / EMPLOYEE, each card lights up as it's named.",
       "feel": "ambition, momentum, opportunity",

@@ -1,0 +1,11 @@
+{
+  "versions": [
+    {
+      "version": "v5",
+      "render": "/video/renders/skool-intro-v5.mp4",
+      "frames": 123,
+      "totalDuration": 260.43,
+      "createdAt": "2026-12-06T00:15:18.444Z"
+    }
+  ]
+}

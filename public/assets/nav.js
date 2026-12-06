@@ -30,6 +30,8 @@
         { href: '/player', label: '▶️ Player', key: 'player' },
         { href: '/review', label: '📝 Review', key: 'review' },
         { href: '/critic', label: '🎭 Critic & EDL', key: 'critic' },
+        { href: '/frames', label: '🖼️ Frames', key: 'frames' },
+        { href: '/recommendations', label: '💡 Recommendations', key: 'recommendations' },
         { href: '/ai-studio-feedback', label: '🤖 AI Studio', key: 'ai-studio-feedback' },
         { href: '/videos', label: '🎬 Videos', key: 'videos' },
       ],
