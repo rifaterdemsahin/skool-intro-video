@@ -1,0 +1,25 @@
+{
+  "versions": [
+    {
+      "version": "v5",
+      "render": "/video/renders/skool-intro-v5.mp4",
+      "frames": 123,
+      "totalDuration": 260.43,
+      "createdAt": "2026-12-06T00:15:18.444Z"
+    },
+    {
+      "version": "v6",
+      "render": "/video/renders/skool-intro-v6.mp4",
+      "frames": 155,
+      "totalDuration": 270.96,
+      "createdAt": "2026-12-06T01:13:03.080Z"
+    },
+    {
+      "version": "v7",
+      "render": "/video/renders/skool-intro-v7.mp4",
+      "frames": 155,
+      "totalDuration": 283.34,
+      "createdAt": "2026-12-06T01:57:52.482Z"
+    }
+  ]
+}

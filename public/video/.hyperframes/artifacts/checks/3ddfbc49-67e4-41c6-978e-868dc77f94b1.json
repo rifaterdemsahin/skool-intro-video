@@ -1,0 +1,1230 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 17,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "duplicate_media_discovery_risk",
+        "severity": "warning",
+        "message": "Detected 11 matching img entries with the same source/start/duration.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/rifaterdemsahin/projects/skool-intro-video/public/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
+      },
+      {
+        "code": "duplicate_media_discovery_risk",
+        "severity": "warning",
+        "message": "Detected 2 matching img entries with the same source/start/duration.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/rifaterdemsahin/projects/skool-intro-video/public/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 2556 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/rifaterdemsahin/projects/skool-intro-video/public/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 13 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/rifaterdemsahin/projects/skool-intro-video/public/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s1\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s1",
+        "dataAttributes": {},
+        "sourceFile": "/Users/rifaterdemsahin/projects/skool-intro-video/public/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s2\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s2",
+        "dataAttributes": {},
+        "sourceFile": "/Users/rifaterdemsahin/projects/skool-intro-video/public/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s2\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s3\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s3",
+        "dataAttributes": {},
+        "sourceFile": "/Users/rifaterdemsahin/projects/skool-intro-video/public/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s3\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s4\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s4",
+        "dataAttributes": {},
+        "sourceFile": "/Users/rifaterdemsahin/projects/skool-intro-video/public/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s4\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s5\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s5",
+        "dataAttributes": {},
+        "sourceFile": "/Users/rifaterdemsahin/projects/skool-intro-video/public/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s5\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s6\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s6",
+        "dataAttributes": {},
+        "sourceFile": "/Users/rifaterdemsahin/projects/skool-intro-video/public/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s6\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s7\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s7",
+        "dataAttributes": {},
+        "sourceFile": "/Users/rifaterdemsahin/projects/skool-intro-video/public/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s7\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s8\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s8",
+        "dataAttributes": {},
+        "sourceFile": "/Users/rifaterdemsahin/projects/skool-intro-video/public/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s8\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s9\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s9",
+        "dataAttributes": {},
+        "sourceFile": "/Users/rifaterdemsahin/projects/skool-intro-video/public/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s9\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s10\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s10",
+        "dataAttributes": {},
+        "sourceFile": "/Users/rifaterdemsahin/projects/skool-intro-video/public/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s10\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s11\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s11",
+        "dataAttributes": {},
+        "sourceFile": "/Users/rifaterdemsahin/projects/skool-intro-video/public/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s11\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"wipe\"> is a timeline element that contains nested <div id=\"wipe-panel\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#wipe",
+        "dataAttributes": {},
+        "sourceFile": "/Users/rifaterdemsahin/projects/skool-intro-video/public/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"wipe\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"progress\"> is a timeline element that contains nested <div id=\"progress-fill\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#progress",
+        "dataAttributes": {},
+        "sourceFile": "/Users/rifaterdemsahin/projects/skool-intro-video/public/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"progress\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 16,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 14.468,
+        "selector": "#s2 > div:nth-of-type(1) > div:nth-of-type(1) > img:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -8.35,
+          "top": -4.7,
+          "right": 1928.35,
+          "bottom": 1084.7,
+          "width": 1936.7,
+          "height": 1089.4
+        },
+        "containerSelector": "#s2 > div:nth-of-type(1) > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 8.35,
+          "right": 8.35,
+          "top": 4.7,
+          "bottom": 4.7
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hf-media-2",
+          "data-color-grading": "{\"preset\":null,\"intensity\":1,\"adjust\":{\"exposure\":-0.12,\"contrast\":0.05,\"highlights\":0,\"shadows\":0,\"whites\":0,\"blacks\":0,\"temperature\":-0.3,\"tint\":0.04,\"vibrance\":0,\"saturation\":-0.55},\"details\":{\"vignette\":0.3,\"vignetteMidpoint\":0.5,\"vignetteRoundness\":0,\"vignetteFeather\":0.65,\"grain\":0,\"grainSize\":0.25,\"grainRoughness\":0.5},\"effects\":{\"blur\":0,\"pixelate\":0,\"chromaBleed\":0,\"tapeDamage\":0,\"tapeTracking\":0,\"tapeNoise\":1,\"tapeSpeed\":0.5,\"filmArtifacts\":0,\"halftone\":0,\"halftoneSize\":0,\"twoInkPrint\":0,\"twoInkPrintSize\":0,\"ascii\":0,\"asciiSize\":0.06578947368421052,\"asciiInvert\":0,\"asciiStyle\":0,\"asciiColor\":1,\"asciiRotation\":0,\"dither\":0,\"ditherSize\":0,\"bloom\":0,\"bloomRadius\":8,\"monoScreen\":0,\"monoScreenSize\":0,\"monoScreenAngle\":0,\"monoScreenSpread\":0,\"monoScreenShape\":0,\"monoScreenInvert\":0,\"scanlines\":0,\"scanlineCount\":0,\"scanlineSoftness\":0,\"chromaticAberration\":0,\"chromaticAngle\":0,\"crtCurvature\":0,\"digitalGlitch\":0,\"digitalGlitchColorSplit\":0,\"digitalGlitchLineTear\":0,\"digitalGlitchPixelate\":0,\"digitalGlitchBlockAmount\":0,\"digitalGlitchBlockDisplacement\":0,\"digitalGlitchBlockOpacity\":0,\"digitalGlitchSpeed\":0,\"engraving\":0,\"engravingSpacing\":0.4117647058823529,\"engravingMinThickness\":0.2,\"engravingMaxThickness\":0.4571428571428572,\"engravingAngle\":0.25,\"engravingContrast\":0.4666666666666667,\"engravingSharpness\":0.59,\"engravingWave\":0.2,\"engravingWaveFrequency\":0.2222222222222222,\"crosshatch\":0,\"crosshatchSpacing\":0.28,\"crosshatchThickness\":0.25,\"crosshatchAngle\":0.25,\"crosshatchContrast\":0.3333333333333333,\"crosshatchEdges\":0.5,\"crosshatchLineWeight\":0,\"crosshatchWave\":0.33,\"crosshatchWaveFrequency\":0.2222222222222222,\"kuwahara\":0,\"kuwaharaRadius\":0.14285714285714285,\"kuwaharaSharpness\":0.3125,\"kuwaharaSaturation\":0.5},\"lut\":null,\"colorSpace\":\"rec709\"}",
+          "data-hf-id": "hf-x3x6",
+          "data-hf-authored-opacity": "",
+          "data-hf-color-grading-source-hidden": "true"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -8.35,
+          "y": -4.7,
+          "width": 1936.7,
+          "height": 1089.4
+        },
+        "firstSeen": 14.468,
+        "lastSeen": 43.405,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          14.468,
+          43.405
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 14.468,
+        "selector": "#s2 > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -10.83,
+          "top": 119.64,
+          "right": 588.52,
+          "bottom": 921.89,
+          "width": 599.35,
+          "height": 802.25
+        },
+        "containerSelector": "#s2 > div:nth-of-type(1) > div:nth-of-type(4)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 96,
+          "top": 206,
+          "right": 486,
+          "bottom": 726,
+          "width": 390,
+          "height": 520
+        },
+        "overflow": {
+          "left": 106.83,
+          "right": 102.52,
+          "top": 86.36,
+          "bottom": 195.89
+        },
+        "dataAttributes": {
+          "data-hf-id": "hf-wcpl"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -10.83,
+          "y": 119.64,
+          "width": 599.35,
+          "height": 802.25
+        },
+        "firstSeen": 14.468,
+        "lastSeen": 43.405,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          14.468,
+          43.405
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 72.342,
+        "selector": "#s3 > div:nth-of-type(1) > div:nth-of-type(1) > img:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -33.5,
+          "top": -18.85,
+          "right": 1953.5,
+          "bottom": 1098.85,
+          "width": 1987.01,
+          "height": 1117.69
+        },
+        "containerSelector": "#s3 > div:nth-of-type(1) > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 33.5,
+          "right": 33.5,
+          "top": 18.85,
+          "bottom": 18.85
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hf-media-8",
+          "data-color-grading": "{\"preset\":null,\"intensity\":1,\"adjust\":{\"exposure\":-0.12,\"contrast\":0.05,\"highlights\":0,\"shadows\":0,\"whites\":0,\"blacks\":0,\"temperature\":-0.3,\"tint\":0.04,\"vibrance\":0,\"saturation\":-0.55},\"details\":{\"vignette\":0.3,\"vignetteMidpoint\":0.5,\"vignetteRoundness\":0,\"vignetteFeather\":0.65,\"grain\":0,\"grainSize\":0.25,\"grainRoughness\":0.5},\"effects\":{\"blur\":0,\"pixelate\":0,\"chromaBleed\":0,\"tapeDamage\":0,\"tapeTracking\":0,\"tapeNoise\":1,\"tapeSpeed\":0.5,\"filmArtifacts\":0,\"halftone\":0,\"halftoneSize\":0,\"twoInkPrint\":0,\"twoInkPrintSize\":0,\"ascii\":0,\"asciiSize\":0.06578947368421052,\"asciiInvert\":0,\"asciiStyle\":0,\"asciiColor\":1,\"asciiRotation\":0,\"dither\":0,\"ditherSize\":0,\"bloom\":0,\"bloomRadius\":8,\"monoScreen\":0,\"monoScreenSize\":0,\"monoScreenAngle\":0,\"monoScreenSpread\":0,\"monoScreenShape\":0,\"monoScreenInvert\":0,\"scanlines\":0,\"scanlineCount\":0,\"scanlineSoftness\":0,\"chromaticAberration\":0,\"chromaticAngle\":0,\"crtCurvature\":0,\"digitalGlitch\":0,\"digitalGlitchColorSplit\":0,\"digitalGlitchLineTear\":0,\"digitalGlitchPixelate\":0,\"digitalGlitchBlockAmount\":0,\"digitalGlitchBlockDisplacement\":0,\"digitalGlitchBlockOpacity\":0,\"digitalGlitchSpeed\":0,\"engraving\":0,\"engravingSpacing\":0.4117647058823529,\"engravingMinThickness\":0.2,\"engravingMaxThickness\":0.4571428571428572,\"engravingAngle\":0.25,\"engravingContrast\":0.4666666666666667,\"engravingSharpness\":0.59,\"engravingWave\":0.2,\"engravingWaveFrequency\":0.2222222222222222,\"crosshatch\":0,\"crosshatchSpacing\":0.28,\"crosshatchThickness\":0.25,\"crosshatchAngle\":0.25,\"crosshatchContrast\":0.3333333333333333,\"crosshatchEdges\":0.5,\"crosshatchLineWeight\":0,\"crosshatchWave\":0.33,\"crosshatchWaveFrequency\":0.2222222222222222,\"kuwahara\":0,\"kuwaharaRadius\":0.14285714285714285,\"kuwaharaSharpness\":0.3125,\"kuwaharaSaturation\":0.5},\"lut\":null,\"colorSpace\":\"rec709\"}",
+          "data-hf-id": "hf-1fma",
+          "data-hf-authored-opacity": "",
+          "data-hf-color-grading-source-hidden": "true"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -33.5,
+          "y": -18.85,
+          "width": 1987.01,
+          "height": 1117.69
+        },
+        "firstSeen": 72.342,
+        "lastSeen": 72.342,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          72.342
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 72.342,
+        "selector": "#s3 > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 35.39,
+          "top": 164.29,
+          "right": 527.14,
+          "bottom": 822.52,
+          "width": 491.75,
+          "height": 658.23
+        },
+        "containerSelector": "#s3 > div:nth-of-type(1) > div:nth-of-type(4)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 96,
+          "top": 206,
+          "right": 486,
+          "bottom": 726,
+          "width": 390,
+          "height": 520
+        },
+        "overflow": {
+          "left": 60.61,
+          "right": 41.14,
+          "top": 41.71,
+          "bottom": 96.52
+        },
+        "dataAttributes": {
+          "data-hf-id": "hf-xjmo"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 35.39,
+          "y": 164.29,
+          "width": 491.75,
+          "height": 658.23
+        },
+        "firstSeen": 72.342,
+        "lastSeen": 72.342,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          72.342
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 101.278,
+        "selector": "#s4 > div:nth-of-type(1) > div:nth-of-type(1) > img:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -18.24,
+          "top": -10.26,
+          "right": 1938.24,
+          "bottom": 1090.26,
+          "width": 1956.48,
+          "height": 1100.52
+        },
+        "containerSelector": "#s4 > div:nth-of-type(1) > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 18.24,
+          "right": 18.24,
+          "top": 10.26,
+          "bottom": 10.26
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hf-media-10",
+          "data-color-grading": "{\"preset\":null,\"intensity\":1,\"adjust\":{\"exposure\":-0.12,\"contrast\":0.05,\"highlights\":0,\"shadows\":0,\"whites\":0,\"blacks\":0,\"temperature\":-0.3,\"tint\":0.04,\"vibrance\":0,\"saturation\":-0.55},\"details\":{\"vignette\":0.3,\"vignetteMidpoint\":0.5,\"vignetteRoundness\":0,\"vignetteFeather\":0.65,\"grain\":0,\"grainSize\":0.25,\"grainRoughness\":0.5},\"effects\":{\"blur\":0,\"pixelate\":0,\"chromaBleed\":0,\"tapeDamage\":0,\"tapeTracking\":0,\"tapeNoise\":1,\"tapeSpeed\":0.5,\"filmArtifacts\":0,\"halftone\":0,\"halftoneSize\":0,\"twoInkPrint\":0,\"twoInkPrintSize\":0,\"ascii\":0,\"asciiSize\":0.06578947368421052,\"asciiInvert\":0,\"asciiStyle\":0,\"asciiColor\":1,\"asciiRotation\":0,\"dither\":0,\"ditherSize\":0,\"bloom\":0,\"bloomRadius\":8,\"monoScreen\":0,\"monoScreenSize\":0,\"monoScreenAngle\":0,\"monoScreenSpread\":0,\"monoScreenShape\":0,\"monoScreenInvert\":0,\"scanlines\":0,\"scanlineCount\":0,\"scanlineSoftness\":0,\"chromaticAberration\":0,\"chromaticAngle\":0,\"crtCurvature\":0,\"digitalGlitch\":0,\"digitalGlitchColorSplit\":0,\"digitalGlitchLineTear\":0,\"digitalGlitchPixelate\":0,\"digitalGlitchBlockAmount\":0,\"digitalGlitchBlockDisplacement\":0,\"digitalGlitchBlockOpacity\":0,\"digitalGlitchSpeed\":0,\"engraving\":0,\"engravingSpacing\":0.4117647058823529,\"engravingMinThickness\":0.2,\"engravingMaxThickness\":0.4571428571428572,\"engravingAngle\":0.25,\"engravingContrast\":0.4666666666666667,\"engravingSharpness\":0.59,\"engravingWave\":0.2,\"engravingWaveFrequency\":0.2222222222222222,\"crosshatch\":0,\"crosshatchSpacing\":0.28,\"crosshatchThickness\":0.25,\"crosshatchAngle\":0.25,\"crosshatchContrast\":0.3333333333333333,\"crosshatchEdges\":0.5,\"crosshatchLineWeight\":0,\"crosshatchWave\":0.33,\"crosshatchWaveFrequency\":0.2222222222222222,\"kuwahara\":0,\"kuwaharaRadius\":0.14285714285714285,\"kuwaharaSharpness\":0.3125,\"kuwaharaSaturation\":0.5},\"lut\":null,\"colorSpace\":\"rec709\"}",
+          "data-hf-id": "hf-0g42",
+          "data-hf-authored-opacity": "",
+          "data-hf-color-grading-source-hidden": "true"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -18.24,
+          "y": -10.26,
+          "width": 1956.48,
+          "height": 1100.52
+        },
+        "firstSeen": 101.278,
+        "lastSeen": 101.278,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          101.278
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 101.278,
+        "selector": "#s4 > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 95.75,
+          "top": 206.35,
+          "right": 486.12,
+          "bottom": 728.89,
+          "width": 390.37,
+          "height": 522.53
+        },
+        "containerSelector": "#s4 > div:nth-of-type(1) > div:nth-of-type(4)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 96,
+          "top": 206,
+          "right": 486,
+          "bottom": 726,
+          "width": 390,
+          "height": 520
+        },
+        "overflow": {
+          "bottom": 2.89
+        },
+        "dataAttributes": {
+          "data-hf-id": "hf-x5bn"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 95.75,
+          "y": 206.35,
+          "width": 390.37,
+          "height": 522.53
+        },
+        "firstSeen": 101.278,
+        "lastSeen": 101.278,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          101.278
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 130.215,
+        "selector": "#s5 > div:nth-of-type(1) > div:nth-of-type(1) > img:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -41.57,
+          "top": -23.38,
+          "right": 1961.57,
+          "bottom": 1103.38,
+          "width": 2003.14,
+          "height": 1126.76
+        },
+        "containerSelector": "#s5 > div:nth-of-type(1) > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 41.57,
+          "right": 41.57,
+          "top": 23.38,
+          "bottom": 23.38
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hf-media-12",
+          "data-color-grading": "{\"preset\":null,\"intensity\":1,\"adjust\":{\"exposure\":-0.12,\"contrast\":0.05,\"highlights\":0,\"shadows\":0,\"whites\":0,\"blacks\":0,\"temperature\":-0.3,\"tint\":0.04,\"vibrance\":0,\"saturation\":-0.55},\"details\":{\"vignette\":0.3,\"vignetteMidpoint\":0.5,\"vignetteRoundness\":0,\"vignetteFeather\":0.65,\"grain\":0,\"grainSize\":0.25,\"grainRoughness\":0.5},\"effects\":{\"blur\":0,\"pixelate\":0,\"chromaBleed\":0,\"tapeDamage\":0,\"tapeTracking\":0,\"tapeNoise\":1,\"tapeSpeed\":0.5,\"filmArtifacts\":0,\"halftone\":0,\"halftoneSize\":0,\"twoInkPrint\":0,\"twoInkPrintSize\":0,\"ascii\":0,\"asciiSize\":0.06578947368421052,\"asciiInvert\":0,\"asciiStyle\":0,\"asciiColor\":1,\"asciiRotation\":0,\"dither\":0,\"ditherSize\":0,\"bloom\":0,\"bloomRadius\":8,\"monoScreen\":0,\"monoScreenSize\":0,\"monoScreenAngle\":0,\"monoScreenSpread\":0,\"monoScreenShape\":0,\"monoScreenInvert\":0,\"scanlines\":0,\"scanlineCount\":0,\"scanlineSoftness\":0,\"chromaticAberration\":0,\"chromaticAngle\":0,\"crtCurvature\":0,\"digitalGlitch\":0,\"digitalGlitchColorSplit\":0,\"digitalGlitchLineTear\":0,\"digitalGlitchPixelate\":0,\"digitalGlitchBlockAmount\":0,\"digitalGlitchBlockDisplacement\":0,\"digitalGlitchBlockOpacity\":0,\"digitalGlitchSpeed\":0,\"engraving\":0,\"engravingSpacing\":0.4117647058823529,\"engravingMinThickness\":0.2,\"engravingMaxThickness\":0.4571428571428572,\"engravingAngle\":0.25,\"engravingContrast\":0.4666666666666667,\"engravingSharpness\":0.59,\"engravingWave\":0.2,\"engravingWaveFrequency\":0.2222222222222222,\"crosshatch\":0,\"crosshatchSpacing\":0.28,\"crosshatchThickness\":0.25,\"crosshatchAngle\":0.25,\"crosshatchContrast\":0.3333333333333333,\"crosshatchEdges\":0.5,\"crosshatchLineWeight\":0,\"crosshatchWave\":0.33,\"crosshatchWaveFrequency\":0.2222222222222222,\"kuwahara\":0,\"kuwaharaRadius\":0.14285714285714285,\"kuwaharaSharpness\":0.3125,\"kuwaharaSaturation\":0.5},\"lut\":null,\"colorSpace\":\"rec709\"}",
+          "data-hf-id": "hf-fgz6",
+          "data-hf-authored-opacity": "",
+          "data-hf-color-grading-source-hidden": "true"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -41.57,
+          "y": -23.38,
+          "width": 2003.14,
+          "height": 1126.76
+        },
+        "firstSeen": 130.215,
+        "lastSeen": 130.215,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          130.215
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 130.215,
+        "selector": "#s5 > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -19.33,
+          "top": 112.73,
+          "right": 596.69,
+          "bottom": 937.29,
+          "width": 616.01,
+          "height": 824.56
+        },
+        "containerSelector": "#s5 > div:nth-of-type(1) > div:nth-of-type(4)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 96,
+          "top": 206,
+          "right": 486,
+          "bottom": 726,
+          "width": 390,
+          "height": 520
+        },
+        "overflow": {
+          "left": 115.33,
+          "right": 110.69,
+          "top": 93.27,
+          "bottom": 211.29
+        },
+        "dataAttributes": {
+          "data-hf-id": "hf-v5si"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -19.33,
+          "y": 112.73,
+          "width": 616.01,
+          "height": 824.56
+        },
+        "firstSeen": 130.215,
+        "lastSeen": 130.215,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          130.215
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 159.152,
+        "selector": "#s6 > div:nth-of-type(1) > div:nth-of-type(1) > img:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -40.9,
+          "top": -23,
+          "right": 1960.9,
+          "bottom": 1103,
+          "width": 2001.79,
+          "height": 1126.01
+        },
+        "containerSelector": "#s6 > div:nth-of-type(1) > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 40.9,
+          "right": 40.9,
+          "top": 23,
+          "bottom": 23
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hf-media-16",
+          "data-color-grading": "{\"preset\":null,\"intensity\":1,\"adjust\":{\"exposure\":-0.12,\"contrast\":0.05,\"highlights\":0,\"shadows\":0,\"whites\":0,\"blacks\":0,\"temperature\":-0.3,\"tint\":0.04,\"vibrance\":0,\"saturation\":-0.55},\"details\":{\"vignette\":0.3,\"vignetteMidpoint\":0.5,\"vignetteRoundness\":0,\"vignetteFeather\":0.65,\"grain\":0,\"grainSize\":0.25,\"grainRoughness\":0.5},\"effects\":{\"blur\":0,\"pixelate\":0,\"chromaBleed\":0,\"tapeDamage\":0,\"tapeTracking\":0,\"tapeNoise\":1,\"tapeSpeed\":0.5,\"filmArtifacts\":0,\"halftone\":0,\"halftoneSize\":0,\"twoInkPrint\":0,\"twoInkPrintSize\":0,\"ascii\":0,\"asciiSize\":0.06578947368421052,\"asciiInvert\":0,\"asciiStyle\":0,\"asciiColor\":1,\"asciiRotation\":0,\"dither\":0,\"ditherSize\":0,\"bloom\":0,\"bloomRadius\":8,\"monoScreen\":0,\"monoScreenSize\":0,\"monoScreenAngle\":0,\"monoScreenSpread\":0,\"monoScreenShape\":0,\"monoScreenInvert\":0,\"scanlines\":0,\"scanlineCount\":0,\"scanlineSoftness\":0,\"chromaticAberration\":0,\"chromaticAngle\":0,\"crtCurvature\":0,\"digitalGlitch\":0,\"digitalGlitchColorSplit\":0,\"digitalGlitchLineTear\":0,\"digitalGlitchPixelate\":0,\"digitalGlitchBlockAmount\":0,\"digitalGlitchBlockDisplacement\":0,\"digitalGlitchBlockOpacity\":0,\"digitalGlitchSpeed\":0,\"engraving\":0,\"engravingSpacing\":0.4117647058823529,\"engravingMinThickness\":0.2,\"engravingMaxThickness\":0.4571428571428572,\"engravingAngle\":0.25,\"engravingContrast\":0.4666666666666667,\"engravingSharpness\":0.59,\"engravingWave\":0.2,\"engravingWaveFrequency\":0.2222222222222222,\"crosshatch\":0,\"crosshatchSpacing\":0.28,\"crosshatchThickness\":0.25,\"crosshatchAngle\":0.25,\"crosshatchContrast\":0.3333333333333333,\"crosshatchEdges\":0.5,\"crosshatchLineWeight\":0,\"crosshatchWave\":0.33,\"crosshatchWaveFrequency\":0.2222222222222222,\"kuwahara\":0,\"kuwaharaRadius\":0.14285714285714285,\"kuwaharaSharpness\":0.3125,\"kuwaharaSaturation\":0.5},\"lut\":null,\"colorSpace\":\"rec709\"}",
+          "data-hf-id": "hf-hn1u",
+          "data-hf-authored-opacity": "",
+          "data-hf-color-grading-source-hidden": "true"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -40.9,
+          "y": -23,
+          "width": 2001.79,
+          "height": 1126.01
+        },
+        "firstSeen": 159.152,
+        "lastSeen": 159.152,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          159.152
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 159.152,
+        "selector": "#s6 > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 35.56,
+          "top": 163.22,
+          "right": 529.88,
+          "bottom": 824.89,
+          "width": 494.32,
+          "height": 661.67
+        },
+        "containerSelector": "#s6 > div:nth-of-type(1) > div:nth-of-type(4)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 96,
+          "top": 206,
+          "right": 486,
+          "bottom": 726,
+          "width": 390,
+          "height": 520
+        },
+        "overflow": {
+          "left": 60.44,
+          "right": 43.88,
+          "top": 42.78,
+          "bottom": 98.89
+        },
+        "dataAttributes": {
+          "data-hf-id": "hf-urhh"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 35.56,
+          "y": 163.22,
+          "width": 494.32,
+          "height": 661.67
+        },
+        "firstSeen": 159.152,
+        "lastSeen": 159.152,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          159.152
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 188.088,
+        "selector": "#s7 > div:nth-of-type(1) > div:nth-of-type(1) > img:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -58.66,
+          "top": -32.99,
+          "right": 1978.66,
+          "bottom": 1112.99,
+          "width": 2037.31,
+          "height": 1145.99
+        },
+        "containerSelector": "#s7 > div:nth-of-type(1) > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 58.66,
+          "right": 58.66,
+          "top": 32.99,
+          "bottom": 32.99
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hf-media-20",
+          "data-color-grading": "{\"preset\":null,\"intensity\":1,\"adjust\":{\"exposure\":-0.12,\"contrast\":0.05,\"highlights\":0,\"shadows\":0,\"whites\":0,\"blacks\":0,\"temperature\":-0.3,\"tint\":0.04,\"vibrance\":0,\"saturation\":-0.55},\"details\":{\"vignette\":0.3,\"vignetteMidpoint\":0.5,\"vignetteRoundness\":0,\"vignetteFeather\":0.65,\"grain\":0,\"grainSize\":0.25,\"grainRoughness\":0.5},\"effects\":{\"blur\":0,\"pixelate\":0,\"chromaBleed\":0,\"tapeDamage\":0,\"tapeTracking\":0,\"tapeNoise\":1,\"tapeSpeed\":0.5,\"filmArtifacts\":0,\"halftone\":0,\"halftoneSize\":0,\"twoInkPrint\":0,\"twoInkPrintSize\":0,\"ascii\":0,\"asciiSize\":0.06578947368421052,\"asciiInvert\":0,\"asciiStyle\":0,\"asciiColor\":1,\"asciiRotation\":0,\"dither\":0,\"ditherSize\":0,\"bloom\":0,\"bloomRadius\":8,\"monoScreen\":0,\"monoScreenSize\":0,\"monoScreenAngle\":0,\"monoScreenSpread\":0,\"monoScreenShape\":0,\"monoScreenInvert\":0,\"scanlines\":0,\"scanlineCount\":0,\"scanlineSoftness\":0,\"chromaticAberration\":0,\"chromaticAngle\":0,\"crtCurvature\":0,\"digitalGlitch\":0,\"digitalGlitchColorSplit\":0,\"digitalGlitchLineTear\":0,\"digitalGlitchPixelate\":0,\"digitalGlitchBlockAmount\":0,\"digitalGlitchBlockDisplacement\":0,\"digitalGlitchBlockOpacity\":0,\"digitalGlitchSpeed\":0,\"engraving\":0,\"engravingSpacing\":0.4117647058823529,\"engravingMinThickness\":0.2,\"engravingMaxThickness\":0.4571428571428572,\"engravingAngle\":0.25,\"engravingContrast\":0.4666666666666667,\"engravingSharpness\":0.59,\"engravingWave\":0.2,\"engravingWaveFrequency\":0.2222222222222222,\"crosshatch\":0,\"crosshatchSpacing\":0.28,\"crosshatchThickness\":0.25,\"crosshatchAngle\":0.25,\"crosshatchContrast\":0.3333333333333333,\"crosshatchEdges\":0.5,\"crosshatchLineWeight\":0,\"crosshatchWave\":0.33,\"crosshatchWaveFrequency\":0.2222222222222222,\"kuwahara\":0,\"kuwaharaRadius\":0.14285714285714285,\"kuwaharaSharpness\":0.3125,\"kuwaharaSaturation\":0.5},\"lut\":null,\"colorSpace\":\"rec709\"}",
+          "data-hf-id": "hf-1kh6",
+          "data-hf-authored-opacity": "",
+          "data-hf-color-grading-source-hidden": "true"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -58.66,
+          "y": -32.99,
+          "width": 2037.31,
+          "height": 1145.99
+        },
+        "firstSeen": 188.088,
+        "lastSeen": 188.088,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          188.088
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 188.088,
+        "selector": "#s7 > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 88.52,
+          "top": 200.48,
+          "right": 493.07,
+          "bottom": 741.97,
+          "width": 404.54,
+          "height": 541.5
+        },
+        "containerSelector": "#s7 > div:nth-of-type(1) > div:nth-of-type(4)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 96,
+          "top": 206,
+          "right": 486,
+          "bottom": 726,
+          "width": 390,
+          "height": 520
+        },
+        "overflow": {
+          "left": 7.48,
+          "right": 7.07,
+          "top": 5.52,
+          "bottom": 15.97
+        },
+        "dataAttributes": {
+          "data-hf-id": "hf-vyek"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 88.52,
+          "y": 200.48,
+          "width": 404.54,
+          "height": 541.5
+        },
+        "firstSeen": 188.088,
+        "lastSeen": 188.088,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          188.088
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 217.025,
+        "selector": "#s9 > div:nth-of-type(1) > div:nth-of-type(1) > img:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -61.82,
+          "top": -34.78,
+          "right": 1981.82,
+          "bottom": 1114.78,
+          "width": 2043.65,
+          "height": 1149.55
+        },
+        "containerSelector": "#s9 > div:nth-of-type(1) > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 61.82,
+          "right": 61.82,
+          "top": 34.78,
+          "bottom": 34.78
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hf-media-25",
+          "data-color-grading": "{\"preset\":null,\"intensity\":1,\"adjust\":{\"exposure\":-0.12,\"contrast\":0.05,\"highlights\":0,\"shadows\":0,\"whites\":0,\"blacks\":0,\"temperature\":-0.3,\"tint\":0.04,\"vibrance\":0,\"saturation\":-0.55},\"details\":{\"vignette\":0.3,\"vignetteMidpoint\":0.5,\"vignetteRoundness\":0,\"vignetteFeather\":0.65,\"grain\":0,\"grainSize\":0.25,\"grainRoughness\":0.5},\"effects\":{\"blur\":0,\"pixelate\":0,\"chromaBleed\":0,\"tapeDamage\":0,\"tapeTracking\":0,\"tapeNoise\":1,\"tapeSpeed\":0.5,\"filmArtifacts\":0,\"halftone\":0,\"halftoneSize\":0,\"twoInkPrint\":0,\"twoInkPrintSize\":0,\"ascii\":0,\"asciiSize\":0.06578947368421052,\"asciiInvert\":0,\"asciiStyle\":0,\"asciiColor\":1,\"asciiRotation\":0,\"dither\":0,\"ditherSize\":0,\"bloom\":0,\"bloomRadius\":8,\"monoScreen\":0,\"monoScreenSize\":0,\"monoScreenAngle\":0,\"monoScreenSpread\":0,\"monoScreenShape\":0,\"monoScreenInvert\":0,\"scanlines\":0,\"scanlineCount\":0,\"scanlineSoftness\":0,\"chromaticAberration\":0,\"chromaticAngle\":0,\"crtCurvature\":0,\"digitalGlitch\":0,\"digitalGlitchColorSplit\":0,\"digitalGlitchLineTear\":0,\"digitalGlitchPixelate\":0,\"digitalGlitchBlockAmount\":0,\"digitalGlitchBlockDisplacement\":0,\"digitalGlitchBlockOpacity\":0,\"digitalGlitchSpeed\":0,\"engraving\":0,\"engravingSpacing\":0.4117647058823529,\"engravingMinThickness\":0.2,\"engravingMaxThickness\":0.4571428571428572,\"engravingAngle\":0.25,\"engravingContrast\":0.4666666666666667,\"engravingSharpness\":0.59,\"engravingWave\":0.2,\"engravingWaveFrequency\":0.2222222222222222,\"crosshatch\":0,\"crosshatchSpacing\":0.28,\"crosshatchThickness\":0.25,\"crosshatchAngle\":0.25,\"crosshatchContrast\":0.3333333333333333,\"crosshatchEdges\":0.5,\"crosshatchLineWeight\":0,\"crosshatchWave\":0.33,\"crosshatchWaveFrequency\":0.2222222222222222,\"kuwahara\":0,\"kuwaharaRadius\":0.14285714285714285,\"kuwaharaSharpness\":0.3125,\"kuwaharaSaturation\":0.5},\"lut\":null,\"colorSpace\":\"rec709\"}",
+          "data-hf-id": "hf-mky2",
+          "data-hf-authored-opacity": "",
+          "data-hf-color-grading-source-hidden": "true"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -61.82,
+          "y": -34.78,
+          "width": 2043.65,
+          "height": 1149.55
+        },
+        "firstSeen": 217.025,
+        "lastSeen": 217.025,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          217.025
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 217.025,
+        "selector": "#s9 > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 36,
+          "top": 160.18,
+          "right": 537.66,
+          "bottom": 831.67,
+          "width": 501.66,
+          "height": 671.49
+        },
+        "containerSelector": "#s9 > div:nth-of-type(1) > div:nth-of-type(4)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 96,
+          "top": 206,
+          "right": 486,
+          "bottom": 726,
+          "width": 390,
+          "height": 520
+        },
+        "overflow": {
+          "left": 60,
+          "right": 51.66,
+          "top": 45.82,
+          "bottom": 105.67
+        },
+        "dataAttributes": {
+          "data-hf-id": "hf-tkke"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 36,
+          "y": 160.18,
+          "width": 501.66,
+          "height": 671.49
+        },
+        "firstSeen": 217.025,
+        "lastSeen": 217.025,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          217.025
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 245.962,
+        "selector": "#s11 > div:nth-of-type(1) > div:nth-of-type(1) > img:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -32.16,
+          "top": -18.09,
+          "right": 1952.16,
+          "bottom": 1098.09,
+          "width": 1984.32,
+          "height": 1116.18
+        },
+        "containerSelector": "#s11 > div:nth-of-type(1) > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 32.16,
+          "right": 32.16,
+          "top": 18.09,
+          "bottom": 18.09
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hf-media-30",
+          "data-color-grading": "{\"preset\":null,\"intensity\":1,\"adjust\":{\"exposure\":-0.12,\"contrast\":0.05,\"highlights\":0,\"shadows\":0,\"whites\":0,\"blacks\":0,\"temperature\":-0.3,\"tint\":0.04,\"vibrance\":0,\"saturation\":-0.55},\"details\":{\"vignette\":0.3,\"vignetteMidpoint\":0.5,\"vignetteRoundness\":0,\"vignetteFeather\":0.65,\"grain\":0,\"grainSize\":0.25,\"grainRoughness\":0.5},\"effects\":{\"blur\":0,\"pixelate\":0,\"chromaBleed\":0,\"tapeDamage\":0,\"tapeTracking\":0,\"tapeNoise\":1,\"tapeSpeed\":0.5,\"filmArtifacts\":0,\"halftone\":0,\"halftoneSize\":0,\"twoInkPrint\":0,\"twoInkPrintSize\":0,\"ascii\":0,\"asciiSize\":0.06578947368421052,\"asciiInvert\":0,\"asciiStyle\":0,\"asciiColor\":1,\"asciiRotation\":0,\"dither\":0,\"ditherSize\":0,\"bloom\":0,\"bloomRadius\":8,\"monoScreen\":0,\"monoScreenSize\":0,\"monoScreenAngle\":0,\"monoScreenSpread\":0,\"monoScreenShape\":0,\"monoScreenInvert\":0,\"scanlines\":0,\"scanlineCount\":0,\"scanlineSoftness\":0,\"chromaticAberration\":0,\"chromaticAngle\":0,\"crtCurvature\":0,\"digitalGlitch\":0,\"digitalGlitchColorSplit\":0,\"digitalGlitchLineTear\":0,\"digitalGlitchPixelate\":0,\"digitalGlitchBlockAmount\":0,\"digitalGlitchBlockDisplacement\":0,\"digitalGlitchBlockOpacity\":0,\"digitalGlitchSpeed\":0,\"engraving\":0,\"engravingSpacing\":0.4117647058823529,\"engravingMinThickness\":0.2,\"engravingMaxThickness\":0.4571428571428572,\"engravingAngle\":0.25,\"engravingContrast\":0.4666666666666667,\"engravingSharpness\":0.59,\"engravingWave\":0.2,\"engravingWaveFrequency\":0.2222222222222222,\"crosshatch\":0,\"crosshatchSpacing\":0.28,\"crosshatchThickness\":0.25,\"crosshatchAngle\":0.25,\"crosshatchContrast\":0.3333333333333333,\"crosshatchEdges\":0.5,\"crosshatchLineWeight\":0,\"crosshatchWave\":0.33,\"crosshatchWaveFrequency\":0.2222222222222222,\"kuwahara\":0,\"kuwaharaRadius\":0.14285714285714285,\"kuwaharaSharpness\":0.3125,\"kuwaharaSaturation\":0.5},\"lut\":null,\"colorSpace\":\"rec709\"}",
+          "data-hf-id": "hf-abji",
+          "data-hf-authored-opacity": "",
+          "data-hf-color-grading-source-hidden": "true"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -32.16,
+          "y": -18.09,
+          "width": 1984.32,
+          "height": 1116.18
+        },
+        "firstSeen": 245.962,
+        "lastSeen": 245.962,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          245.962
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 245.962,
+        "selector": "#s11 > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -16.9,
+          "top": 114.7,
+          "right": 594.35,
+          "bottom": 932.89,
+          "width": 611.25,
+          "height": 818.19
+        },
+        "containerSelector": "#s11 > div:nth-of-type(1) > div:nth-of-type(4)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 96,
+          "top": 206,
+          "right": 486,
+          "bottom": 726,
+          "width": 390,
+          "height": 520
+        },
+        "overflow": {
+          "left": 112.9,
+          "right": 108.35,
+          "top": 91.3,
+          "bottom": 206.89
+        },
+        "dataAttributes": {
+          "data-hf-id": "hf-t6x7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -16.9,
+          "y": 114.7,
+          "width": 611.25,
+          "height": 818.19
+        },
+        "firstSeen": 245.962,
+        "lastSeen": 245.962,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          245.962
+        ]
+      }
+    ],
+    "duration": 260.43,
+    "samples": [
+      14.468,
+      43.405,
+      72.342,
+      101.278,
+      130.215,
+      159.152,
+      188.088,
+      217.025,
+      245.962
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 16,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.3:1; WCAG AA requires 3:1.",
+        "text": "🏫 Delivery Pilot on Skool",
+        "fg": "rgb(245,158,11)",
+        "bg": "rgb(199,201,207)",
+        "ratio": 1.3,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(155,100,7)",
+        "large": true,
+        "selector": "div > section:nth-of-type(2) > div > div:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(1) > div > b",
+        "dataAttributes": {
+          "data-hf-id": "hf-7tdn"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 783,
+          "y": 293,
+          "width": 368.953125,
+          "height": 42
+        },
+        "time": 14.468,
+        "times": [
+          14.468
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.49:1; WCAG AA requires 3:1.",
+        "text": "Live classroom & digital board",
+        "fg": "rgb(231,236,247)",
+        "bg": "rgb(193,195,199)",
+        "ratio": 1.49,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(105,107,112)",
+        "large": true,
+        "selector": "div > section:nth-of-type(2) > div > div:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(1) > div > span",
+        "dataAttributes": {
+          "data-hf-id": "hf-qbfa"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 783,
+          "y": 335,
+          "width": 359.1875,
+          "height": 33
+        },
+        "time": 14.468,
+        "times": [
+          14.468
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      14.468,
+      72.342,
+      130.215,
+      188.088,
+      245.962
+    ],
+    "checked": 79,
+    "passed": 77
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.4350000000000023,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

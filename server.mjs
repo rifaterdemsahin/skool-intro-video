@@ -2,7 +2,7 @@
 // Zero dependencies. Runs on Fly.io (see fly.toml) or locally with `npm start`.
 import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, createReadStream } from 'node:fs';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
@@ -35,7 +35,7 @@ const MIME = {
   '.ico': 'image/x-icon',
 };
 
-const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design']);
+const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar']);
 
 // ---------- script store ----------
 async function loadSeed(key) {
@@ -117,10 +117,25 @@ async function serveFile(res, baseDir, relPath) {
   if (!info.isFile()) return false;
   const ext = extname(target).toLowerCase();
   const type = MIME[ext] || 'application/octet-stream';
+  // Byte ranges for media so <video>/<audio> can seek (e.g. the /frames "play from here" button).
+  const range = res.req?.headers?.range;
+  if (range && /^(\.mp4|\.mp3|\.wav)$/.test(ext)) {
+    const m = /bytes=(\d*)-(\d*)/.exec(range);
+    let startB = m && m[1] ? Number(m[1]) : 0;
+    let endB = m && m[2] ? Number(m[2]) : info.size - 1;
+    if (!m || startB > endB || endB >= info.size) {
+      res.writeHead(416, { 'content-range': `bytes */${info.size}` });
+      res.end();
+      return true;
+    }
+    res.writeHead(206, { 'content-type': type, 'accept-ranges': 'bytes', 'content-range': `bytes ${startB}-${endB}/${info.size}`, 'content-length': endB - startB + 1, 'cache-control': 'no-cache' });
+    createReadStream(target, { start: startB, end: endB }).pipe(res);
+    return true;
+  }
   let body = await readFile(target);
   // Stamp the app version into pages automatically (meta tag and ?v= asset links).
   if (ext === '.html') body = Buffer.from(body.toString('utf8').replaceAll('{{APP_VERSION}}', APP_VERSION));
-  res.writeHead(200, { 'content-type': type, 'cache-control': 'no-cache' });
+  res.writeHead(200, { 'content-type': type, 'cache-control': 'no-cache', ...(ext === '.mp4' ? { 'accept-ranges': 'bytes' } : {}) });
   res.end(body);
   return true;
 }
@@ -166,6 +181,80 @@ const server = createServer(async (req, res) => {
       store.activity = store.activity.slice(-300);
       await writeStore(store);
       return send(res, 200, store.currentPage);
+    }
+
+    // ---------- frame-by-frame feedback (/frames) ----------
+    if (path === '/api/frame-feedback' && req.method === 'GET') {
+      const render = String(url.searchParams.get('render') || '').slice(0, 40);
+      const store = await readStore();
+      const all = store.frameFeedback || {};
+      return send(res, 200, { render, items: render ? all[render] || {} : {}, renders: Object.keys(all) });
+    }
+
+    if (path === '/api/frame-feedback' && req.method === 'POST') {
+      let body;
+      try {
+        body = JSON.parse(await readBody(req, 64 * 1024));
+      } catch (err) {
+        return send(res, 400, { error: err.message });
+      }
+      const render = String(body.render || '').replace(/[^\w.-]/g, '').slice(0, 40);
+      const key = String(body.key || '').replace(/[^\w.-]/g, '').slice(0, 20);
+      if (!render || !key) return send(res, 400, { error: 'render and key required' });
+      const TAGS = ['visual', 'text', 'timing', 'voice', 'captions', 'audio', 'keep'];
+      const entry = {
+        text: String(body.text || '').slice(0, 2000),
+        tags: (Array.isArray(body.tags) ? body.tags : []).map(String).filter((t) => TAGS.includes(t)),
+        severity: ['P0', 'P1', 'P2', ''].includes(body.severity) ? body.severity : '',
+        status: ['open', 'done', 'wont'].includes(body.status) ? body.status : 'open',
+        t: Number(body.t) || 0,
+        scene: String(body.scene || '').slice(0, 60),
+        updatedAt: new Date().toISOString(),
+      };
+      const store = await readStore();
+      store.frameFeedback = store.frameFeedback || {};
+      store.frameFeedback[render] = store.frameFeedback[render] || {};
+      const empty = !entry.text.trim() && !entry.tags.length && !entry.severity;
+      if (empty) delete store.frameFeedback[render][key];
+      else store.frameFeedback[render][key] = entry;
+      if (!empty) {
+        store.activity.push({ id: randomUUID(), at: entry.updatedAt, action: 'frame feedback', detail: `${render} @${entry.t.toFixed(2)}s ${entry.severity} ${entry.text.slice(0, 120)}` });
+        store.activity = store.activity.slice(-300);
+      }
+      await writeStore(store);
+      return send(res, 200, { ok: true, key, entry: empty ? null : entry });
+    }
+
+    // ---------- shoot tracking (/shotlist) ----------
+    if (path === '/api/shotlist' && req.method === 'GET') {
+      const store = await readStore();
+      return send(res, 200, { items: store.shotlist || {} });
+    }
+
+    if (path === '/api/shotlist' && req.method === 'POST') {
+      let body;
+      try {
+        body = JSON.parse(await readBody(req, 32 * 1024));
+      } catch (err) {
+        return send(res, 400, { error: err.message });
+      }
+      const key = String(body.key || '').replace(/[^\w.-]/g, '').slice(0, 40);
+      if (!key) return send(res, 400, { error: 'key required' });
+      const entry = {
+        status: ['todo', 'shot', 'good', 'redo'].includes(body.status) ? body.status : 'todo',
+        takes: Math.max(0, Math.min(99, Math.round(Number(body.takes) || 0))),
+        note: String(body.note || '').slice(0, 1000),
+        updatedAt: new Date().toISOString(),
+      };
+      const store = await readStore();
+      store.shotlist = store.shotlist || {};
+      const empty = entry.status === 'todo' && !entry.takes && !entry.note.trim();
+      if (empty) delete store.shotlist[key];
+      else store.shotlist[key] = entry;
+      store.activity.push({ id: randomUUID(), at: entry.updatedAt, action: 'shot', detail: `${key}: ${entry.status}${entry.takes ? ` (${entry.takes} takes)` : ''}` });
+      store.activity = store.activity.slice(-300);
+      await writeStore(store);
+      return send(res, 200, { ok: true, key, entry: empty ? null : entry });
     }
 
     if (path === '/api/activity' && req.method === 'POST') {
