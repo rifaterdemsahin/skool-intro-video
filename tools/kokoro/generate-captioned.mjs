@@ -12,6 +12,7 @@ const ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const MANIFEST = JSON.parse(await readFile(join(ROOT, 'public/previs/manifest.json'), 'utf8'));
 const URL_ = process.env.KOKORO_CAPTION_URL || 'http://localhost:8880/dev/captioned_speech';
 const VOICE = process.env.KOKORO_VOICE || 'bm_daniel';
+const SPEED = Number(process.env.KOKORO_SPEED || 0.95); // 0.95: a touch slower than default (v7 review: "feels a bit too fast")
 const AUDIO = join(ROOT, 'public/video/assets/audio');
 const PREVIS_AUDIO = join(ROOT, 'public/previs/audio');
 const only = new Set(process.argv.slice(2));
@@ -55,7 +56,7 @@ for (const f of MANIFEST.frames) {
   const res = await fetch(URL_, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model: 'kokoro', input: text, voice: VOICE, response_format: 'mp3', stream: false }),
+    body: JSON.stringify({ model: 'kokoro', input: text, voice: VOICE, speed: SPEED, response_format: 'mp3', stream: false }),
   });
   if (!res.ok) throw new Error(`Kokoro failed for ${f.id}: HTTP ${res.status} ${await res.text()}`);
   const data = await res.json();

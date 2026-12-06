@@ -1,342 +1,342 @@
 [
  {
   "w": "Maybe",
-  "start": 0.027,
-  "end": 0.277
+  "start": 0.046,
+  "end": 0.321
  },
  {
   "w": "you",
-  "start": 0.277,
-  "end": 0.402
+  "start": 0.321,
+  "end": 0.446
  },
  {
   "w": "run",
-  "start": 0.402,
-  "end": 0.602
+  "start": 0.446,
+  "end": 0.646
  },
  {
   "w": "a",
-  "start": 0.602,
-  "end": 0.702
+  "start": 0.646,
+  "end": 0.746
  },
  {
   "w": "one-person",
-  "start": 0.702,
-  "end": 1.327
+  "start": 0.746,
+  "end": 1.371
  },
  {
   "w": "company,",
-  "start": 1.327,
-  "end": 1.852
+  "start": 1.371,
+  "end": 1.896
  },
  {
   "w": "or",
-  "start": 1.952,
-  "end": 2.102
+  "start": 1.996,
+  "end": 2.146
  },
  {
   "w": "maybe",
-  "start": 2.102,
-  "end": 2.427
+  "start": 2.146,
+  "end": 2.471
  },
  {
   "w": "you",
-  "start": 2.427,
-  "end": 2.552
+  "start": 2.471,
+  "end": 2.596
  },
  {
   "w": "work",
-  "start": 2.552,
-  "end": 2.827
+  "start": 2.596,
+  "end": 2.871
  },
  {
   "w": "for",
-  "start": 2.827,
-  "end": 2.939
+  "start": 2.871,
+  "end": 2.983
  },
  {
   "w": "a",
-  "start": 2.939,
-  "end": 3.027
+  "start": 2.983,
+  "end": 3.071
  },
  {
   "w": "large",
-  "start": 3.027,
-  "end": 3.377
+  "start": 3.071,
+  "end": 3.421
  },
  {
   "w": "enterprise.",
-  "start": 3.377,
-  "end": 4.327
+  "start": 3.421,
+  "end": 4.421
  },
  {
   "w": "Either",
-  "start": 4.439,
-  "end": 4.727
+  "start": 4.533,
+  "end": 4.846
  },
  {
   "w": "way,",
-  "start": 4.727,
-  "end": 4.977
+  "start": 4.846,
+  "end": 5.121
  },
  {
   "w": "welcome!",
-  "start": 5.027,
-  "end": 5.602
+  "start": 5.171,
+  "end": 5.771
  },
  {
   "w": "This",
-  "start": 5.677,
-  "end": 5.864
+  "start": 5.871,
+  "end": 6.058
  },
  {
   "w": "isn't",
-  "start": 5.864,
-  "end": 6.102
+  "start": 6.058,
+  "end": 6.296
  },
  {
   "w": "only",
-  "start": 6.102,
-  "end": 6.402
+  "start": 6.296,
+  "end": 6.596
  },
  {
   "w": "for",
-  "start": 6.402,
-  "end": 6.527
+  "start": 6.596,
+  "end": 6.721
  },
  {
   "w": "people",
-  "start": 6.527,
-  "end": 6.864
+  "start": 6.721,
+  "end": 7.058
  },
  {
   "w": "who",
-  "start": 6.864,
-  "end": 6.989
+  "start": 7.058,
+  "end": 7.183
  },
  {
   "w": "want",
-  "start": 6.989,
-  "end": 7.139
+  "start": 7.183,
+  "end": 7.333
  },
  {
   "w": "to",
-  "start": 7.139,
-  "end": 7.227
+  "start": 7.333,
+  "end": 7.421
  },
  {
   "w": "run",
-  "start": 7.227,
-  "end": 7.414
+  "start": 7.421,
+  "end": 7.608
  },
  {
   "w": "a",
-  "start": 7.414,
-  "end": 7.477
+  "start": 7.608,
+  "end": 7.671
  },
  {
   "w": "business.",
-  "start": 7.477,
-  "end": 8.077
+  "start": 7.671,
+  "end": 8.296
  },
  {
   "w": "It's",
-  "start": 8.152,
-  "end": 8.289
+  "start": 8.371,
+  "end": 8.508
  },
  {
   "w": "about",
-  "start": 8.289,
-  "end": 8.614
+  "start": 8.508,
+  "end": 8.833
  },
  {
   "w": "freedom,",
-  "start": 8.614,
-  "end": 9.052
+  "start": 8.833,
+  "end": 9.296
  },
  {
   "w": "and",
-  "start": 9.089,
-  "end": 9.189
+  "start": 9.333,
+  "end": 9.433
  },
  {
   "w": "about",
-  "start": 9.189,
-  "end": 9.452
+  "start": 9.433,
+  "end": 9.721
  },
  {
   "w": "what's",
-  "start": 9.452,
-  "end": 9.727
+  "start": 9.721,
+  "end": 9.996
  },
  {
   "w": "real",
-  "start": 9.727,
-  "end": 10.002
+  "start": 9.996,
+  "end": 10.271
  },
  {
   "w": "for",
-  "start": 10.002,
-  "end": 10.164
+  "start": 10.271,
+  "end": 10.433
  },
  {
   "w": "you.",
-  "start": 10.164,
-  "end": 10.727
+  "start": 10.433,
+  "end": 11.021
  },
  {
   "w": "If",
-  "start": 10.794,
-  "end": 10.969
+  "start": 11.115,
+  "end": 11.29
  },
  {
   "w": "running",
-  "start": 10.969,
-  "end": 11.256
+  "start": 11.29,
+  "end": 11.628
  },
  {
   "w": "a",
-  "start": 11.256,
-  "end": 11.319
+  "start": 11.628,
+  "end": 11.691
  },
  {
   "w": "business",
-  "start": 11.319,
-  "end": 11.719
+  "start": 11.691,
+  "end": 12.116
  },
  {
   "w": "feels",
-  "start": 11.719,
-  "end": 12.019
+  "start": 12.116,
+  "end": 12.415
  },
  {
   "w": "right,",
-  "start": 12.019,
-  "end": 12.269
+  "start": 12.415,
+  "end": 12.691
  },
  {
   "w": "go",
-  "start": 12.319,
-  "end": 12.556
+  "start": 12.741,
+  "end": 12.978
  },
  {
   "w": "for",
-  "start": 12.556,
-  "end": 12.744
+  "start": 12.978,
+  "end": 13.165
  },
  {
   "w": "it.",
-  "start": 12.744,
-  "end": 13.119
+  "start": 13.165,
+  "end": 13.54
  },
  {
   "w": "If",
-  "start": 13.219,
-  "end": 13.381
+  "start": 13.64,
+  "end": 13.803
  },
  {
   "w": "it",
-  "start": 13.381,
-  "end": 13.469
+  "start": 13.803,
+  "end": 13.89
  },
  {
   "w": "isn't",
-  "start": 13.469,
-  "end": 13.744
+  "start": 13.89,
+  "end": 14.165
  },
  {
   "w": "for",
-  "start": 13.744,
-  "end": 13.869
+  "start": 14.165,
+  "end": 14.29
  },
  {
   "w": "you,",
-  "start": 13.869,
-  "end": 14.044
+  "start": 14.29,
+  "end": 14.466
  },
  {
   "w": "that's",
-  "start": 14.094,
-  "end": 14.369
+  "start": 14.515,
+  "end": 14.79
  },
  {
   "w": "completely",
-  "start": 14.369,
-  "end": 14.906
+  "start": 14.79,
+  "end": 15.353
  },
  {
   "w": "fine.",
-  "start": 14.906,
-  "end": 15.544
+  "start": 15.353,
+  "end": 15.991
  },
  {
   "w": "Everyone",
-  "start": 15.644,
-  "end": 16.144
+  "start": 16.128,
+  "end": 16.64
  },
  {
   "w": "has",
-  "start": 16.144,
-  "end": 16.306
+  "start": 16.64,
+  "end": 16.803
  },
  {
   "w": "a",
-  "start": 16.306,
-  "end": 16.369
+  "start": 16.803,
+  "end": 16.866
  },
  {
   "w": "different",
-  "start": 16.369,
-  "end": 16.669
+  "start": 16.866,
+  "end": 17.166
  },
  {
   "w": "ikigai,",
-  "start": 16.669,
-  "end": 17.169
+  "start": 17.166,
+  "end": 17.691
  },
  {
   "w": "and",
-  "start": 17.206,
-  "end": 17.306
+  "start": 17.741,
+  "end": 17.853
  },
  {
   "w": "we'll",
-  "start": 17.306,
-  "end": 17.431
+  "start": 17.853,
+  "end": 17.978
  },
  {
   "w": "help",
-  "start": 17.431,
-  "end": 17.606
+  "start": 17.978,
+  "end": 18.203
  },
  {
   "w": "you",
-  "start": 17.606,
-  "end": 17.719
+  "start": 18.203,
+  "end": 18.316
  },
  {
   "w": "find",
-  "start": 17.719,
-  "end": 17.994
+  "start": 18.316,
+  "end": 18.616
  },
  {
   "w": "yours",
-  "start": 17.994,
-  "end": 18.344
+  "start": 18.616,
+  "end": 18.991
  },
  {
   "w": "along",
-  "start": 18.344,
-  "end": 18.606
+  "start": 18.991,
+  "end": 19.253
  },
  {
   "w": "the",
-  "start": 18.606,
-  "end": 18.694
+  "start": 19.253,
+  "end": 19.34
  },
  {
   "w": "way.",
-  "start": 18.694,
-  "end": 19.344
+  "start": 19.34,
+  "end": 20.015
  }
 ]

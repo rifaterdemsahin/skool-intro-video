@@ -1,132 +1,157 @@
 [
  {
   "w": "Stop",
-  "start": 0.05,
-  "end": 0.3
+  "start": 0.049,
+  "end": 0.299
  },
  {
   "w": "scrolling.",
-  "start": 0.3,
-  "end": 0.9
+  "start": 0.299,
+  "end": 0.899
  },
  {
   "w": "If",
-  "start": 0.975,
-  "end": 1.113
+  "start": 0.974,
+  "end": 1.111
  },
  {
   "w": "you",
-  "start": 1.113,
-  "end": 1.213
+  "start": 1.111,
+  "end": 1.211
  },
  {
   "w": "want",
-  "start": 1.213,
-  "end": 1.363
+  "start": 1.211,
+  "end": 1.361
  },
  {
   "w": "to",
-  "start": 1.363,
-  "end": 1.45
+  "start": 1.361,
+  "end": 1.449
  },
  {
   "w": "build",
-  "start": 1.45,
-  "end": 1.738
+  "start": 1.449,
+  "end": 1.736
  },
  {
   "w": "real",
-  "start": 1.738,
-  "end": 2.038
+  "start": 1.736,
+  "end": 2.036
  },
  {
   "w": "AI",
-  "start": 2.038,
-  "end": 2.45
+  "start": 2.036,
+  "end": 2.449
  },
  {
-  "w": "skills,",
-  "start": 2.45,
-  "end": 3.05
+  "w": "skills",
+  "start": 2.449,
+  "end": 2.874
  },
  {
-  "w": "land",
-  "start": 3.15,
-  "end": 3.45
+  "w": "and",
+  "start": 2.874,
+  "end": 3.011
  },
  {
-  "w": "enterprise",
-  "start": 3.45,
-  "end": 3.95
+  "w": "solve",
+  "start": 3.011,
+  "end": 3.374
  },
  {
-  "w": "work,",
-  "start": 3.95,
-  "end": 4.3
+  "w": "real",
+  "start": 3.374,
+  "end": 3.649
+ },
+ {
+  "w": "problems,",
+  "start": 3.649,
+  "end": 4.399
+ },
+ {
+  "w": "at",
+  "start": 4.511,
+  "end": 4.649
+ },
+ {
+  "w": "work",
+  "start": 4.649,
+  "end": 4.961
  },
  {
   "w": "or",
-  "start": 4.375,
-  "end": 4.538
+  "start": 4.961,
+  "end": 5.099
  },
  {
-  "w": "automate",
-  "start": 4.538,
-  "end": 4.975
+  "w": "in",
+  "start": 5.099,
+  "end": 5.186
  },
  {
   "w": "your",
-  "start": 4.975,
-  "end": 5.15
+  "start": 5.186,
+  "end": 5.349
  },
  {
-  "w": "business",
-  "start": 5.15,
-  "end": 5.575
+  "w": "own",
+  "start": 5.349,
+  "end": 5.599
+ },
+ {
+  "w": "business,",
+  "start": 5.599,
+  "end": 6.074
  },
  {
   "w": "without",
-  "start": 5.575,
-  "end": 5.888
+  "start": 6.149,
+  "end": 6.461
  },
  {
   "w": "the",
-  "start": 5.888,
-  "end": 5.975
+  "start": 6.461,
+  "end": 6.549
  },
  {
-  "w": "hype—welcome",
-  "start": 5.975,
-  "end": 7.1
+  "w": "hype,",
+  "start": 6.549,
+  "end": 6.999
+ },
+ {
+  "w": "welcome",
+  "start": 7.099,
+  "end": 7.549
  },
  {
   "w": "to",
-  "start": 7.1,
-  "end": 7.188
+  "start": 7.549,
+  "end": 7.636
  },
  {
   "w": "the",
-  "start": 7.188,
-  "end": 7.275
+  "start": 7.636,
+  "end": 7.724
  },
  {
   "w": "Delivery",
-  "start": 7.275,
-  "end": 7.7
+  "start": 7.724,
+  "end": 8.186
  },
  {
   "w": "Pilot",
-  "start": 7.7,
-  "end": 8.075
+  "start": 8.186,
+  "end": 8.574
  },
  {
   "w": "Skool",
-  "start": 8.075,
-  "end": 8.4
+  "start": 8.574,
+  "end": 8.899
  },
  {
   "w": "community.",
-  "start": 8.4,
-  "end": 9.325
+  "start": 8.899,
+  "end": 9.874
  }
 ]

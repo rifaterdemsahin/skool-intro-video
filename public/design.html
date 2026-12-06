@@ -35,7 +35,8 @@
         <li><b>One idea per screen:</b> each scene is split into <i>beats</i> (79 in total). A beat starts on the spoken phrase it illustrates and clears before the next one, so there is never more than one thing to read.</li>
         <li><b>Big type, simple shapes:</b> 96–200px words and flat vector icons (planes, boxes, gems, crown, F1 car, Ikigai circles) on a clean dark stage. No background photos, no stacked cards.</li>
         <li><b>Motion on the word:</b> every element animates when its keyword is spoken, using real Kokoro word timestamps (<code>assets/audio/&lt;ID&gt;.words.json</code>).</li>
-        <li><b>Quiet chrome:</b> a small chapter label, a thin progress bar, a 132px presenter avatar and 42px captions with the active word in amber.</li>
+        <li><b>Quiet chrome:</b> a small chapter label, a thin progress bar and 40px captions with the active word in amber.</li>
+        <li><b>v7 · A-roll on the left:</b> the presenter fills a 560×860 window at the left (left: 96px, top: 110px). The beat stage is scaled to 70% and sits on the right (left: 704px); captions run under it. See <a href="/shotlist">🎥 Shotlist</a> for how to frame the shoot.</li>
         <li><b>Source:</b> <code>tools/hyperframes/build-composition.mjs</code> (beats) + <code>keynote-runtime.js</code> (animation classes such as <code>a-pop</code>, <code>a-draw</code>, <code>a-motion</code>, <code>a-strike</code>) + <code>keynote.css</code>.</li>
       </ul>
     </div>
@@ -51,18 +52,18 @@
     </div>
 
     <h2>2. 1920×1080 Spatial Architecture (Safe Zones)</h2>
-    <p class="stat" style="margin-bottom:10px">v6 layout: everything sits inside the 90% action-safe margin. The stage is one centred 1600×760 area; the presenter is a small avatar, not a column.</p>
+    <p class="stat" style="margin-bottom:10px">v7 layout: everything sits inside the 90% action-safe margin. A-roll presenter window on the left, the graphics stage on the right.</p>
     <div class="zone-map">
       <div class="zbox z-stage"><b>1 · Chapter label + progress (top: 0–80px)</b><span class="stat">6px amber progress bar · 28px uppercase chapter name at left: 96px</span></div>
       <div class="zbox z-over">
-        <b>2 · Beat stage (left: 160px, top: 110px, 1600×760)</b>
+        <b>2 · Beat stage (right: left 704px, top 150px, 1600×760 at 70%)</b>
         <span class="stat">One beat at a time: big word or simple animated graphic (F1 car with sponsor stickers, laps counter, J-curve with a flying plane, packages opening into gems, Ikigai circles, struck-out promises, QR end card)</span>
       </div>
       <div class="zbox z-pres">
-        <b>3 · Presenter avatar</b>
-        <span class="stat">left: 72px, bottom: 58px · 132px circle with an amber ring and a slow push-in</span>
+        <b>3 · A-roll presenter (left)</b>
+        <span class="stat">left: 96px, top: 110px · 560×860 window with an amber frame and a slow push-in</span>
       </div>
-      <div class="zbox z-sub"><b>4 · Word-synced captions (bottom: 70px)</b><span class="stat">42px white, no box, up to 7 words a line · the spoken word turns <span style="color:#f59e0b;font-weight:800">amber</span> on its real timestamp</span></div>
+      <div class="zbox z-sub"><b>4 · Word-synced captions (under the stage, bottom: 84px)</b><span class="stat">42px white, no box, up to 7 words a line · the spoken word turns <span style="color:#f59e0b;font-weight:800">amber</span> on its real timestamp</span></div>
     </div>
 
     <h2>3. Motion, Typography &amp; Storytelling Rules</h2>

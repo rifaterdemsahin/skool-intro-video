@@ -13,6 +13,13 @@
       "frames": 155,
       "totalDuration": 270.96,
       "createdAt": "2026-12-06T01:13:03.080Z"
+    },
+    {
+      "version": "v7",
+      "render": "/video/renders/skool-intro-v7.mp4",
+      "frames": 155,
+      "totalDuration": 283.34,
+      "createdAt": "2026-12-06T01:57:52.482Z"
     }
   ]
 }

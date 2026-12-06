@@ -62,7 +62,7 @@ const I = {
 const ga = (x, y, inner, cls, at, s = 1) => `<g transform="translate(${x},${y}) scale(${s})"><g class="${cls}" data-at="${at}">${inner}</g></g>`;
 const svg = (body, vb = '0 0 1600 720') => `<svg class="vis" viewBox="${vb}" preserveAspectRatio="xMidYMid meet">${body}</svg>`;
 const T = (x, y, text, size = 44, fill = C.ink, cls = '', at = '', weight = 800, anchor = 'middle') =>
-  `<text class="${cls}" ${at ? `data-at="${at}"` : ''} x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${esc(text)}</text>`;
+  `<text class="${cls}" ${at ? `data-at="${at}"` : ''} x="${x}" y="${y}" font-size="${Math.max(size, 40)}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${esc(text)}</text>`;
 const big = (text, cls = 'a-pop', at = '@+0', color = '#fff', size = 150) => `<div class="big ${cls}" data-at="${at}" style="font-size:${size}px;color:${color}">${text}</div>`;
 const center = (...parts) => `<div class="center">${parts.join('')}</div>`;
 const sub = (text, at = '@+0.4', cls = 'a-rise', color = C.mute) => `<div class="sub ${cls}" data-at="${at}" style="color:${color}">${text}</div>`;
@@ -101,16 +101,17 @@ const SCENES = {
       ${svg(`<g transform="translate(800,340)"><circle class="a-pop" data-at="@+0.2" r="250" fill="${C.amber}" fill-opacity=".12"/></g>
         <circle class="a-draw" data-at="@+0.1" data-dur="0.9" pathLength="1" cx="800" cy="340" r="250" fill="none" stroke="${C.amber}" stroke-width="6"/>
         ${T(800, 330, 'Build', 120, '#fff', 'a-rise', '@w:build', 900)}${T(800, 420, 'real AI skills', 56, C.amber, 'a-rise', '@w:real')}`)}`],
-    ['land enterprise work', () => svg(`
-      ${ga(420, 300, I.building(), 'a-left', '@+0', 1.3)}
-      ${T(420, 560, 'Enterprise work', 60, '#fff', 'a-rise', '@+0.1')}
-      ${T(800, 330, 'or', 64, C.mute, 'a-fade', '@w:or', 700)}
-      ${ga(1180, 320, I.shop(), 'a-right', '@w:automate', 1.3)}
-      ${T(1180, 560, 'Your business', 60, '#fff', 'a-rise', '@w:automate')}`)],
-    ['business without the', () => {
-      const net = network({ seed: 11, n: 26, w: 1500, h: 560, ox: 50, oy: 120, at: '@w:hypewelcome', step: 0.04, colors: [C.sky, C.amber, C.green, C.pink], edgeAt: '@w:hypewelcome' });
-      return svg(`${T(800, 120, 'Your business. No hype.', 72, '#fff', 'a-rise', '@+0', 900)}
-        <g class="a-fade" data-at="@w:hypewelcome">${net.svg}</g>
+    ['and solve real problems', () => svg(`
+      ${T(800, 90, 'Solve real problems', 84, '#fff', 'a-rise', '@w:solve', 900)}
+      ${ga(420, 330, I.building(), 'a-left', '@w:work', 1.3)}
+      ${T(420, 590, 'At work', 60, '#fff', 'a-rise', '@w:work')}
+      ${T(800, 360, 'or', 64, C.mute, 'a-fade', '@w:or', 700)}
+      ${ga(1180, 350, I.shop(), 'a-right', '@w:business', 1.3)}
+      ${T(1180, 590, 'In your own business', 60, '#fff', 'a-rise', '@w:business')}`)],
+    ['without the hype', () => {
+      const net = network({ seed: 11, n: 26, w: 1500, h: 560, ox: 50, oy: 120, at: '@w:welcome', step: 0.04, colors: [C.sky, C.amber, C.green, C.pink], edgeAt: '@w:welcome' });
+      return svg(`${T(800, 120, 'No hype.', 84, '#fff', 'a-rise', '@+0', 900)}
+        <g class="a-fade" data-at="@w:welcome">${net.svg}</g>
         <rect class="a-pop" data-at="@w:delivery" x="360" y="300" width="880" height="190" rx="28" fill="#0b1020" stroke="${C.amber}" stroke-width="5"/>
         ${T(800, 385, 'Delivery Pilot', 96, '#fff', 'a-pop', '@w:delivery', 900)}${T(800, 455, 'Skool community', 52, C.amber, 'a-rise', '@w:skool')}`);
     }],
@@ -138,21 +139,26 @@ const SCENES = {
       const qs = [1, 4, 7, 10, 2, 8];
       return svg(`<g class="a-rise" data-at="@+0"><rect x="380" y="70" width="840" height="290" rx="18" fill="#0f1830" stroke="${C.sky}" stroke-width="5"/></g>
         ${T(800, 150, 'Classroom', 64, '#fff', 'a-rise', '@+0.1')}${T(800, 230, 'Real questions from members', 44, C.sky, 'a-rise', '@w:feedback', 700)}
-        ${T(800, 300, '+ the audience', 40, C.amber, 'a-rise', '@w:audience', 700)}
+        ${T(800, 305, 'Fixed for our audience', 44, C.amber, 'a-rise', '@w:audience', 800)}
         ${seats.map(([x, y, i]) => ga(x, y, I.person(i % 3 ? C.mute : C.ink), 'a-pop', `@+${(0.2 + i * 0.05).toFixed(2)}`, 0.9)).join('')}
         ${qs.map((i, k) => { const [x, y] = seats[i]; return ga(x + 38, y - 70, `<circle r="26" fill="${C.amber}"/>${T(0, 12, '?', 36, '#111')}`, 'a-pop', `@+${(0.9 + k * 0.32).toFixed(2)}`); }).join('')}`);
     }],
     ["I've worked at Microsoft", () => {
-      const stickers = [['Microsoft', 120, 118, '@w:microsoft'], ['IBM', 330, 118, '@w:ibm'], ['Accenture', 425, 118, '@w:accenture'], ['Capgemini', 640, 140, '@w:capgemini'], ['Goldman Sachs', 272, 166, '@w:goldman']];
-      return svg(`<g class="a-drive" data-at="@+0" data-from="-1500">
-          <g transform="translate(250,200) scale(1.2)">
-            <rect x="0" y="95" width="46" height="80" fill="#9f1239"/>
-            <path d="M40 150 L120 110 L380 100 L470 64 L560 64 L600 100 L820 112 L900 140 L900 170 L40 172 Z" fill="#e11d48"/>
-            <circle cx="520" cy="66" r="24" fill="${C.amber}"/><rect x="860" y="160" width="80" height="14" fill="#9f1239"/>
-            <circle cx="210" cy="178" r="52" fill="#0b0b0b" stroke="#3f3f46" stroke-width="12"/><circle cx="750" cy="178" r="52" fill="#0b0b0b" stroke="#3f3f46" stroke-width="12"/>
-            ${stickers.map(([t, x, y, at]) => `<g class="a-pop" data-at="${at}"><rect x="${x}" y="${y - 28}" width="${t.length * 19 + 26}" height="44" rx="8" fill="#fff"/>${T(x + 13, y + 6, t, 32, '#111', '', '', 900, 'start')}</g>`).join('')}
-          </g></g>
-        ${T(800, 600, 'Microsoft · IBM · Accenture · Capgemini · Goldman Sachs', 38, C.mute, 'a-fade', '@w:goldman', 700)}`);
+      // Top-down F1 car pointing right; each employer is a sticker that lands as its name is spoken.
+      const stickers = [['Microsoft', -230, -60, '@w:microsoft'], ['IBM', -40, -60, '@w:ibm'], ['Accenture', -230, 60, '@w:accenture'], ['Capgemini', 30, 60, '@w:capgemini'], ['Goldman Sachs', 320, 0, '@w:goldman']];
+      const wheel = (x, y) => `<rect x="${x - 46}" y="${y - 26}" width="92" height="52" rx="14" fill="#111" stroke="#3f3f46" stroke-width="6"/>`;
+      return svg(`<g class="a-drive" data-at="@+0" data-from="-1700"><g transform="translate(780,330) scale(1.05)">
+          ${wheel(-330, -128)}${wheel(-330, 128)}${wheel(270, -118)}${wheel(270, 118)}
+          <path d="M-300 -120 L-300 120 M270 -100 L270 100" stroke="#3f3f46" stroke-width="10"/>
+          <rect x="-470" y="-150" width="56" height="300" rx="10" fill="#9f1239"/>
+          <rect x="455" y="-140" width="46" height="280" rx="10" fill="#9f1239"/>
+          <path d="M-430 -42 L-330 -100 L60 -104 L130 -52 L470 -24 Q500 0 470 24 L130 52 L60 104 L-330 100 L-430 42 Z" fill="#e11d48"/>
+          <path d="M100 -18 L470 -8 M100 18 L470 8" stroke="#fff" stroke-opacity=".45" stroke-width="5"/>
+          <ellipse cx="60" cy="0" rx="70" ry="34" fill="#0b0b0b"/><circle cx="48" cy="0" r="20" fill="${C.amber}"/>
+          <path d="M120 -30 Q150 0 120 30" stroke="#94a3b8" stroke-width="8" fill="none"/>
+          ${stickers.map(([t, x, y, at]) => { const w = t.length * 23 + 34; return `<g class="a-pop" data-at="${at}"><rect x="${x - w / 2}" y="${y - 27}" width="${w}" height="54" rx="9" fill="#fff"/>${T(x, y + 14, t, 40, '#111', '', '', 900)}</g>`; }).join('')}
+        </g></g>
+        ${T(800, 660, 'Microsoft · IBM · Accenture · Capgemini · Goldman Sachs', 44, C.mute, 'a-fade', '@w:goldman', 700)}`);
     }],
     ['and I have over 600 repos', () => svg(`
         <path id="track" d="M 300 360 A 500 230 0 1 0 1300 360 A 500 230 0 1 0 300 360" fill="none" stroke="${C.dim}" stroke-width="34"/>
@@ -276,12 +282,12 @@ const SCENES = {
     }],
     ['stays meaningful', () => center(big('Meaningful', 'a-pop', '@w:meaningful', C.amber, 170), sub('for all of us', '@w:all'))],
     ["I'm passionate about self-learning", () => svg(`
-        <g transform="translate(800,350)">
-          <g class="a-pop" data-at="@+0"><circle cx="0" cy="-95" r="170" fill="${C.pink}" fill-opacity=".28"/></g>
-          <g class="a-pop" data-at="@w:love"><circle cx="-110" cy="60" r="170" fill="${C.amber}" fill-opacity=".28"/></g>
-          <g class="a-pop" data-at="@w:help"><circle cx="110" cy="60" r="170" fill="${C.sky}" fill-opacity=".28"/></g>
-          ${T(0, -180, 'What you love', 40, '#fff', 'a-fade', '@+0.2')}${T(-200, 160, 'Good at', 40, '#fff', 'a-fade', '@w:love')}${T(200, 160, 'Paid for', 40, '#fff', 'a-fade', '@w:help')}
-          <g class="a-pop" data-at="@w:there"><circle r="56" fill="#fff"/>${T(0, 12, 'ikigai', 30, '#111', '', '', 900)}</g>
+        <g transform="translate(800,365)">
+          <g class="a-pop" data-at="@+0"><circle cx="0" cy="-115" r="230" fill="${C.pink}" fill-opacity=".28"/></g>
+          <g class="a-pop" data-at="@w:love"><circle cx="-140" cy="85" r="230" fill="${C.amber}" fill-opacity=".28"/></g>
+          <g class="a-pop" data-at="@w:help"><circle cx="140" cy="85" r="230" fill="${C.sky}" fill-opacity=".28"/></g>
+          ${T(0, -230, 'What you love', 46, '#fff', 'a-fade', '@+0.2')}${T(-220, 180, 'Good at', 46, '#fff', 'a-fade', '@w:love')}${T(220, 180, 'Paid for', 46, '#fff', 'a-fade', '@w:help')}
+          <g class="a-pop" data-at="@w:there"><circle r="72" fill="#fff"/>${T(0, 14, 'ikigai', 40, '#111', '', '', 900)}</g>
         </g>`)],
     ['We share our work', () => svg(`
         ${ga(420, 360, I.person(C.ink), 'a-pop', '@+0', 2)}${ga(1180, 360, I.person(C.ink), 'a-pop', '@+0.1', 2)}
@@ -302,8 +308,12 @@ const SCENES = {
     ['Everyone has a different ikigai', () => {
       const r = rng(9);
       const flowers = Array.from({ length: 14 }, (_, i) => [180 + (i % 7) * 207, 200 + Math.floor(i / 7) * 260 + r() * 40, i]);
-      return svg(`${flowers.map(([x, y, i]) => ga(x, y.toFixed(0), I.ikigai(38, i === 9 ? 0.75 : 0.22), 'a-pop', `@+${(i * 0.06).toFixed(2)}`)).join('')}
-        <g class="a-pop" data-at="@w:yours"><circle cx="${flowers[9][0]}" cy="${flowers[9][1].toFixed(0)}" r="90" fill="none" stroke="#fff" stroke-width="5"/>${T(flowers[9][0], (flowers[9][1] + 140).toFixed(0), 'yours', 44, '#fff')}</g>`);
+      const P = [[0, -120, C.amber, 'What you love', 0, -215], [-130, 0, C.green, 'Good at', -215, 14], [130, 0, C.sky, 'World needs', 215, 14], [0, 120, C.pink, 'Paid for', 0, 240]];
+      return svg(`<g class="a-fade a-out" data-at="@+0" data-out="@w:ikigai">${flowers.map(([x, y, i]) => ga(x, y.toFixed(0), I.ikigai(38, 0.25), 'a-pop', `@+${(i * 0.05).toFixed(2)}`)).join('')}</g>
+        <g transform="translate(800,360)">
+          ${P.map(([x, y, c, t, lx, ly], i) => `<g class="a-pop" data-at="@w:ikigai"><circle cx="${x}" cy="${y}" r="190" fill="${c}" fill-opacity=".3"/></g>${T(lx, ly, t, 44, '#fff', 'a-fade', `@+${(0.6).toFixed(2)}`)}`).join('')}
+          <g class="a-pop" data-at="@w:yours"><circle r="70" fill="#fff"/>${T(0, 14, 'yours', 40, '#111', '', '', 900)}</g>
+        </g>`);
     }],
   ],
   S5: [
@@ -314,7 +324,7 @@ const SCENES = {
         ${T(800, 120, 'Business owners', 60, C.mute, 'a-fade', '@+0')}
         ${T(800, 680, 'Anyone building with AI', 64, '#fff', 'a-rise', '@w:anyone', 900)}`);
     }],
-    ['The bots running your business', () => svg(`
+    ['The bots solving problems', () => svg(`
         ${ga(800, 140, I.bot(), 'a-pop', '@+0', 1.2)}
         ${ga(400, 420, I.shield(), 'a-pop', '@w:secured', 1.3)}${T(400, 560, 'Secure', 56, '#fff', 'a-rise', '@w:secured')}
         ${ga(800, 420, I.refresh(), 'a-pop', '@w:adapted', 1.2)}${T(800, 560, 'Adapt', 56, '#fff', 'a-rise', '@w:adapted')}
@@ -330,7 +340,7 @@ const SCENES = {
       const ends = [130, 260, 390, 520];
       return svg(`${ga(260, 330, `<circle r="36" fill="${C.amber}"/>`, 'a-pop', '@+0')}
         ${ends.map((y, i) => `<path class="a-draw" data-at="@+${(0.15 + i * 0.12).toFixed(2)}" data-dur="0.7" pathLength="1" d="M300 330 C 640 330, 820 ${y}, 1300 ${y}" stroke="${[C.sky, C.green, C.pink, C.violet][i]}" stroke-width="8" fill="none"/>`).join('')}
-        ${T(800, 680, 'No single way', 60, '#fff', 'a-rise', '@w:single', 900)}`);
+        ${T(800, 680, 'No single way to solve a problem', 60, '#fff', 'a-rise', '@w:single', 900)}`);
     }],
     ['You can start', () => shot('assets/images/skool-roadmap.png', 'Start: business agent courses', '@+0', true)],
   ],
@@ -360,11 +370,12 @@ const SCENES = {
         ${T(800, 540, 'Forward Deployed Engineer', 72, C.amber, 'a-rise', '@w:forward', 900)}
         ${T(800, 620, 'and many more new roles', 44, C.mute, 'a-fade', '@w:forward', 700)}`)],
     ['Focus on getting certifications', () => svg(`
-        ${ga(800, 270, `<circle r="110" fill="none" stroke="${C.amber}" stroke-width="12"/><circle r="80" fill="${C.amber}" fill-opacity=".2"/>${T(0, 16, 'CERT', 44, '#fff')}`, 'a-pop', '@+0', 1)}
-        ${T(800, 560, 'Certifications → your path', 60, '#fff', 'a-rise', '@w:path', 900)}`)],
+        ${ga(800, 170, `<circle r="110" fill="none" stroke="${C.amber}" stroke-width="12"/><circle r="80" fill="${C.amber}" fill-opacity=".2"/>${T(0, 16, 'CERT', 44, '#fff')}`, 'a-pop', '@+0', 1)}
+        ${T(800, 360, 'Frontier-lab certifications', 56, '#fff', 'a-rise', '@w:frontier', 900)}
+        ${[['Anthropic', '@w:anthropic'], ['OpenAI', '@w:openai'], ['Microsoft', '@w:microsoft'], ['NVIDIA', '@w:nvidia']].map(([n, at], i) => `<g class="a-pop" data-at="${at}"><rect x="${185 + i * 315}" y="420" width="285" height="84" rx="42" fill="#0f1830" stroke="${[C.amber, C.green, C.sky, C.green][i]}" stroke-width="4"/>${T(327 + i * 315, 476, n, 42, '#fff')}</g>`).join('')}
+        ${T(800, 640, 'We help you find your path', 56, C.amber, 'a-rise', '@w:path', 900)}`)],
   ],
   S7: [
-    ['No hard sales', () => center(strikeWrap('Hard sales', '@w:sales', 130), strikeWrap('Promises', '@w:promises', 130))],
     ['This is a self-learning journey', () => svg(`
         <path class="a-draw" data-at="@+0" data-dur="1.4" pathLength="1" d="M800 700 C 760 560, 620 520, 700 400 S 860 220, 800 90" stroke="${C.amber}" stroke-width="14" fill="none" stroke-linecap="round"/>
         ${T(800, 380, 'Journey', 110, '#fff', 'a-pop', '@w:journey', 900)}`)],
@@ -387,6 +398,7 @@ const SCENES = {
   ],
   S8: [
     ['These are the building blocks', () => svg(`
+        ${T(800, 690, 'for solving problems: job or business', 46, C.amber, 'a-rise', '@w:solving')}
         ${[[640, 560], [800, 560], [960, 560], [720, 440], [880, 440], [800, 320]].map(([x, y], i) => `<g class="a-drop" data-at="@+${(0.1 + i * 0.25).toFixed(2)}"><rect x="${x - 76}" y="${y - 56}" width="152" height="112" rx="10" fill="${[C.sky, C.green, C.pink, C.violet, C.amber, '#fff'][i]}" fill-opacity=".85"/></g>`).join('')}
         ${T(800, 150, 'Building blocks', 96, '#fff', 'a-rise', '@w:blocks', 900)}`)],
     ['The more pilots there are', () => svg(`
@@ -396,9 +408,11 @@ const SCENES = {
     ['in no-code', () => svg(`
         <g class="a-left" data-at="@w:nocode">${[0, 1, 2].map((i) => `<rect x="${260 + i * 130}" y="${220 + (i % 2) * 40}" width="110" height="110" rx="16" fill="${[C.sky, C.green, C.pink][i]}"/>`).join('')}${T(450, 520, 'No-code', 64, '#fff')}</g>
         <g class="a-right" data-at="@w:coded">${T(1150, 340, '</>', 170, C.amber, '', '', 900)}${T(1150, 520, 'Code', 64, '#fff')}</g>`)],
-    ["so you're ready to run your business", () => svg(`
-        ${ga(800, 280, I.wrench(), 'a-spin', '@w:fix', 1.8)}
-        ${T(800, 560, 'Run it. Fix it.', 90, '#fff', 'a-rise', '@w:run', 900)}`)],
+    ['build business or', () => svg(`
+        ${ga(450, 260, I.shop(), 'a-pop', '@w:business', 1.4)}${ga(1150, 260, I.building(), 'a-pop', '@w:enterprise', 1.1)}
+        ${T(800, 280, 'or', 60, C.mute, 'a-fade', '@w:enterprise', 700)}
+        ${T(800, 530, 'Business or enterprise solutions', 72, '#fff', 'a-rise', '@w:solutions', 900)}
+        ${T(800, 620, 'and fix them when problems come up', 46, C.amber, 'a-rise', '@w:fix')}`)],
     ["You won't have to depend", () => svg(`
         ${ga(300, 340, `<circle r="60" fill="${C.amber}"/>`, 'a-pop', '@+0')}
         <path class="a-out" data-at="@+0" data-out="@w:vendor" d="M360 340 L1210 340" stroke="${C.red}" stroke-width="10" stroke-dasharray="40 16"/>
@@ -410,9 +424,19 @@ const SCENES = {
     ['Onsite, we meet weekly', () => svg(`
         ${ga(800, 280, `${I.calendar()}${T(0, 50, 'WED', 56, '#fff')}`, 'a-pop', '@+0', 1.8)}
         ${T(800, 580, 'Weekly · mostly Wednesdays', 60, '#fff', 'a-rise', '@w:wednesdays', 900)}`)],
-    ['in Cambridge, London', () => svg(`
-        <path d="M300 640 C 380 360, 520 180, 800 120 S 1260 200, 1320 420 S 1100 680, 800 690 Z" fill="#0f1830" stroke="${C.dim}" stroke-width="4"/>
-        ${[['Cambridge', 1060, 230, '@w:cambridge'], ['London', 1120, 500, '@w:london'], ['Reading', 760, 520, '@w:reading'], ['Oxford', 640, 360, '@w:oxford']].map(([n, x, y, at]) => `${ga(x, y, I.pin(), 'a-drop', at, 1.3)}${T(x, y + 70, n, 40, '#fff', 'a-rise', at)}`).join('')}`)],
+    ['in Cambridge, London', () => {
+      // Simplified Great Britain outline (lon, lat), equirectangular with cos(54°) scaling.
+      const GB = [[-5.0,58.6],[-3.0,58.65],[-3.1,57.7],[-1.8,57.6],[-2.1,57.1],[-2.5,56.6],[-3.0,56.05],[-2.1,55.9],[-1.6,55.1],[-1.2,54.6],[-0.4,54.3],[0.1,53.6],[0.3,53.1],[1.7,52.7],[1.6,52.0],[0.9,51.55],[1.4,51.2],[0.3,50.8],[-1.0,50.75],[-2.0,50.6],[-3.5,50.3],[-5.0,50.0],[-5.7,50.1],[-4.5,51.0],[-3.2,51.45],[-5.2,51.75],[-4.2,52.3],[-4.7,52.9],[-3.1,53.35],[-3.0,53.85],[-3.4,54.4],[-3.1,54.95],[-4.8,54.75],[-5.1,55.4],[-5.6,55.9],[-5.5,56.5],[-6.2,57.5],[-5.1,58.3]];
+      const k = 82, X = (lon) => 330 + (lon + 6.3) * k * 0.588, Y = (lat) => 8 + (58.7 - lat) * k;
+      const outline = GB.map(([lo, la], i) => `${i ? 'L' : 'M'}${X(lo).toFixed(0)} ${Y(la).toFixed(0)}`).join(' ') + ' Z';
+      const cities = [['Cambridge', 0.12, 52.2, '@w:cambridge', 170], ['London', -0.13, 51.5, '@w:london', 260], ['Reading', -0.97, 51.45, '@w:reading', 350], ['Oxford', -1.26, 51.75, '@w:oxford', 440]];
+      const next = [['Birmingham', -1.9, 52.48], ['Manchester', -2.24, 53.48], ['Bristol', -2.59, 51.45], ['Leeds', -1.55, 53.8], ['Edinburgh', -3.19, 55.95]];
+      return svg(`<path class="a-draw" data-at="@+0" data-dur="1.2" pathLength="1" d="${outline}" fill="none" stroke="${C.sky}" stroke-width="4"/>
+        <path class="a-fade" data-at="@+0.6" d="${outline}" fill="#0f1830"/>
+        ${cities.map(([n, lo, la, at, ly]) => `${ga(X(lo).toFixed(0), Y(la).toFixed(0), `<circle r="11" fill="${C.amber}"/>`, 'a-pop', at)}<path class="a-draw" data-at="${at}" data-dur="0.4" pathLength="1" d="M${X(lo).toFixed(0)} ${Y(la).toFixed(0)} L960 ${ly}" stroke="${C.amber}" stroke-opacity=".6" stroke-width="3" fill="none"/>${T(985, ly + 14, n, 48, '#fff', 'a-rise', at, 800, 'start')}`).join('')}
+        ${next.map(([n, lo, la], i) => ga(X(lo).toFixed(0), Y(la).toFixed(0), `<circle r="11" fill="none" stroke="${C.green}" stroke-width="4" stroke-dasharray="5 4"/>`, 'a-pop', `@w:more`)).join('')}
+        <g class="a-rise" data-at="@w:more"><rect x="950" y="510" width="560" height="120" rx="20" fill="#0f1830" stroke="${C.green}" stroke-width="3"/>${T(1230, 560, 'More cities on the way', 44, C.green, '', '', 900)}${T(1230, 610, 'as the community grows', 40, '#fff', '', '', 700)}</g>`);
+    }],
     ['Come along, meet people', () => {
       const r = rng(31);
       const pts = Array.from({ length: 14 }, (_, i) => { const a = (i / 14) * Math.PI * 2; return [800 + Math.cos(a) * 300, 340 + Math.sin(a) * 220, 800 + (r() - 0.5) * 1500, 340 + (r() - 0.5) * 680]; });
@@ -453,8 +477,7 @@ const SCENES = {
         <div class="step a-rise" data-at="@w:hello"><b>3</b>Say hello</div></div>`],
   ],
   S11: [
-    ["We're not a ten-thousand-a-month company", () => center(strikeWrap('$10k / month company', '@w:company', 110, C.mute), strikeWrap('“I did it, so can you”', '@w:do', 80, C.mute))],
-    ["This isn't a get-rich-fast offer", () => center(strikeWrap('Get rich fast', '@w:getrichfast', 140))],
+        ["This isn't a get-rich-fast offer", () => center(strikeWrap('Get rich fast', '@w:getrichfast', 140))],
     ['We accept the reality', () => svg(`
         <path class="a-draw" data-at="@+0" data-dur="1.2" pathLength="1" d="M100 220 Q 300 120 500 220 T 900 220 T 1300 220 T 1700 220" stroke="${C.sky}" stroke-width="8" fill="none"/>
         ${[...Array(10)].map((_, i) => { const a = (i / 10) * Math.PI * 2; return ga((800 + Math.cos(a) * 260).toFixed(0), (480 + Math.sin(a) * 150).toFixed(0), I.person([C.sky, C.amber, C.green, C.pink][i % 4]), 'a-pop', '@w:together', 0.8); }).join('')}
@@ -553,8 +576,10 @@ for (const s of scenes) {
 const sceneHtml = scenes.map((s, idx) => `      <section id="${s.sid}" class="scene clip" data-start="${s.start}" data-duration="${s.dur}" data-track-index="0" data-track-kind="graphics" style="z-index:${10 + idx}">
         <div class="scene-inner">
           <div class="chapter">${esc(s.name)}</div>
-${s.beats.map((b, bi) => `          <div id="${s.sid}-b${bi + 1}" class="beat" data-in="${b.start.toFixed(3)}" data-until="${b.end.toFixed(3)}" data-layout-allow-overlap data-layout-allow-overflow>${b.html}</div>`).join('\n')}
-          <div class="avatar"><div class="cam"><img src="assets/images/presenter-1.png" alt="Rifat Erdem Sahin"/></div></div>
+          <div class="aroll" data-layout-allow-occlusion><div class="cam"><img src="assets/images/presenter-1.png" alt="Rifat Erdem Sahin (A-roll placeholder)"/></div></div>
+          <div class="stage">
+${s.beats.map((b, bi) => `            <div id="${s.sid}-b${bi + 1}" class="beat" data-in="${b.start.toFixed(3)}" data-until="${b.end.toFixed(3)}" data-layout-allow-overlap data-layout-allow-overflow>${b.html}</div>`).join('\n')}
+          </div>
           <div class="subtitles-zone">
 ${s.lines.map((l) => `            <div id="${s.sid}-l${l.li}" class="sub-line" data-in="${l.start}" data-until="${l.end}">${l.words.map((w, k) => `<span id="${s.sid}-l${l.li}-w${k}" class="sub-w" data-at="${w.at}"${w.off ? ` data-off="${w.off}"` : ''}>${esc(w.w)}</span>`).join('')}</div>`).join('\n')}
           </div>
@@ -604,4 +629,4 @@ await writeFile(join(ROOT, 'public/video/scenes.json'), JSON.stringify({
     subs: s.lines.map((l) => ({ start: l.start, end: l.end, text: l.text })),
   })),
 }, null, 2));
-console.log(`Built public/video/index.html v6 keynote (${scenes.length} scenes, ${scenes.reduce((n, s) => n + s.beats.length, 0)} beats, ${total}s)`);
+console.log(`Built public/video/index.html v7 keynote (${scenes.length} scenes, ${scenes.reduce((n, s) => n + s.beats.length, 0)} beats, ${total}s)`);

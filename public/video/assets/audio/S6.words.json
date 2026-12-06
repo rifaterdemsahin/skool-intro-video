@@ -1,462 +1,512 @@
 [
  {
   "w": "I've",
-  "start": 0.004,
-  "end": 0.179
+  "start": 0.021,
+  "end": 0.221
  },
  {
   "w": "ridden",
-  "start": 0.179,
-  "end": 0.442
+  "start": 0.221,
+  "end": 0.496
  },
  {
   "w": "the",
-  "start": 0.442,
-  "end": 0.542
+  "start": 0.496,
+  "end": 0.609
  },
  {
   "w": "tech",
-  "start": 0.542,
-  "end": 0.854
+  "start": 0.609,
+  "end": 0.921
  },
  {
   "w": "waves",
-  "start": 0.854,
-  "end": 1.229
+  "start": 0.921,
+  "end": 1.321
  },
  {
   "w": "before.",
-  "start": 1.229,
-  "end": 1.954
+  "start": 1.321,
+  "end": 2.121
  },
  {
   "w": "My",
-  "start": 2.054,
-  "end": 2.229
+  "start": 2.221,
+  "end": 2.396
  },
  {
   "w": "LinkedIn",
-  "start": 2.229,
-  "end": 2.629
+  "start": 2.396,
+  "end": 2.796
  },
  {
   "w": "network",
-  "start": 2.629,
-  "end": 3.104
+  "start": 2.796,
+  "end": 3.271
  },
  {
   "w": "is",
-  "start": 3.104,
-  "end": 3.217
+  "start": 3.271,
+  "end": 3.396
  },
  {
   "w": "about",
-  "start": 3.217,
-  "end": 3.542
+  "start": 3.396,
+  "end": 3.734
  },
  {
   "w": "30,000",
-  "start": 3.542,
-  "end": 3.904
+  "start": 3.734,
+  "end": 4.121
  },
  {
   "w": "people,",
-  "start": 3.904,
-  "end": 4.329
+  "start": 4.121,
+  "end": 4.546
  },
  {
   "w": "and",
-  "start": 4.329,
-  "end": 4.929
+  "start": 4.546,
+  "end": 5.146
  },
  {
   "w": "I'm",
-  "start": 5.029,
-  "end": 5.142
+  "start": 5.246,
+  "end": 5.359
  },
  {
   "w": "one",
-  "start": 5.142,
-  "end": 5.304
+  "start": 5.359,
+  "end": 5.546
  },
  {
   "w": "of",
-  "start": 5.304,
-  "end": 5.467
+  "start": 5.546,
+  "end": 5.709
  },
  {
   "w": "about",
-  "start": 5.467,
-  "end": 5.542
+  "start": 5.709,
+  "end": 5.784
  },
  {
   "w": "1",
-  "start": 5.542,
-  "end": 5.854
+  "start": 5.784,
+  "end": 6.096
  },
  {
   "w": "percent",
-  "start": 5.854,
-  "end": 6.079
+  "start": 6.096,
+  "end": 6.321
  },
  {
   "w": "of",
-  "start": 6.079,
-  "end": 6.442
+  "start": 6.321,
+  "end": 6.734
  },
  {
   "w": "contractors",
-  "start": 6.442,
-  "end": 6.529
+  "start": 6.734,
+  "end": 6.821
  },
  {
   "w": "worldwide",
-  "start": 6.529,
-  "end": 7.129
+  "start": 6.821,
+  "end": 7.446
  },
  {
   "w": "who",
-  "start": 7.129,
-  "end": 7.817
+  "start": 7.446,
+  "end": 8.134
  },
  {
   "w": "have",
-  "start": 7.817,
-  "end": 7.942
+  "start": 8.134,
+  "end": 8.259
  },
  {
   "w": "delivered",
-  "start": 7.942,
-  "end": 8.079
+  "start": 8.259,
+  "end": 8.421
  },
  {
   "w": "40-plus",
-  "start": 8.079,
-  "end": 8.492
+  "start": 8.421,
+  "end": 8.834
  },
  {
   "w": "contracts.",
-  "start": 8.492,
-  "end": 9.079
+  "start": 8.834,
+  "end": 9.421
  },
  {
   "w": "That's",
-  "start": 9.079,
-  "end": 10.054
+  "start": 9.421,
+  "end": 10.421
  },
  {
   "w": "why",
-  "start": 10.166,
-  "end": 10.366
+  "start": 10.538,
+  "end": 10.738
  },
  {
   "w": "we",
-  "start": 10.366,
-  "end": 10.529
+  "start": 10.738,
+  "end": 10.913
  },
  {
   "w": "help",
-  "start": 10.529,
-  "end": 10.641
+  "start": 10.913,
+  "end": 11.038
  },
  {
   "w": "you",
-  "start": 10.641,
-  "end": 10.829
+  "start": 11.038,
+  "end": 11.25
  },
  {
   "w": "get",
-  "start": 10.829,
-  "end": 10.941
+  "start": 11.25,
+  "end": 11.363
  },
  {
   "w": "recruiter",
-  "start": 10.941,
-  "end": 11.116
+  "start": 11.363,
+  "end": 11.538
  },
  {
   "w": "calls,",
-  "start": 11.116,
-  "end": 11.566
+  "start": 11.538,
+  "end": 11.988
  },
  {
   "w": "and",
-  "start": 11.566,
-  "end": 12.166
+  "start": 11.988,
+  "end": 12.588
  },
  {
   "w": "give",
-  "start": 12.241,
-  "end": 12.366
+  "start": 12.688,
+  "end": 12.813
  },
  {
   "w": "you",
-  "start": 12.366,
-  "end": 12.529
+  "start": 12.813,
+  "end": 12.975
  },
  {
   "w": "tools",
-  "start": 12.529,
-  "end": 12.641
+  "start": 12.975,
+  "end": 13.088
  },
  {
   "w": "to",
-  "start": 12.641,
-  "end": 13.041
+  "start": 13.088,
+  "end": 13.488
  },
  {
   "w": "win",
-  "start": 13.041,
-  "end": 13.166
+  "start": 13.488,
+  "end": 13.613
  },
  {
   "w": "enterprise",
-  "start": 13.166,
-  "end": 13.404
+  "start": 13.613,
+  "end": 13.875
  },
  {
   "w": "customers,",
-  "start": 13.404,
-  "end": 13.916
+  "start": 13.875,
+  "end": 14.413
  },
  {
   "w": "like",
-  "start": 13.916,
-  "end": 14.591
+  "start": 14.413,
+  "end": 15.088
  },
  {
   "w": "live",
-  "start": 14.666,
-  "end": 14.891
+  "start": 15.163,
+  "end": 15.388
  },
  {
   "w": "overlay",
-  "start": 14.891,
-  "end": 15.216
+  "start": 15.388,
+  "end": 15.713
  },
  {
   "w": "tools.",
-  "start": 15.216,
-  "end": 15.679
+  "start": 15.713,
+  "end": 16.175
  },
  {
   "w": "I've",
-  "start": 15.679,
-  "end": 16.541
+  "start": 16.175,
+  "end": 17.088
  },
  {
   "w": "used",
-  "start": 16.641,
-  "end": 16.816
+  "start": 17.188,
+  "end": 17.363
  },
  {
   "w": "AI",
-  "start": 16.816,
-  "end": 17.066
+  "start": 17.363,
+  "end": 17.625
  },
  {
   "w": "agents",
-  "start": 17.066,
-  "end": 17.479
+  "start": 17.625,
+  "end": 18.05
  },
  {
   "w": "to",
-  "start": 17.479,
-  "end": 17.866
+  "start": 18.05,
+  "end": 18.463
  },
  {
   "w": "build",
-  "start": 17.866,
-  "end": 17.966
+  "start": 18.463,
+  "end": 18.563
  },
  {
   "w": "this",
-  "start": 17.966,
-  "end": 18.216
+  "start": 18.563,
+  "end": 18.813
  },
  {
   "w": "myself—humans",
-  "start": 18.216,
-  "end": 18.416
+  "start": 18.813,
+  "end": 19.013
  },
  {
   "w": "and",
-  "start": 18.416,
-  "end": 19.116
+  "start": 19.013,
+  "end": 19.738
  },
  {
   "w": "automations",
-  "start": 19.216,
-  "end": 19.629
+  "start": 19.838,
+  "end": 20.263
  },
  {
   "w": "working",
-  "start": 19.629,
-  "end": 19.741
+  "start": 20.263,
+  "end": 20.388
  },
  {
   "w": "together.",
-  "start": 19.741,
-  "end": 20.466
+  "start": 20.388,
+  "end": 21.113
  },
  {
   "w": "And",
-  "start": 20.466,
-  "end": 20.841
+  "start": 21.113,
+  "end": 21.488
  },
  {
   "w": "there",
-  "start": 20.841,
-  "end": 21.566
+  "start": 21.488,
+  "end": 22.238
  },
  {
   "w": "isn't",
-  "start": 21.666,
-  "end": 21.778
+  "start": 22.358,
+  "end": 22.471
  },
  {
   "w": "just",
-  "start": 21.778,
-  "end": 21.891
+  "start": 22.471,
+  "end": 22.583
  },
  {
   "w": "one",
-  "start": 21.891,
-  "end": 22.141
+  "start": 22.583,
+  "end": 22.833
  },
  {
   "w": "role",
-  "start": 22.141,
-  "end": 22.416
+  "start": 22.833,
+  "end": 23.108
  },
  {
   "w": "to",
-  "start": 22.416,
-  "end": 22.641
+  "start": 23.108,
+  "end": 23.333
  },
  {
   "w": "aim",
-  "start": 22.641,
-  "end": 22.941
+  "start": 23.333,
+  "end": 23.633
  },
  {
   "w": "for.",
-  "start": 22.941,
-  "end": 23.066
+  "start": 23.633,
+  "end": 23.758
  },
  {
   "w": "Many",
-  "start": 23.066,
-  "end": 23.328
+  "start": 23.758,
+  "end": 24.046
  },
  {
   "w": "new",
-  "start": 23.328,
-  "end": 23.741
+  "start": 24.046,
+  "end": 24.508
  },
  {
   "w": "roles",
-  "start": 23.853,
-  "end": 24.091
+  "start": 24.608,
+  "end": 24.833
  },
  {
   "w": "are",
-  "start": 24.091,
-  "end": 24.266
+  "start": 24.833,
+  "end": 25.008
  },
  {
   "w": "opening",
-  "start": 24.266,
-  "end": 24.578
+  "start": 25.008,
+  "end": 25.321
  },
  {
   "w": "up,",
-  "start": 24.578,
-  "end": 24.666
+  "start": 25.321,
+  "end": 25.408
  },
  {
   "w": "such",
-  "start": 24.666,
-  "end": 25.041
+  "start": 25.408,
+  "end": 25.783
  },
  {
   "w": "as",
-  "start": 25.041,
-  "end": 25.291
+  "start": 25.783,
+  "end": 26.058
  },
  {
   "w": "the",
-  "start": 25.366,
-  "end": 25.578
+  "start": 26.133,
+  "end": 26.346
  },
  {
   "w": "forward",
-  "start": 25.578,
-  "end": 25.716
+  "start": 26.346,
+  "end": 26.483
  },
  {
   "w": "deployed",
-  "start": 25.716,
-  "end": 25.853
+  "start": 26.483,
+  "end": 26.621
  },
  {
   "w": "engineer.",
-  "start": 25.853,
-  "end": 26.216
+  "start": 26.621,
+  "end": 26.983
  },
  {
   "w": "Focus",
-  "start": 26.216,
-  "end": 26.603
+  "start": 26.983,
+  "end": 27.346
  },
  {
   "w": "on",
-  "start": 26.603,
-  "end": 27.466
+  "start": 27.346,
+  "end": 28.308
  },
  {
   "w": "getting",
-  "start": 27.578,
-  "end": 28.003
+  "start": 28.421,
+  "end": 28.883
  },
  {
-  "w": "certifications,",
-  "start": 28.003,
-  "end": 28.141
+  "w": "certifications",
+  "start": 28.883,
+  "end": 29.058
+ },
+ {
+  "w": "from",
+  "start": 29.058,
+  "end": 29.396
+ },
+ {
+  "w": "frontier",
+  "start": 29.396,
+  "end": 30.283
+ },
+ {
+  "w": "labs",
+  "start": 30.283,
+  "end": 30.483
+ },
+ {
+  "w": "such",
+  "start": 30.483,
+  "end": 30.983
+ },
+ {
+  "w": "as",
+  "start": 30.983,
+  "end": 31.383
+ },
+ {
+  "w": "Anthropic,",
+  "start": 31.383,
+  "end": 31.596
+ },
+ {
+  "w": "OpenAI,",
+  "start": 31.596,
+  "end": 31.746
+ },
+ {
+  "w": "Microsoft",
+  "start": 31.746,
+  "end": 32.383
  },
  {
   "w": "and",
-  "start": 28.141,
-  "end": 28.466
+  "start": 32.483,
+  "end": 33.133
+ },
+ {
+  "w": "NVIDIA,",
+  "start": 33.183,
+  "end": 33.808
+ },
+ {
+  "w": "and",
+  "start": 33.808,
+  "end": 33.921
  },
  {
   "w": "we'll",
-  "start": 28.466,
-  "end": 29.441
+  "start": 33.921,
+  "end": 34.608
  },
  {
   "w": "help",
-  "start": 29.516,
-  "end": 29.628
+  "start": 34.708,
+  "end": 34.821
  },
  {
   "w": "you",
-  "start": 29.628,
-  "end": 29.753
+  "start": 34.821,
+  "end": 34.946
  },
  {
   "w": "find",
-  "start": 29.753,
-  "end": 29.953
+  "start": 34.946,
+  "end": 35.171
  },
  {
   "w": "your",
-  "start": 29.953,
-  "end": 30.328
+  "start": 35.171,
+  "end": 35.546
  },
  {
   "w": "path.",
-  "start": 30.328,
-  "end": 30.441
+  "start": 35.546,
+  "end": 35.683
  }
 ]

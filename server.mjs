@@ -35,7 +35,7 @@ const MIME = {
   '.ico': 'image/x-icon',
 };
 
-const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames']);
+const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist']);
 
 // ---------- script store ----------
 async function loadSeed(key) {
@@ -221,6 +221,38 @@ const server = createServer(async (req, res) => {
         store.activity.push({ id: randomUUID(), at: entry.updatedAt, action: 'frame feedback', detail: `${render} @${entry.t.toFixed(2)}s ${entry.severity} ${entry.text.slice(0, 120)}` });
         store.activity = store.activity.slice(-300);
       }
+      await writeStore(store);
+      return send(res, 200, { ok: true, key, entry: empty ? null : entry });
+    }
+
+    // ---------- shoot tracking (/shotlist) ----------
+    if (path === '/api/shotlist' && req.method === 'GET') {
+      const store = await readStore();
+      return send(res, 200, { items: store.shotlist || {} });
+    }
+
+    if (path === '/api/shotlist' && req.method === 'POST') {
+      let body;
+      try {
+        body = JSON.parse(await readBody(req, 32 * 1024));
+      } catch (err) {
+        return send(res, 400, { error: err.message });
+      }
+      const key = String(body.key || '').replace(/[^\w.-]/g, '').slice(0, 40);
+      if (!key) return send(res, 400, { error: 'key required' });
+      const entry = {
+        status: ['todo', 'shot', 'good', 'redo'].includes(body.status) ? body.status : 'todo',
+        takes: Math.max(0, Math.min(99, Math.round(Number(body.takes) || 0))),
+        note: String(body.note || '').slice(0, 1000),
+        updatedAt: new Date().toISOString(),
+      };
+      const store = await readStore();
+      store.shotlist = store.shotlist || {};
+      const empty = entry.status === 'todo' && !entry.takes && !entry.note.trim();
+      if (empty) delete store.shotlist[key];
+      else store.shotlist[key] = entry;
+      store.activity.push({ id: randomUUID(), at: entry.updatedAt, action: 'shot', detail: `${key}: ${entry.status}${entry.takes ? ` (${entry.takes} takes)` : ''}` });
+      store.activity = store.activity.slice(-300);
       await writeStore(store);
       return send(res, 200, { ok: true, key, entry: empty ? null : entry });
     }

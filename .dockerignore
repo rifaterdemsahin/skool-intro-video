@@ -6,3 +6,5 @@ venv
 .DS_Store
 *.log
 README.md
+public/video/.hyperframes
+public/video/assets/captures
