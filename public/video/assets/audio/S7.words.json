@@ -1,287 +1,327 @@
 [
  {
   "w": "This",
-  "start": 0.013,
-  "end": 0.213
+  "start": 0.12,
+  "end": 0.78
  },
  {
   "w": "is",
-  "start": 0.213,
-  "end": 0.338
+  "start": 0.78,
+  "end": 1.02
+ },
+ {
+  "w": "about",
+  "start": 1.02,
+  "end": 1.48
  },
  {
   "w": "a",
-  "start": 0.338,
-  "end": 0.451
+  "start": 1.48,
+  "end": 1.84
  },
  {
   "w": "self-learning",
-  "start": 0.451,
-  "end": 1.126
+  "start": 1.84,
+  "end": 2.2
  },
  {
   "w": "journey.",
-  "start": 1.126,
-  "end": 1.713
+  "start": 2.2,
+  "end": 2.66
  },
  {
   "w": "I",
-  "start": 1.813,
-  "end": 1.963
+  "start": 3.58,
+  "end": 3.7
  },
  {
   "w": "can't",
-  "start": 1.963,
-  "end": 2.213
+  "start": 3.7,
+  "end": 4.08
  },
  {
   "w": "promise",
-  "start": 2.213,
-  "end": 2.588
- },
- {
-  "w": "to",
-  "start": 2.588,
-  "end": 2.713
- },
- {
-  "w": "build",
-  "start": 2.713,
-  "end": 2.963
+  "start": 4.08,
+  "end": 4.38
  },
  {
   "w": "you",
-  "start": 2.963,
-  "end": 3.076
+  "start": 4.38,
+  "end": 4.74
+ },
+ {
+  "w": "to",
+  "start": 4.74,
+  "end": 5.32
+ },
+ {
+  "w": "build",
+  "start": 5.32,
+  "end": 5.74
  },
  {
   "w": "a",
-  "start": 3.076,
-  "end": 3.163
+  "start": 5.74,
+  "end": 6.02
  },
  {
-  "w": "ten-thousand-dollar-a-month",
-  "start": 3.163,
-  "end": 4.488
+  "w": "$10,000",
+  "start": 6.02,
+  "end": 6.92
+ },
+ {
+  "w": "a",
+  "start": 6.92,
+  "end": 7.2
+ },
+ {
+  "w": "month",
+  "start": 7.2,
+  "end": 7.42
+ },
+ {
+  "w": "job",
+  "start": 7.42,
+  "end": 7.84
+ },
+ {
+  "w": "or",
+  "start": 7.84,
+  "end": 8.12
+ },
+ {
+  "w": "a",
+  "start": 8.12,
+  "end": 8.3
  },
  {
   "w": "business,",
-  "start": 4.488,
-  "end": 5.113
+  "start": 8.3,
+  "end": 8.68
  },
  {
   "w": "and",
-  "start": 5.213,
-  "end": 5.326
+  "start": 8.68,
+  "end": 9.54
  },
  {
   "w": "I",
-  "start": 5.326,
-  "end": 5.463
+  "start": 9.54,
+  "end": 9.78
  },
  {
   "w": "know",
-  "start": 5.463,
-  "end": 5.663
+  "start": 9.78,
+  "end": 10.0
  },
  {
   "w": "this",
-  "start": 5.663,
-  "end": 5.888
+  "start": 10.0,
+  "end": 10.32
  },
  {
   "w": "isn't",
-  "start": 5.888,
-  "end": 6.188
+  "start": 10.32,
+  "end": 10.76
  },
  {
   "w": "for",
-  "start": 6.188,
-  "end": 6.313
+  "start": 10.76,
+  "end": 11.04
  },
  {
   "w": "everyone.",
-  "start": 6.313,
-  "end": 7.113
+  "start": 11.04,
+  "end": 11.48
  },
  {
   "w": "It's",
-  "start": 7.213,
-  "end": 7.426
+  "start": 11.98,
+  "end": 12.48
  },
  {
   "w": "a",
-  "start": 7.426,
-  "end": 7.526
+  "start": 12.48,
+  "end": 12.62
  },
  {
   "w": "journey,",
-  "start": 7.526,
-  "end": 7.988
+  "start": 12.62,
+  "end": 13.08
  },
  {
   "w": "and",
-  "start": 8.063,
-  "end": 8.176
- },
- {
-  "w": "I'm",
-  "start": 8.176,
-  "end": 8.276
- },
- {
-  "w": "looking",
-  "start": 8.276,
-  "end": 8.563
- },
- {
-  "w": "for",
-  "start": 8.563,
-  "end": 8.688
- },
- {
-  "w": "long-term",
-  "start": 8.688,
-  "end": 9.263
- },
- {
-  "w": "friends",
-  "start": 9.263,
-  "end": 9.638
- },
- {
-  "w": "to",
-  "start": 9.638,
-  "end": 9.763
- },
- {
-  "w": "grow",
-  "start": 9.763,
-  "end": 10.063
- },
- {
-  "w": "with.",
-  "start": 10.063,
-  "end": 10.588
- },
- {
-  "w": "Here,",
-  "start": 10.75,
-  "end": 11
+  "start": 13.08,
+  "end": 13.88
  },
  {
   "w": "we",
-  "start": 11.037,
-  "end": 11.15
+  "start": 13.88,
+  "end": 14.28
  },
  {
-  "w": "learn",
-  "start": 11.15,
-  "end": 11.425
+  "w": "are",
+  "start": 14.28,
+  "end": 14.46
  },
  {
-  "w": "from",
-  "start": 11.425,
-  "end": 11.562
+  "w": "looking",
+  "start": 14.46,
+  "end": 14.76
  },
  {
-  "w": "each",
-  "start": 11.562,
-  "end": 11.737
+  "w": "for",
+  "start": 14.76,
+  "end": 15.08
  },
  {
-  "w": "other,",
-  "start": 11.737,
-  "end": 12
+  "w": "long-term",
+  "start": 15.08,
+  "end": 15.66
  },
  {
-  "w": "not",
-  "start": 12.05,
-  "end": 12.25
- },
- {
-  "w": "compete",
-  "start": 12.25,
-  "end": 12.687
- },
- {
-  "w": "with",
-  "start": 12.687,
-  "end": 12.812
- },
- {
-  "w": "each",
-  "start": 12.812,
-  "end": 13.037
- },
- {
-  "w": "other.",
-  "start": 13.037,
-  "end": 13.5
- },
- {
-  "w": "Come",
-  "start": 13.637,
-  "end": 13.862
- },
- {
-  "w": "and",
-  "start": 13.862,
-  "end": 13.975
- },
- {
-  "w": "join",
-  "start": 13.975,
-  "end": 14.287
- },
- {
-  "w": "us,",
-  "start": 14.287,
-  "end": 14.55
- },
- {
-  "w": "and",
-  "start": 14.625,
-  "end": 14.75
- },
- {
-  "w": "reach",
-  "start": 14.75,
-  "end": 15
- },
- {
-  "w": "out",
-  "start": 15,
-  "end": 15.2
+  "w": "friends",
+  "start": 15.66,
+  "end": 16.1
  },
  {
   "w": "to",
-  "start": 15.2,
-  "end": 15.35
+  "start": 16.1,
+  "end": 16.4
+ },
+ {
+  "w": "grow",
+  "start": 16.4,
+  "end": 16.64
+ },
+ {
+  "w": "with.",
+  "start": 16.64,
+  "end": 16.96
+ },
+ {
+  "w": "Here,",
+  "start": 17.9,
+  "end": 18.36
+ },
+ {
+  "w": "we",
+  "start": 18.36,
+  "end": 18.6
+ },
+ {
+  "w": "learn",
+  "start": 18.6,
+  "end": 18.86
+ },
+ {
+  "w": "from",
+  "start": 18.86,
+  "end": 19.18
+ },
+ {
+  "w": "each",
+  "start": 19.18,
+  "end": 19.46
+ },
+ {
+  "w": "other",
+  "start": 19.46,
+  "end": 19.9
+ },
+ {
+  "w": "and",
+  "start": 19.9,
+  "end": 20.78
+ },
+ {
+  "w": "not",
+  "start": 20.78,
+  "end": 21.08
+ },
+ {
+  "w": "compete",
+  "start": 21.08,
+  "end": 21.64
+ },
+ {
+  "w": "with",
+  "start": 21.64,
+  "end": 21.92
+ },
+ {
+  "w": "each",
+  "start": 21.92,
+  "end": 22.14
+ },
+ {
+  "w": "other.",
+  "start": 22.14,
+  "end": 22.7
+ },
+ {
+  "w": "Come",
+  "start": 23.54,
+  "end": 24.26
+ },
+ {
+  "w": "and",
+  "start": 24.26,
+  "end": 24.56
+ },
+ {
+  "w": "join",
+  "start": 24.56,
+  "end": 24.8
+ },
+ {
+  "w": "us,",
+  "start": 24.8,
+  "end": 25.24
+ },
+ {
+  "w": "and",
+  "start": 25.24,
+  "end": 25.82
+ },
+ {
+  "w": "reach",
+  "start": 25.82,
+  "end": 26.26
+ },
+ {
+  "w": "out",
+  "start": 26.26,
+  "end": 26.5
+ },
+ {
+  "w": "to",
+  "start": 26.5,
+  "end": 26.7
  },
  {
   "w": "others",
-  "start": 15.35,
-  "end": 15.687
+  "start": 26.7,
+  "end": 27.04
  },
  {
   "w": "on",
-  "start": 15.687,
-  "end": 15.787
+  "start": 27.04,
+  "end": 27.42
  },
  {
   "w": "the",
-  "start": 15.787,
-  "end": 15.887
+  "start": 27.42,
+  "end": 27.6
  },
  {
   "w": "same",
-  "start": 15.887,
-  "end": 16.237
+  "start": 27.6,
+  "end": 27.9
  },
  {
   "w": "journey.",
-  "start": 16.237,
-  "end": 17.025
+  "start": 27.9,
+  "end": 28.4
  }
 ]

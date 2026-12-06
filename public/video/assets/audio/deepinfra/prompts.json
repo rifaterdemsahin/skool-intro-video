@@ -1,0 +1,45 @@
+{
+ "music": {
+  "name": "music",
+  "model": "ACE-Step/acestep-v15-xl-sft",
+  "file": "music.mp3",
+  "seed": 4207,
+  "prompt": "uplifting motivational cinematic electronic instrumental for a founder video: warm felt piano motif, soft pulsing synth arpeggio, light four-on-the-floor kick and claps that build, airy pads, rising strings in the final third, hopeful and determined, clean modern mix that leaves space for a spoken voice, no vocals, 104 bpm, D major",
+  "lyrics": "",
+  "instrumental": true,
+  "duration": 475,
+  "bpm": 104,
+  "negative_prompt": "vocals, singing, choir, harsh distortion, lo-fi noise, sad, dark",
+  "response_format": "mp3",
+  "estCostUsd": 0.47500000000000003,
+  "inferenceStatus": {
+   "status": "succeeded",
+   "runtime_ms": 73802,
+   "cost": 0.475,
+   "tokens_generated": null,
+   "tokens_input": null,
+   "output_length": 475
+  }
+ },
+ "sfx": {
+  "name": "sfx",
+  "model": "ACE-Step/acestep-v15-xl-sft",
+  "file": "sfx-source.mp3",
+  "seed": 1203,
+  "prompt": "cinematic sound design hits only, separated by silence: fast airy whoosh swipes, short rising risers, deep sub impacts, bright digital UI pops, each sound one second long followed by two seconds of silence, no melody, no drums groove, no vocals",
+  "lyrics": "",
+  "instrumental": true,
+  "duration": 30,
+  "negative_prompt": "melody, chords, singing, continuous music, beat",
+  "response_format": "mp3",
+  "estCostUsd": 0.03,
+  "inferenceStatus": {
+   "status": "succeeded",
+   "runtime_ms": 10273,
+   "cost": 0.03,
+   "tokens_generated": null,
+   "tokens_input": null,
+   "output_length": 30
+  }
+ }
+}

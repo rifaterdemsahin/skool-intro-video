@@ -34,25 +34,35 @@ Every video workspace follows this layout so `spec/` and `tools/` are 100% porta
 
 ```text
 <video-repo>/
-├── server.mjs                        # Zero-dependency Node HTTP server (static site + /api/scripts + /api/activity + /healthz)
-├── package.json                      # App version (stamped into HTML & /healthz) + `npm run check`
-├── Dockerfile & fly.toml             # Fly.io container deployment + persistent /data volume
+├── server.mjs                        # Zero-dependency Node HTTP server (static site + /api/scripts, /api/shotlist, /api/activity, /healthz)
+├── package.json                      # App version (stamped into HTML & /healthz)
+├── Dockerfile, fly.toml, .dockerignore  # Fly.io deploy (copies server.mjs, public/, spec/ only)
 ├── spec/                             # ♻️ REUSABLE KIT (copy this folder to start a new video)
-│   ├── README.md                     # Quick-start guide for reusing spec/ on a new video
-│   ├── MASTER_SPEC.md                # This master specification
-│   ├── CHANGELOG.md                  # Versioned release log
+│   ├── README.md · MASTER_SPEC.md · CHANGELOG.md
 │   ├── reference/MASTER_SPEC_v2.md   # Legacy chart-paper spec reference
 │   ├── reviews/                      # Editorial & script reviews
 │   └── skills/skool-intro-video/     # SKILL.md, SETUP.md, example/ (script-ours.json, script-competitor.json), prompts/, src/previs.py
 ├── tools/
-│   ├── kokoro/                       # start.sh, stop.sh, test.sh, env.sh (Samsung drive), generate-previs.mjs
-│   └── hyperframes/                  # build-composition.mjs (compiles manifest + Kokoro MP3s -> HyperFrames index.html)
+│   ├── kokoro/                       # start.sh, env.sh, generate-previs.mjs, generate-captioned.mjs (word-timed drafts, speed 0.95)
+│   ├── hyperframes/                  # build-composition.mjs (beats + captions + A-roll), keynote.css, keynote-runtime.js,
+│   │                                 #   build-audio.mjs (VO loudnorm, music duck, whoosh), extract-frames.mjs, build-composition-v5.mjs
+│   ├── voice/build_own_vo.py         # Own recording → per-scene S*.mp3 + S*.words.json from a cut list (last good take)
+│   ├── deepinfra/gen-audio.mjs       # ACE-Step music (+ SFX attempt); key in git-ignored tools/deepinfra/.env
+│   └── pipeline/                     # status.mjs (/progress state), render.mjs (render + live %), watch-log.mjs
+├── media/own-vo/                     # Source recording (mono FLAC, non-speech muted) + Whisper medium.en JSON; not served, not deployed
 ├── public/
-│   ├── assets/                       # site.css, nav.js (4-group menu), script.js, presenter-1.png
-│   ├── previs/                       # manifest.json, generated/ (Flux PNGs), footage/ (JPGs), audio/ (Kokoro MP3s)
-│   ├── video/                        # HyperFrames project: index.html, player.html (/player), scenes.json, assets/, renders/
-│   └── *.html                        # Workspace pages (see §5)
-└── data/                             # Runtime script versions (scripts.json; Fly volume dp_data in production)
+│   ├── assets/                       # site.css, nav.js (5-group menu), critic.js, script.js
+│   ├── previs/manifest.json          # Scene list + VO text (the spoken words)
+│   ├── video/                        # HyperFrames project
+│   │   ├── index.html, scenes.json, player.html, render-status.json
+│   │   ├── assets/audio/             # S*.mp3 + S*.words.json (current voice), vo/ (normalised), kokoro/ (drafts), own-vo/cutlist.json,
+│   │   │                             #   deepinfra/ (music.mp3, prompts.json), sfx/ (whoosh, riser, impact, pop), music-bed.mp3, vo-full.mp3
+│   │   ├── assets/aroll/             # Flow avatar clips <clip>-<scene>.mp4 + aroll.json, source/ (reference portrait)
+│   │   ├── assets/images/            # presenter, avatar-anime, logos, QR
+│   │   ├── frames/vN/                # Extracted review frames
+│   │   └── renders/                  # skool-intro-vN.mp4 (re-encoded < 100 MB)
+│   └── *.html                        # Workspace pages (see §5): studio, avatar, shotlist, progress, review, …
+└── data/                             # Runtime state (scripts.json, shotlist; Fly volume dp_data in production)
 ```
 
 ---
@@ -62,24 +72,47 @@ Every video workspace follows this layout so `spec/` and `tools/` are 100% porta
 | # | Stage | Tools | Output | Cost |
 |---|---|---|---|---|
 | 1 | **Strategy & Script** | `/okr`, `/competitor`, `/script`, `/script?view=play` | Versioned `script-ours.json` | `$0` |
-| 2 | **Previs Manifest** | `python3 spec/skills/skool-intro-video/src/previs.py --manifest-only` | `public/previs/manifest.json` | `$0` |
+| 2 | **Previs Manifest** | `python3 spec/skills/skool-intro-video/src/previs.py --manifest-only` | `public/previs/manifest.json` (the VO text per scene) | `$0` |
 | 3 | **Visuals (Phase 1)** | Local `mflux-generate-flux2` (`flux2-klein-4b`) or DeepInfra `FLUX-1-schnell` + existing `footage/` | `public/previs/generated/*.png` | `$0` local (~`$0.01`/img API) |
-| 4 | **Voiceover (Phase 1)** | Kokoro TTS in Docker (`:8880`, voice `bm_daniel`) via `node tools/kokoro/generate-previs.mjs` | `public/previs/audio/S1..S11.mp3` | `$0` |
-| 5 | **Compose & Check** | `node tools/hyperframes/build-composition.mjs` + `hyperframes check --json` | `public/video/index.html` + `scenes.json` (0 errors) | `$0` |
-| 6 | **Render** | `hyperframes render --quality draft -o renders/skool-intro-v2.mp4` | `public/video/renders/skool-intro-v2.mp4` (`1920×1080`, 30fps) | `$0` |
-| 7 | **Review, Critic & Sanity** | `/previs` (Kokoro autoplay), `/player`, `/review` (timecoded + red gap flags), `/critic` (EDL + page readiness slideshow), `/sanity`, `/cost` | Actionable EDL, gap tracking & QA pass | `$0` |
-| 8 | **Phase 2 Polish & Ship** | Own face-cam A-roll + screen captures (`S5`, `S6`, `S9`) → delivery render → `fly deploy` + Skool upload | Final MP4 + live site | Fly ~$0/mo |
+| 4 | **Draft voice (Phase 1)** | Kokoro TTS (`:8880`, `bm_daniel`, speed 0.95) via `node tools/kokoro/generate-captioned.mjs` | `assets/audio/S*.mp3` + `S*.words.json` | `$0` |
+| 5 | **Avatar A-roll** | `/avatar` prompts → Google Flow (Veo 3.1, Ingredients, character `erdem`, 720p 9:16) → Whisper match → `assets/aroll/<clip>-<scene>.mp4` + `aroll.json` | 46 muted talking clips in the left window | ~21 Flow credits/clip |
+| 6 | **Own voice (Phase 2)** | `/studio` teleprompter → Zoom H2n → `python3 -I tools/voice/build_own_vo.py public/video/assets/audio/own-vo/cutlist.json` (last good take) | `assets/audio/S*.mp3` + `S*.words.json` replace Kokoro | `$0` |
+| 7 | **Music & SFX** | `node tools/deepinfra/gen-audio.mjs` (ACE-Step text-to-music) → `tools/hyperframes/build-audio.mjs` (duck + place) | `assets/audio/music-bed.mp3`, `sfx/*.wav` | ~`$0.36`/run (key capped £3/month) |
+| 8 | **Compose & Check** | `node tools/hyperframes/build-composition.mjs` + `hyperframes check --json` + `snapshot` | `public/video/index.html` + `scenes.json` (0 errors) | `$0` |
+| 9 | **Render** | `hyperframes render -o renders/skool-intro-vN.mp4`, then `ffmpeg -crf 23` to stay under GitHub's 100 MB | `public/video/renders/skool-intro-vN.mp4` (`1920×1080`, 30 fps, ≈ -14 LUFS) | `$0` |
+| 10 | **Progress** | `node tools/pipeline/status.mjs …` updates `/progress` live during every run | `public/video/render-status.json` | `$0` |
+| 11 | **Review & Ship** | `/review`, `/frames`, `/critic`, `/recommendations` → commit, push, `fly deploy -a skool-intro-video` | Live site + MP4 | Fly ~$0/mo |
+
+### 4.1 Render runbook (as run for Render v9, Dec 2026)
+
+Every run follows these steps. `/progress` shows them live (✅ done, ◌ running, ○ to do) with a render percentage bar; update it with `node tools/pipeline/status.mjs init vN "title"`, `… step <key> running|done|failed "note"` and `… render <percent>`.
+
+1. **Find the recording.** The presenter records on a Zoom H2n. Takes are on the SD card at `/Volumes/H2N_SD/STEREO/FOLDER01/ZOOMxxxx.WAV`. The recorder clock is wrong (dates show 2011–2012), so the newest take is the **highest ZOOM number**, not the newest date. Copy it off the card before working on it.
+2. **Transcribe.** `whisper <file> --model medium.en --word_timestamps True --condition_on_previous_text False`. `small.en` drops quiet words and mishears names; use `medium.en` for the cut.
+3. **Pick takes.** When a line is read more than once, keep **only the last good take**. Record every decision in the cut list (`public/video/assets/audio/own-vo/cutlist.json`: per scene, source in/out times and the exact spoken text).
+4. **Keep the presenter's wording.** Small changes made while reading are accepted: update `public/previs/manifest.json` (VO text), captions and the beat anchors in `tools/hyperframes/build-composition.mjs` to what was actually said. Correct only spelling of names (Rifat Erdem Sahin, Delivery Pilot, Skool, Anthropic, ikigai).
+5. **Cut and clean** each scene with `python3 -I tools/voice/build_own_vo.py public/video/assets/audio/own-vo/cutlist.json` (high-pass 80 Hz, denoise, gentle compression; aligns Whisper timings to the cut-list text). `build-audio.mjs` then applies two-pass loudnorm. Keep the Kokoro files in `assets/audio/kokoro/` as a fallback. Commit the source as mono FLAC in `media/own-vo/` (mute non-speech background first: the repo is public) so the cut can be rebuilt.
+6. **Music & SFX (DeepInfra).** Ask the user for a DeepInfra API key **and its budget** (they cap every key; this project's key is £3/month). Store it only in the git-ignored `tools/deepinfra/.env`; never commit or print it. ACE-Step costs `$0.001`/second of audio: a 330 s bed + 30 s SFX source ≈ `$0.36`. DeepInfra has no dedicated SFX model, so whooshes/risers/impacts are cut from a 30 s ACE-Step sound-design track. Prompts, seeds and cost are saved to `assets/audio/deepinfra/prompts.json`.
+7. **Mix.** Music ducked under the voice (sidechain), swells in gaps; SFX at scene changes and key reveals; target ≈ -14 LUFS integrated, ≤ -1.5 dBTP.
+8. **Compose, check, snapshot, render, re-encode** (stages 8–9). Look at the contact sheet before replying.
+9. **Publish.** Point `/review`, `/player`, `/critic` at the new render, update this spec, `spec/CHANGELOG.md` and `spec/skills/skool-intro-video/SKILL.md`, then commit, push and deploy.
+
+**Questions asked of the user during a run** (record the answer here each time):
+- *Which recording?* → "the recording is in the SD card" (now step 1).
+- *DeepInfra key and budget?* → key provided, budget £3/month, saved to `tools/deepinfra/.env`.
+- *Repeated lines?* → "only take the last good take".
 
 ---
 
 ## 5. Workspace Pages & Grouped Navigation
 
-The top menu (`public/assets/nav.js`) is organized into **4 logical groups**:
+The top menu (`public/assets/nav.js`) is organized into **5 logical groups**:
 
-1. **✍️ Plan & Script**: `🏠 About` (`/`) · `🎯 OKRs` (`/okr`) · `✍️ Script` (`/script`) · `🎞️ Screenplay` (`/script?view=play`) · `🆚 Competitor` (`/competitor`)
-2. **🎬 Previs & B-roll**: `🎞️ Storyboard` (`/storyboard`) · `🖼️ Format` (`/format`) · `🎞️ B-roll` (`/broll`) · `🎬 Previs` (`/previs`)
-3. **▶️ Video & Review**: `▶️ Player` (`/player`) · `📝 Review` (`/review`) · `🎭 Critic & EDL` (`/critic`) · `🤖 AI Studio` (`/ai-studio-feedback`) · `🎬 Videos` (`/videos`)
-4. **📐 Spec & Ops**: `🩺 Sanity` (`/sanity`) · `💸 Cost` (`/cost`) · `🔄 Workflow` (`/workflow`) · `📐 Master spec` (`/spec`) · `✅ Prerequisites` (`/prerequisites`) · `🧰 Tools` (`/tools`) · `🧩 Skills` (`/skills`) · `🐙 GitHub Repo ↗`
+1. **🔬 Research**: `🏠 About` (`/`) · `🆚 Competitor` (`/competitor`)
+2. **✍️ Plan & Script**: `🎯 OKRs` (`/okr`) · `✍️ Script` (`/script`) · `🎞️ Screenplay` (`/script?view=play`) · `🎨 Design` (`/design`) · `🎥 Shotlist` (`/shotlist`) · `🎙️ Voiceover Studio` (`/studio`: teleprompter with speed, focus mode, focused output, mic takes)
+3. **🎬 Previs & B-roll**: `🎞️ Storyboard` · `🖼️ Format` · `🎞️ B-roll` · `🎬 Previs` · `🧑‍🎤 Avatar` (`/avatar`: Flow prompts with a locked character + the generated clip gallery)
+4. **▶️ Video & Review**: `▶️ Player` · `📝 Review` · `⏳ Render progress` (`/progress`) · `🎭 Critic & EDL` · `🖼️ Frames` · `💡 Recommendations` · `🤖 AI Studio` · `🎬 Videos`
+5. **📐 Spec & Ops**: `🩺 Sanity` · `💸 Cost` · `🔄 Workflow` · `📐 Master spec` · `✅ Prerequisites` · `🧰 Tools` · `🧩 Skills` · `🐙 GitHub Repo ↗`
 
 ---
 
@@ -97,13 +130,19 @@ The top menu (`public/assets/nav.js`) is organized into **4 logical groups**:
 
 ## 7. Reusing `spec/` for a New Video (Quick Checklist)
 
-1. Copy `spec/`, `tools/`, `server.mjs`, and `public/` into your new video repo (or fork `skool-intro-video`).
-2. Update `spec/skills/skool-intro-video/example/script-ours.json` with your new scenes.
-3. Update `PROMPTS` and `FEELING` in `spec/skills/skool-intro-video/src/previs.py` and run `--manifest-only`.
-4. Generate missing stills with `mflux-generate-flux2 --model flux2-klein-4b --quantize 4` (or DeepInfra).
-5. Start Kokoro (`bash tools/kokoro/start.sh`) and run `node tools/kokoro/generate-previs.mjs`.
-6. Run `node tools/hyperframes/build-composition.mjs`, check with `hyperframes check --json`, and render with `hyperframes render`.
-7. Inspect on `/player`, `/review`, and `/sanity`, then `git push` and `fly deploy`.
+**Prerequisites (macOS):** Node ≥ 20, Python 3, `ffmpeg`/`ffprobe`, OpenAI Whisper CLI (`whisper`, models `small.en` + `medium.en`), the HyperFrames skill CLI (`node ~/.claude/skills/hyperframes/scripts/plugin-cli.mjs`), Kokoro in Docker/Colima (`tools/kokoro/start.sh`), `flyctl`, `gh`. Optional: Google Flow (avatar), a Zoom H2n or any recorder, a DeepInfra key with a budget.
+
+1. Copy `spec/`, `tools/`, `server.mjs`, `Dockerfile`, `fly.toml`, `.dockerignore` and `public/` into the new repo; empty `public/video/assets/{aroll,audio}` and `media/`.
+2. Write the scenes in `spec/skills/skool-intro-video/example/script-ours.json`; run `python3 spec/skills/skool-intro-video/src/previs.py --manifest-only` → `public/previs/manifest.json`.
+3. Draft voice: `bash tools/kokoro/start.sh` then `node tools/kokoro/generate-captioned.mjs` (word-timed `S*.mp3` + `S*.words.json`).
+4. Edit the beats in `tools/hyperframes/build-composition.mjs` (`SCENES`), then `node tools/hyperframes/build-composition.mjs` and `node tools/hyperframes/build-audio.mjs`.
+5. Optional avatar: `/avatar` prompts → Flow clips → transcribe + match → `public/video/assets/aroll/` + `aroll.json`.
+6. Own voice: read from `/studio`, record, copy the newest take, `whisper … --model medium.en --word_timestamps True`, write the cut list (last good take), `python3 -I tools/voice/build_own_vo.py <cutlist>`, update manifest text and beat anchors, rebuild.
+7. Music: put the key in `tools/deepinfra/.env`, `MUSIC_SECONDS=<len+5> node tools/deepinfra/gen-audio.mjs music`, rebuild audio.
+8. `node tools/pipeline/status.mjs init vN "title"`, check (`… check --json`, 0 errors), snapshot, `node tools/pipeline/render.mjs vN`, re-encode `ffmpeg -crf 23 -movflags +faststart` to `renders/skool-intro-vN.mp4`.
+9. Point `/review`, `/player`, `/critic` at vN; update this spec, the changelog and `SKILL.md`; commit, push, `fly deploy -a <app>`.
+
+**Rebuild check (Dec 2026):** this repo rebuilds Render v9's voice from committed files only: `OUT_DIR=/tmp/x python3 -I tools/voice/build_own_vo.py public/video/assets/audio/own-vo/cutlist.json` gives word timings identical to the committed `S*.words.json`.
 
 ---
 

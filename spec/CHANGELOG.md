@@ -2,6 +2,15 @@
 
 All notable changes to the Delivery Pilot intro video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 3.34.0 · Render v9: your own voice, DeepInfra music, live render progress
+
+- **Own voice-over:** `ZOOM0034.WAV` from the Zoom H2n SD card, transcribed with Whisper `medium.en`, cut per scene with `tools/voice/build_own_vo.py` from `public/video/assets/audio/own-vo/cutlist.json`. Only the last good take of a repeated line is kept (S1 "Stop", S4 ikigai ×4, S9 "kick things off" ×2, S11 sign-off ×2). Kokoro drafts kept in `assets/audio/kokoro/`.
+- **Script = what was said:** manifest and `script-ours.json` updated to the spoken wording (e.g. "Stop scrolling AI communities", "to start the dance", "I am not just here to motivate you", "Ask questions"); 25 beat anchors re-pointed; 46 avatar clips re-timed to their lines. Video is now 7:50.
+- **Music & SFX:** DeepInfra ACE-Step motivational instrumental (475 s, 104 bpm, D major, `$0.48`), ducked under the voice; local SFX kit (whoosh, riser, impact, pop). DeepInfra key stored in git-ignored `tools/deepinfra/.env`, budget £3/month; this run ≈ `$0.84`.
+- **`/progress`:** live render pipeline page (12 steps + render bar) fed by `tools/pipeline/status.mjs` and `tools/pipeline/render.mjs`.
+- **`/studio`:** Voiceover Studio teleprompter (speed, focus mode, focused output, mic takes). **Research** menu (About, Competitor) moved to the top.
+- **Spec & skill:** master spec §4–§5 and the runbook §4.1 rewritten; `SKILL.md` pipeline updated for reuse on new videos.
+
 ## 3.27.0 · Render v4 with real web captures & updated EDL gaps
 
 - **Real Captures in Render v4 (`skool-intro-v4.mp4`):** Captured and integrated live screenshots of `github.com/rifaterdemsahin` (S2), `skool.com/delivery-pilot-8938` (S2), Skool Roadmap (S5), `gateway.deliverypilot.net` (S6), and community photography (`S10-community.jpg` in S7 & S9).

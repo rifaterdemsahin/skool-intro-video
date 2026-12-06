@@ -2,17 +2,23 @@
 (function () {
   const groups = [
     {
+      id: 'research',
+      label: '🔬 Research',
+      items: [
+        { href: '/', label: '🏠 About', key: 'index' },
+        { href: '/competitor', label: '🆚 Competitor', key: 'competitor' },
+      ],
+    },
+    {
       id: 'plan',
       label: '✍️ Plan & Script',
       items: [
-        { href: '/', label: '🏠 About', key: 'index' },
         { href: '/okr', label: '🎯 OKRs', key: 'okr' },
         { href: '/script', label: '✍️ Script', key: 'script' },
         { href: '/script?view=play', label: '🎞️ Screenplay', key: 'screenplay' },
         { href: '/design', label: '🎨 Design', key: 'design' },
         { href: '/shotlist', label: '🎥 Shotlist', key: 'shotlist' },
         { href: '/studio', label: '🎙️ Voiceover Studio', key: 'studio' },
-        { href: '/competitor', label: '🆚 Competitor', key: 'competitor' },
       ],
     },
     {
@@ -32,6 +38,7 @@
       items: [
         { href: '/player', label: '▶️ Player', key: 'player' },
         { href: '/review', label: '📝 Review', key: 'review' },
+        { href: '/progress', label: '⏳ Render progress', key: 'progress' },
         { href: '/critic', label: '🎭 Critic & EDL', key: 'critic' },
         { href: '/frames', label: '🖼️ Frames', key: 'frames' },
         { href: '/recommendations', label: '💡 Recommendations', key: 'recommendations' },

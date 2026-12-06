@@ -10,7 +10,7 @@
       "name": "Hook",
       "path": "Core",
       "framing": "Face full",
-      "vo": "Stop scrolling. If you want to build real AI skills and solve real problems, at work or in your own business, without the hype, welcome to the Delivery Pilot Skool community.",
+      "vo": "Stop scrolling AI communities. If you want to build real AI skills and solve real problems at work or in your own business, without the hype, welcome to the Delivery Pilot Skool community.",
       "onscreen": "Delivery Pilot Skool · Build AI skills or automate your business",
       "visual": "Face, centred. Subtle push-in. Dark navy lower-third bar. Ray kurtzwell predictions in the background. AGI and Brain Computer Interface"
     },
@@ -20,7 +20,7 @@
       "name": "Who",
       "path": "Core",
       "framing": "Face full",
-      "vo": "Hi, I'm Rifat Erdem Sahin, from Cambridge, UK. Delivery Pilot is a community where we build AI systems, fix them, and make them simple enough for you to adapt. We gather real-life feedback from our members and fix it for our audience. I've worked at Microsoft, IBM, Accenture, Capgemini and Goldman Sachs, and I have over 600 repos on GitHub. I love the creative process, and I love sharing it. I know newcomers can find the new economy hard to get into, and I want to help. This is not a hard-sell community. Our goal is to make it easier for you to help yourself and grow through self-learning. We also connect you with partners in the community who can help with your roadmap.",
+      "vo": "Hi, I'm Rifat Erdem Sahin, from Cambridge, United Kingdom. Delivery Pilot is a community where we build AI systems, fix them, and make them simple enough for you to adapt. We gather real-life feedback from our members and fix it with our online audience. I have worked at Microsoft, IBM, Accenture, Capgemini, Goldman Sachs and more. I have over 600 plus repos on GitHub. I love the creative process and I love sharing it with others. I know newcomers can find the new economy hard to get into, and I genuinely want to help. This is not a hard-sell community. Our goal is to make it easier for you to help yourself and grow through self-learning. We also connect you with partners in the community who can help you with your roadmap.",
       "onscreen": "Rifat Erdem Sahin · Founder, Delivery Pilot",
       "visual": "Face. Name lower-third appears at 0:08. Classroom with a digital board being worked on for real-life feedback, plus a skills-gap transformation visual for newcomers."
     },
@@ -30,7 +30,7 @@
       "name": "Mission and vision",
       "path": "Core",
       "framing": "Face + B-roll",
-      "vo": "We're not tied to one frontier lab. We show you different ways of working. We believe the future is bright, with more jobs rather than fewer. That's why we call ourselves Delivery Pilots: as AI takes over continuous integration and routine admin, we stay focused on delivering value—like pilots who travel vast distances to bring back new resources and create abundance. With AI, new jobs and new resources will unlock, and pilots will find them in places we don't know yet. For the future, we need more people with the courage to become pilots—so we don't end up with an autocratic order, and so doing this work stays meaningful for all of us. I'm passionate about self-learning, and I'd love to help you get there. We share our work with each other, to keep each other motivated.",
+      "vo": "We are not tied to one frontier lab. We show you different ways of working. We believe the future is bright, with more jobs rather than fewer. That is why we call ourselves Delivery Pilots. As AI takes over continuous integration and routine admin, we stay focused on delivering value, like pilots who travel vast distances to bring back new resources and create abundance. With AI, jobs and new resources will unlock, and pilots will find them in places we don't know yet. For the future, we need more with the courage to become pilots, so we don't end up with an autocratic order, and so doing this work stays meaningful for all of us. I'm passionate about self-learning, and I would love to help you get there. We share our work with each other to keep each other motivated.",
       "onscreen": "WHY DELIVERY PILOTS · AI runs the pipeline · Pilots deliver value & abundance",
       "visual": "Face at left third; two text cards slide in on the right, one per line. Cut to a city-skyline B-roll for the 'future' line."
     },
@@ -40,7 +40,7 @@
       "name": "Two paths",
       "path": "Core",
       "framing": "Face full",
-      "vo": "Maybe you run a one-person company, or maybe you work for a large enterprise. Either way, welcome! This isn't only for people who want to run a business. It's about freedom, and about what's real for you. If running a business feels right, go for it. If it isn't for you, that's completely fine. Everyone has a different ikigai, and we'll help you find yours along the way.",
+      "vo": "Maybe you run a one-person company, or maybe you work for a large enterprise. Either way, welcome. This isn't only for people who want to run a business. It is all about freedom, and about what is real for you. If running a business feels right, go for it. If it isn't for you, that is completely fine. Everyone has a different ikigai. We hope you find yours along the way.",
       "onscreen": "TWO PATHS · One-person company or enterprise · Find your ikigai",
       "visual": "Split screen at the end of the line: two cards, left and right, with a divider that draws down the centre."
     },
@@ -50,7 +50,7 @@
       "name": "Path A: Delivery Pilot",
       "path": "Path A · Business owners",
       "framing": "Face + screen",
-      "vo": "Delivery Pilot is not just for business owners—it's for anyone building with AI. The bots solving problems in your job or business need to be secured, adapted and trained over time, and we help with that. We share our wins and learn from each other. We'll help you set up bots to manage, market and sell the way you want, in a changing world. We won't hand you the secrets. We'll show you how to find them yourself. There's no single way to solve a problem here. You can start with the business agent courses.",
+      "vo": "Delivery Pilot is not just for business owners, it is for anyone building with AI. The bots solving problems in your job or business need to be secured, adapted and trained over time, and we help with that. We share our wins and learn from each other. We will help you set up bots to manage, market, sell the way you want in an ever-changing world. We won't hand you the secrets, we will show you how to find them yourself. There is no single way to solve a problem here. You can start with the business agent courses.",
       "onscreen": "PATH A · Secure, adapt and train your bots",
       "visual": "Face left, screen recording of the Delivery Pilot roadmap page right [record it]."
     },
@@ -60,7 +60,7 @@
       "name": "Path B: Forward Deployed Engineer",
       "path": "Path B · Forward Deployed Engineers",
       "framing": "Face + B-roll",
-      "vo": "I've ridden the tech waves before. My LinkedIn network is about 30,000 people, and I'm one of about 1 percent of contractors worldwide who have delivered 40-plus contracts. That's why we help you get recruiter calls, and give you tools to win enterprise customers, like live overlay tools. I've used AI agents to build this myself—humans and automations working together. And there isn't just one role to aim for. Many new roles are opening up, such as the forward deployed engineer. Focus on getting certifications from frontier labs such as Anthropic, OpenAI, Microsoft and NVIDIA, and we'll help you find your path.",
+      "vo": "I have ridden the tech waves before. My LinkedIn network is more than 30,000 people, and I am about 1% of the contractors worldwide who have delivered 40 plus contracts. That is why I want to help you get recruiter calls and give you the tools to close enterprise customers, like live overlay tools in interviews. I have used AI agents to build this myself, with humans and automations working together. And there isn't one role to aim for. Many new roles are opening up, such as Forward Deployed Engineer. I urge you to focus on getting certifications from frontier labs, such as Anthropic, OpenAI, Microsoft and NVIDIA. We will help you find your path.",
       "onscreen": "PATH B · Recruiter calls · 30k LinkedIn network · about 1% of contractors · 40+ contracts delivered",
       "visual": "Face left; a three-column card on the right: CONTRACT / BUSINESS / EMPLOYEE, each card lights up as it's named."
     },
@@ -70,7 +70,7 @@
       "name": "A self-learning journey",
       "path": "Core",
       "framing": "Face full",
-      "vo": "This is a self-learning journey. I can't promise to build you a ten-thousand-dollar-a-month business, and I know this isn't for everyone. It's a journey, and I'm looking for long-term friends to grow with. Here, we learn from each other, not compete with each other. Come and join us, and reach out to others on the same journey.",
+      "vo": "This is about a self-learning journey. I can't promise you to build a $10,000 a month job or a business, and I know this isn't for everyone. It's a journey, and we are looking for long-term friends to grow with. Here, we learn from each other and not compete with each other. Come and join us, and reach out to others on the same journey.",
       "onscreen": "A self-learning journey · Long-term friends · Learn together",
       "visual": "Face, plain background. Calm, no music swell. No testimonials on this scene."
     },
@@ -80,7 +80,7 @@
       "name": "Classroom",
       "path": "Core",
       "framing": "Face + screen",
-      "vo": "These are the building blocks for solving problems in a job or a business. The more pilots there are, the less authoritarian the system becomes. We teach the basics, in no-code and coded versions, so you're ready to build business or enterprise solutions, and fix them when problems come up. You won't have to depend on one frontier vendor.",
+      "vo": "These are the building blocks for solving problems in a job or a business. The more pilots there are, the less authoritarian the system becomes. We teach basics in no-code and coded versions, so you are ready to build a business or enterprise solution, and fix them when problems come up. You don't have to depend on one frontier vendor.",
       "onscreen": "CLASSROOM · No-code and coded basics · No single-vendor dependence",
       "visual": "Face left; course cards stacked right, with assignment checkboxes ticking."
     },
@@ -90,7 +90,7 @@
       "name": "Onsite and community",
       "path": "Core",
       "framing": "Face + map",
-      "vo": "Onsite, we meet weekly on Eventbrite, mostly on Wednesdays, in Cambridge, London, Reading and Oxford, with more cities on the way as the community grows. Come along, meet people, and help each other on the journey. The community creates the content, and I kick things off with the projects I'm working on right now, to light the fire. We record the onsite meetings and share them in the community.",
+      "vo": "On site, we meet weekly on Eventbrite, mostly on Wednesdays and Thursdays, in Cambridge, London, Reading and Oxford, with more cities on its way as the community grows. Come along, meet with people and help each other on the journey. The community creates the content, and I kick things off with the projects I'm working on right now to start the dance. We record on-site meetings and share them in the community.",
       "onscreen": "ONSITE · Cambridge · London · Reading · Oxford · Eventbrite",
       "visual": "UK map with Cambridge lit first, then London, Reading and Oxford. Dotted path extends outward. Eventbrite shown as plain text, not a logo file."
     },
@@ -100,7 +100,7 @@
       "name": "Roadmap, Sunday live and free courses",
       "path": "Core",
       "framing": "Face full",
-      "vo": "Our focus is learning from each other. It's like a real-time strategy game, where you learn from others. You're not just playing the game, you're trading knowledge with others. I'm not here to motivate you. You learn for yourself, from others. We record cohorts and share as openly as we can. We meet live every Sunday, and every student gets free courses. Start with the roadmap, then post your phase, and say hello.",
+      "vo": "Our focus is learning from each other. It's like a real-time strategy game, where you learn from others. You are not just playing the game, you are trading knowledge with others. I am not just here to motivate you. You learn yourself from others. We record cohorts and share as openly as we can. We meet live every Sunday, and every student gets free courses. Start with your roadmap, then post your phase and say hello. Ask questions.",
       "onscreen": "Roadmap · Sunday live · Free courses for all students",
       "visual": "Face; two badges pop in: ROADMAP and FREE FOR STUDENTS."
     },
@@ -110,7 +110,7 @@
       "name": "CTA",
       "path": "Core",
       "framing": "End card",
-      "vo": "This isn't a get-rich-fast offer. We accept the reality of the change, and we understand we are all in this together. It's an evolving community, where we grow at the same pace and build the content together from your feedback. Students are always free. Sign up and request access. See you in the community. I hope to learn from you too. Bye for now!",
+      "vo": "This isn't a get-rich-fast offer. We accept the reality of this massive change, and we understand we are all in this together. It's an evolving community where we grow at the same pace and build the content together from your feedback. The students are always welcome, and they are free. Sign up and request access. See you in the community. I hope to learn from you too. Bye-bye for now.",
       "onscreen": "Not get-rich-fast · Students always free · Sign up and request access",
       "visual": "End card: Delivery Pilot mark on navy, link and button, hold 4 seconds."
     }

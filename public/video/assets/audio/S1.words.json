@@ -1,157 +1,167 @@
 [
  {
   "w": "Stop",
-  "start": 0.049,
-  "end": 0.299
+  "start": 0.12,
+  "end": 0.92
  },
  {
-  "w": "scrolling.",
-  "start": 0.299,
-  "end": 0.899
- },
- {
-  "w": "If",
-  "start": 0.974,
-  "end": 1.111
- },
- {
-  "w": "you",
-  "start": 1.111,
-  "end": 1.211
- },
- {
-  "w": "want",
-  "start": 1.211,
-  "end": 1.361
- },
- {
-  "w": "to",
-  "start": 1.361,
-  "end": 1.449
- },
- {
-  "w": "build",
-  "start": 1.449,
-  "end": 1.736
- },
- {
-  "w": "real",
-  "start": 1.736,
-  "end": 2.036
+  "w": "scrolling",
+  "start": 0.92,
+  "end": 1.48
  },
  {
   "w": "AI",
-  "start": 2.036,
-  "end": 2.449
+  "start": 1.48,
+  "end": 1.86
  },
  {
-  "w": "skills",
-  "start": 2.449,
-  "end": 2.874
+  "w": "communities.",
+  "start": 1.86,
+  "end": 2.48
  },
  {
-  "w": "and",
-  "start": 2.874,
-  "end": 3.011
+  "w": "If",
+  "start": 3.14,
+  "end": 3.26
  },
  {
-  "w": "solve",
-  "start": 3.011,
-  "end": 3.374
+  "w": "you",
+  "start": 3.26,
+  "end": 3.44
  },
  {
-  "w": "real",
-  "start": 3.374,
-  "end": 3.649
- },
- {
-  "w": "problems,",
-  "start": 3.649,
-  "end": 4.399
- },
- {
-  "w": "at",
-  "start": 4.511,
-  "end": 4.649
- },
- {
-  "w": "work",
-  "start": 4.649,
-  "end": 4.961
- },
- {
-  "w": "or",
-  "start": 4.961,
-  "end": 5.099
- },
- {
-  "w": "in",
-  "start": 5.099,
-  "end": 5.186
- },
- {
-  "w": "your",
-  "start": 5.186,
-  "end": 5.349
- },
- {
-  "w": "own",
-  "start": 5.349,
-  "end": 5.599
- },
- {
-  "w": "business,",
-  "start": 5.599,
-  "end": 6.074
- },
- {
-  "w": "without",
-  "start": 6.149,
-  "end": 6.461
- },
- {
-  "w": "the",
-  "start": 6.461,
-  "end": 6.549
- },
- {
-  "w": "hype,",
-  "start": 6.549,
-  "end": 6.999
- },
- {
-  "w": "welcome",
-  "start": 7.099,
-  "end": 7.549
+  "w": "want",
+  "start": 3.44,
+  "end": 3.66
  },
  {
   "w": "to",
-  "start": 7.549,
-  "end": 7.636
+  "start": 3.66,
+  "end": 3.92
+ },
+ {
+  "w": "build",
+  "start": 3.92,
+  "end": 4.14
+ },
+ {
+  "w": "real",
+  "start": 4.14,
+  "end": 4.6
+ },
+ {
+  "w": "AI",
+  "start": 4.6,
+  "end": 5.04
+ },
+ {
+  "w": "skills",
+  "start": 5.04,
+  "end": 5.52
+ },
+ {
+  "w": "and",
+  "start": 5.52,
+  "end": 5.94
+ },
+ {
+  "w": "solve",
+  "start": 5.94,
+  "end": 6.24
+ },
+ {
+  "w": "real",
+  "start": 6.24,
+  "end": 6.56
+ },
+ {
+  "w": "problems",
+  "start": 6.56,
+  "end": 7.18
+ },
+ {
+  "w": "at",
+  "start": 7.18,
+  "end": 7.9
+ },
+ {
+  "w": "work",
+  "start": 7.9,
+  "end": 8.24
+ },
+ {
+  "w": "or",
+  "start": 8.24,
+  "end": 8.7
+ },
+ {
+  "w": "in",
+  "start": 8.7,
+  "end": 9.0
+ },
+ {
+  "w": "your",
+  "start": 9.0,
+  "end": 9.22
+ },
+ {
+  "w": "own",
+  "start": 9.22,
+  "end": 9.58
+ },
+ {
+  "w": "business,",
+  "start": 9.58,
+  "end": 10.1
+ },
+ {
+  "w": "without",
+  "start": 10.1,
+  "end": 10.94
  },
  {
   "w": "the",
-  "start": 7.636,
-  "end": 7.724
+  "start": 10.94,
+  "end": 11.32
+ },
+ {
+  "w": "hype,",
+  "start": 11.32,
+  "end": 11.54
+ },
+ {
+  "w": "welcome",
+  "start": 12.22,
+  "end": 12.26
+ },
+ {
+  "w": "to",
+  "start": 12.26,
+  "end": 12.64
+ },
+ {
+  "w": "the",
+  "start": 12.64,
+  "end": 12.86
  },
  {
   "w": "Delivery",
-  "start": 7.724,
-  "end": 8.186
+  "start": 12.86,
+  "end": 13.273
  },
  {
   "w": "Pilot",
-  "start": 8.186,
-  "end": 8.574
+  "start": 13.273,
+  "end": 13.687
  },
  {
   "w": "Skool",
-  "start": 8.574,
-  "end": 8.899
+  "start": 13.687,
+  "end": 14.1
  },
  {
   "w": "community.",
-  "start": 8.899,
-  "end": 9.874
+  "start": 14.1,
+  "end": 14.88
  }
 ]

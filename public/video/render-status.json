@@ -1,0 +1,94 @@
+{
+ "version": "v9",
+ "title": "Your own voice-over + DeepInfra motivational music",
+ "started": "2026-12-06T10:09:18.585Z",
+ "updated": "2026-12-06T10:20:23.599Z",
+ "renderPercent": 60,
+ "steps": [
+  {
+   "key": "source",
+   "label": "Find the recording (SD card /Volumes/H2N_SD, newest ZOOM file)",
+   "state": "done",
+   "note": "ZOOM0034.WAV · 10:52 · 44.1 kHz stereo",
+   "at": "2026-12-06T10:09:18.630Z"
+  },
+  {
+   "key": "transcribe",
+   "label": "Transcribe with Whisper medium.en (word timings)",
+   "state": "done",
+   "note": "Whisper medium.en, word timestamps",
+   "at": "2026-12-06T10:11:32.664Z"
+  },
+  {
+   "key": "takes",
+   "label": "Pick the last good take of every repeated line",
+   "state": "done",
+   "note": "Last good take kept: S1 (2nd 'Stop'), S4 ikigai (4 tries), S9 'kick things off' (2), S11 sign-off (2)",
+   "at": "2026-12-06T10:12:42.110Z"
+  },
+  {
+   "key": "cut",
+   "label": "Cut, clean and normalise the voice per scene",
+   "state": "done",
+   "note": "11 scenes · 7:44 of voice · 90–98% of words timed by Whisper",
+   "at": "2026-12-06T10:12:58.028Z"
+  },
+  {
+   "key": "script",
+   "label": "Update script, captions and beat anchors to the spoken words",
+   "state": "done",
+   "note": "Manifest + script-ours.json = spoken words; 25 beat anchors updated; 46 avatar clips re-timed",
+   "at": "2026-12-06T10:14:53.018Z"
+  },
+  {
+   "key": "music",
+   "label": "Generate music + SFX with DeepInfra (ACE-Step)",
+   "state": "done",
+   "note": "ACE-Step music.mp3 475 s ($0.48) · spend this run ≈ $0.84 of £3/month",
+   "at": "2026-12-06T10:14:52.977Z"
+  },
+  {
+   "key": "mix",
+   "label": "Mix: duck music under the voice, place SFX",
+   "state": "done",
+   "note": "VO -16.3 LUFS per scene · music bed ducked ≈ -26 LUFS · whoosh at scene changes, impact at open + CTA, riser into CTA",
+   "at": "2026-12-06T10:15:53.402Z"
+  },
+  {
+   "key": "compose",
+   "label": "Build the HyperFrames composition",
+   "state": "done",
+   "note": "470.5 s · 11 scenes · 77 beats · 46 avatar clips",
+   "at": "2026-12-06T10:15:53.441Z"
+  },
+  {
+   "key": "check",
+   "label": "HyperFrames check + snapshots",
+   "state": "done",
+   "note": "0 errors (lint/runtime/layout/motion/contrast/craft/audio) · snapshots reviewed",
+   "at": "2026-12-06T10:17:01.840Z"
+  },
+  {
+   "key": "render",
+   "label": "Render MP4",
+   "state": "running",
+   "note": "",
+   "at": "2026-12-06T10:20:23.598Z"
+  },
+  {
+   "key": "encode",
+   "label": "Re-encode under 100 MB, verify loudness and frames",
+   "state": "todo",
+   "note": "",
+   "at": null
+  },
+  {
+   "key": "publish",
+   "label": "Update pages, spec and skill; commit, push, deploy",
+   "state": "todo",
+   "note": "",
+   "at": null
+  }
+ ],
+ "renderNote": "capture 8940/14117"
+}

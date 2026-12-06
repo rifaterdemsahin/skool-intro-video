@@ -1,297 +1,302 @@
 [
  {
   "w": "These",
-  "start": 0.002,
-  "end": 0.189
+  "start": 0.12,
+  "end": 0.84
  },
  {
   "w": "are",
-  "start": 0.189,
-  "end": 0.264
+  "start": 0.84,
+  "end": 1.06
  },
  {
   "w": "the",
-  "start": 0.264,
-  "end": 0.352
+  "start": 1.06,
+  "end": 1.28
  },
  {
   "w": "building",
-  "start": 0.352,
-  "end": 0.727
+  "start": 1.28,
+  "end": 1.6
  },
  {
   "w": "blocks",
-  "start": 0.727,
-  "end": 1.077
+  "start": 1.6,
+  "end": 1.98
  },
  {
   "w": "for",
-  "start": 1.077,
-  "end": 1.214
+  "start": 1.98,
+  "end": 2.34
  },
  {
   "w": "solving",
-  "start": 1.214,
-  "end": 1.627
+  "start": 2.34,
+  "end": 2.78
  },
  {
   "w": "problems",
-  "start": 1.627,
-  "end": 2.127
+  "start": 2.78,
+  "end": 3.42
  },
  {
   "w": "in",
-  "start": 2.127,
-  "end": 2.239
+  "start": 3.42,
+  "end": 4.2
  },
  {
   "w": "a",
-  "start": 2.239,
-  "end": 2.339
+  "start": 4.2,
+  "end": 4.48
  },
  {
   "w": "job",
-  "start": 2.339,
-  "end": 2.652
+  "start": 4.48,
+  "end": 4.74
  },
  {
   "w": "or",
-  "start": 2.652,
-  "end": 2.764
+  "start": 4.74,
+  "end": 5.14
  },
  {
   "w": "a",
-  "start": 2.764,
-  "end": 2.827
+  "start": 5.14,
+  "end": 5.38
  },
  {
   "w": "business.",
-  "start": 2.827,
-  "end": 3.627
+  "start": 5.38,
+  "end": 5.74
  },
  {
   "w": "The",
-  "start": 3.727,
-  "end": 3.827
+  "start": 5.74,
+  "end": 8.48
  },
  {
   "w": "more",
-  "start": 3.827,
-  "end": 4.052
+  "start": 8.48,
+  "end": 8.76
  },
  {
   "w": "pilots",
-  "start": 4.052,
-  "end": 4.477
+  "start": 8.76,
+  "end": 9.44
  },
  {
   "w": "there",
-  "start": 4.477,
-  "end": 4.702
+  "start": 9.44,
+  "end": 10.48
  },
  {
   "w": "are,",
-  "start": 4.702,
-  "end": 4.952
+  "start": 10.48,
+  "end": 10.82
  },
  {
   "w": "the",
-  "start": 5.027,
-  "end": 5.127
+  "start": 10.82,
+  "end": 11.02
  },
  {
   "w": "less",
-  "start": 5.127,
-  "end": 5.352
+  "start": 11.02,
+  "end": 11.34
  },
  {
   "w": "authoritarian",
-  "start": 5.352,
-  "end": 6.139
+  "start": 11.34,
+  "end": 12.2
  },
  {
   "w": "the",
-  "start": 6.139,
-  "end": 6.227
+  "start": 12.2,
+  "end": 12.56
  },
  {
   "w": "system",
-  "start": 6.227,
-  "end": 6.552
+  "start": 12.56,
+  "end": 12.86
  },
  {
   "w": "becomes.",
-  "start": 6.552,
-  "end": 7.427
+  "start": 12.86,
+  "end": 13.48
  },
  {
   "w": "We",
-  "start": 7.527,
-  "end": 7.677
+  "start": 13.48,
+  "end": 14.14
  },
  {
   "w": "teach",
-  "start": 7.677,
-  "end": 7.952
+  "start": 14.14,
+  "end": 15.74
  },
  {
-  "w": "the",
-  "start": 7.952,
-  "end": 8.052
- },
- {
-  "w": "basics,",
-  "start": 8.052,
-  "end": 8.577
+  "w": "basics",
+  "start": 15.74,
+  "end": 16.34
  },
  {
   "w": "in",
-  "start": 8.627,
-  "end": 8.752
+  "start": 16.34,
+  "end": 17.08
  },
  {
   "w": "no-code",
-  "start": 8.752,
-  "end": 9.289
+  "start": 17.08,
+  "end": 17.66
  },
  {
   "w": "and",
-  "start": 9.289,
-  "end": 9.402
+  "start": 17.66,
+  "end": 18.36
  },
  {
   "w": "coded",
-  "start": 9.402,
-  "end": 9.752
+  "start": 18.36,
+  "end": 18.78
  },
  {
   "w": "versions,",
-  "start": 9.752,
-  "end": 10.427
+  "start": 18.78,
+  "end": 19.36
  },
  {
   "w": "so",
-  "start": 10.527,
-  "end": 10.677
+  "start": 19.36,
+  "end": 20.02
  },
  {
-  "w": "you're",
-  "start": 10.677,
-  "end": 10.852
+  "w": "you",
+  "start": 20.02,
+  "end": 20.22
+ },
+ {
+  "w": "are",
+  "start": 20.22,
+  "end": 20.48
  },
  {
   "w": "ready",
-  "start": 10.852,
-  "end": 11.127
+  "start": 20.48,
+  "end": 20.74
  },
  {
   "w": "to",
-  "start": 11.127,
-  "end": 11.252
+  "start": 20.74,
+  "end": 21.12
  },
  {
   "w": "build",
-  "start": 11.252,
-  "end": 11.539
+  "start": 21.12,
+  "end": 21.4
+ },
+ {
+  "w": "a",
+  "start": 21.4,
+  "end": 21.7
  },
  {
   "w": "business",
-  "start": 11.539,
-  "end": 12.002
+  "start": 21.7,
+  "end": 22.02
  },
  {
   "w": "or",
-  "start": 12.002,
-  "end": 12.152
+  "start": 22.02,
+  "end": 22.48
  },
  {
   "w": "enterprise",
-  "start": 12.152,
-  "end": 12.627
+  "start": 22.48,
+  "end": 23.16
  },
  {
-  "w": "solutions,",
-  "start": 12.627,
-  "end": 13.352
+  "w": "solution,",
+  "start": 23.16,
+  "end": 23.7
  },
  {
   "w": "and",
-  "start": 13.427,
-  "end": 13.564
+  "start": 23.7,
+  "end": 24.52
  },
  {
   "w": "fix",
-  "start": 13.564,
-  "end": 13.839
+  "start": 24.52,
+  "end": 24.86
  },
  {
   "w": "them",
-  "start": 13.839,
-  "end": 14.014
+  "start": 24.86,
+  "end": 25.22
  },
  {
   "w": "when",
-  "start": 14.014,
-  "end": 14.177
+  "start": 25.22,
+  "end": 25.64
  },
  {
   "w": "problems",
-  "start": 14.177,
-  "end": 14.652
+  "start": 25.64,
+  "end": 26.24
  },
  {
   "w": "come",
-  "start": 14.652,
-  "end": 14.864
+  "start": 26.24,
+  "end": 26.64
  },
  {
   "w": "up.",
-  "start": 14.864,
-  "end": 15.402
+  "start": 26.64,
+  "end": 27.16
  },
  {
   "w": "You",
-  "start": 15.513,
-  "end": 15.626
+  "start": 27.5,
+  "end": 27.74
  },
  {
-  "w": "won't",
-  "start": 15.626,
-  "end": 15.813
+  "w": "don't",
+  "start": 27.74,
+  "end": 28.06
  },
  {
   "w": "have",
-  "start": 15.813,
-  "end": 16.013
+  "start": 28.06,
+  "end": 28.26
  },
  {
   "w": "to",
-  "start": 16.013,
-  "end": 16.113
+  "start": 28.26,
+  "end": 28.46
  },
  {
   "w": "depend",
-  "start": 16.113,
-  "end": 16.626
+  "start": 28.46,
+  "end": 28.8
  },
  {
   "w": "on",
-  "start": 16.626,
-  "end": 16.788
+  "start": 28.8,
+  "end": 29.1
  },
  {
   "w": "one",
-  "start": 16.788,
-  "end": 17.063
+  "start": 29.1,
+  "end": 29.54
  },
  {
   "w": "frontier",
-  "start": 17.063,
-  "end": 17.613
+  "start": 29.54,
+  "end": 30.1
  },
  {
   "w": "vendor.",
-  "start": 17.613,
-  "end": 18.488
+  "start": 30.1,
+  "end": 30.62
  }
 ]

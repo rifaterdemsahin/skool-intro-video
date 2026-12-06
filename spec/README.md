@@ -1,6 +1,6 @@
 # `spec/` — Reusable Video Production Spec & Skill Kit
 
-Copy this `spec/` folder into any new video repository to reuse the complete Delivery Pilot video workflow (script workshop, storyboard, previs, Kokoro TTS, local `mflux` / DeepInfra image generation, HyperFrames rendering, and Fly.io deployment).
+Copy this `spec/` folder into any new video repository to reuse the complete Delivery Pilot video workflow (script workshop, storyboard, previs, Kokoro TTS drafts, your own voice from a cut list, Google Flow avatar A-roll, DeepInfra music, HyperFrames rendering with live progress, and Fly.io deployment).
 
 ## Contents
 
@@ -15,20 +15,4 @@ Copy this `spec/` folder into any new video repository to reuse the complete Del
 
 ## How to Reuse for a New Video
 
-1. Copy `spec/` (plus `server.mjs`, `public/`, `tools/`) into your new video repo.
-2. Replace `spec/skills/skool-intro-video/example/script-ours.json` with your new video's scenes, timing, and `vo` lines.
-3. Update `PROMPTS` and `FEELING` in `spec/skills/skool-intro-video/src/previs.py` and run:
-   ```bash
-   python3 spec/skills/skool-intro-video/src/previs.py --manifest-only
-   ```
-4. Generate local Flux mood boards (`mflux-generate-flux2 --model flux2-klein-4b --quantize 4`) or DeepInfra frames (`DEEPINFRA_API_KEY=... python3 spec/skills/skool-intro-video/src/previs.py`).
-5. Start Kokoro (`bash tools/kokoro/start.sh`) and synthesize all scene voiceovers:
-   ```bash
-   node tools/kokoro/generate-previs.mjs
-   ```
-6. Build & render with HyperFrames:
-   ```bash
-   node tools/hyperframes/build-composition.mjs
-   cd public/video && npx hyperframes render --quality draft -o renders/skool-intro-v1.mp4
-   ```
-7. Review on `/previs`, `/player`, `/review`, and `/sanity`, then deploy with `fly deploy`.
+Follow the checklist in [`MASTER_SPEC.md` §7](MASTER_SPEC.md) (prerequisites + 9 steps) and the render runbook in §4.1. In short: script → manifest → Kokoro draft → beats → (avatar) → own voice from a cut list → DeepInfra music → check → render with `/progress` → review → spec/changelog/skill → commit, push, deploy.

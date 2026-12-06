@@ -1,322 +1,352 @@
 [
  {
   "w": "This",
-  "start": 0.013,
-  "end": 0.188
+  "start": 0.12,
+  "end": 0.3
  },
  {
   "w": "isn't",
-  "start": 0.188,
-  "end": 0.476
+  "start": 0.3,
+  "end": 3.12
  },
  {
   "w": "a",
-  "start": 0.476,
-  "end": 0.538
+  "start": 3.12,
+  "end": 3.26
  },
  {
   "w": "get-rich-fast",
-  "start": 0.538,
-  "end": 1.363
+  "start": 3.26,
+  "end": 4.26
  },
  {
   "w": "offer.",
-  "start": 1.363,
-  "end": 1.913
+  "start": 4.26,
+  "end": 4.86
  },
  {
   "w": "We",
-  "start": 2.013,
-  "end": 2.163
+  "start": 5.3,
+  "end": 5.5
  },
  {
   "w": "accept",
-  "start": 2.163,
-  "end": 2.501
+  "start": 5.5,
+  "end": 6.0
  },
  {
   "w": "the",
-  "start": 2.501,
-  "end": 2.588
+  "start": 6.0,
+  "end": 6.3
  },
  {
   "w": "reality",
-  "start": 2.588,
-  "end": 3.126
+  "start": 6.3,
+  "end": 6.78
  },
  {
   "w": "of",
-  "start": 3.126,
-  "end": 3.201
- },
- {
-  "w": "the",
-  "start": 3.201,
-  "end": 3.326
- },
- {
-  "w": "change,",
-  "start": 3.326,
-  "end": 3.888
- },
- {
-  "w": "and",
-  "start": 3.963,
-  "end": 4.076
- },
- {
-  "w": "we",
-  "start": 4.076,
-  "end": 4.176
- },
- {
-  "w": "understand",
-  "start": 4.176,
-  "end": 4.788
- },
- {
-  "w": "we",
-  "start": 4.788,
-  "end": 4.913
- },
- {
-  "w": "are",
-  "start": 4.913,
-  "end": 5.051
- },
- {
-  "w": "all",
-  "start": 5.051,
-  "end": 5.313
- },
- {
-  "w": "in",
-  "start": 5.313,
-  "end": 5.438
+  "start": 6.78,
+  "end": 7.12
  },
  {
   "w": "this",
-  "start": 5.438,
-  "end": 5.638
+  "start": 7.12,
+  "end": 7.4
  },
  {
-  "w": "together.",
-  "start": 5.638,
-  "end": 6.363
+  "w": "massive",
+  "start": 7.4,
+  "end": 7.9
  },
  {
-  "w": "It's",
-  "start": 6.463,
-  "end": 6.676
+  "w": "change,",
+  "start": 7.9,
+  "end": 8.36
  },
  {
-  "w": "an",
-  "start": 6.676,
-  "end": 6.763
- },
- {
-  "w": "evolving",
-  "start": 6.763,
-  "end": 7.263
- },
- {
-  "w": "community,",
-  "start": 7.263,
-  "end": 7.913
- },
- {
-  "w": "where",
-  "start": 7.988,
-  "end": 8.126
+  "w": "and",
+  "start": 8.36,
+  "end": 8.98
  },
  {
   "w": "we",
-  "start": 8.126,
-  "end": 8.238
+  "start": 8.98,
+  "end": 9.28
  },
  {
-  "w": "grow",
-  "start": 8.238,
-  "end": 8.501
+  "w": "understand",
+  "start": 9.28,
+  "end": 9.8
  },
  {
-  "w": "at",
-  "start": 8.501,
-  "end": 8.576
- },
- {
-  "w": "the",
-  "start": 8.576,
-  "end": 8.676
- },
- {
-  "w": "same",
-  "start": 8.676,
-  "end": 8.988
- },
- {
-  "w": "pace",
-  "start": 8.988,
-  "end": 9.388
- },
- {
-  "w": "and",
-  "start": 9.388,
-  "end": 9.513
- },
- {
-  "w": "build",
-  "start": 9.513,
-  "end": 9.751
- },
- {
-  "w": "the",
-  "start": 9.751,
-  "end": 9.838
- },
- {
-  "w": "content",
-  "start": 9.838,
-  "end": 10.288
- },
- {
-  "w": "together",
-  "start": 10.288,
-  "end": 10.663
- },
- {
-  "w": "from",
-  "start": 10.663,
-  "end": 10.838
- },
- {
-  "w": "your",
-  "start": 10.838,
-  "end": 11.051
- },
- {
-  "w": "feedback.",
-  "start": 11.051,
-  "end": 11.913
- },
- {
-  "w": "Students",
-  "start": 12.079,
-  "end": 12.442
+  "w": "we",
+  "start": 9.8,
+  "end": 10.14
  },
  {
   "w": "are",
-  "start": 12.442,
-  "end": 12.529
+  "start": 10.14,
+  "end": 10.28
  },
  {
-  "w": "always",
-  "start": 12.529,
-  "end": 12.867
- },
- {
-  "w": "free.",
-  "start": 12.867,
-  "end": 13.304
- },
- {
-  "w": "Sign",
-  "start": 13.392,
-  "end": 13.642
- },
- {
-  "w": "up",
-  "start": 13.642,
-  "end": 13.792
- },
- {
-  "w": "and",
-  "start": 13.792,
-  "end": 13.892
- },
- {
-  "w": "request",
-  "start": 13.892,
-  "end": 14.279
- },
- {
-  "w": "access.",
-  "start": 14.279,
-  "end": 14.879
- },
- {
-  "w": "See",
-  "start": 14.992,
-  "end": 15.204
- },
- {
-  "w": "you",
-  "start": 15.204,
-  "end": 15.342
+  "w": "all",
+  "start": 10.28,
+  "end": 10.7
  },
  {
   "w": "in",
-  "start": 15.342,
-  "end": 15.417
+  "start": 10.7,
+  "end": 11.0
+ },
+ {
+  "w": "this",
+  "start": 11.0,
+  "end": 11.24
+ },
+ {
+  "w": "together.",
+  "start": 11.24,
+  "end": 11.7
+ },
+ {
+  "w": "It's",
+  "start": 12.22,
+  "end": 12.7
+ },
+ {
+  "w": "an",
+  "start": 12.7,
+  "end": 12.94
+ },
+ {
+  "w": "evolving",
+  "start": 12.94,
+  "end": 13.38
+ },
+ {
+  "w": "community",
+  "start": 13.38,
+  "end": 14.06
+ },
+ {
+  "w": "where",
+  "start": 14.06,
+  "end": 14.68
+ },
+ {
+  "w": "we",
+  "start": 14.68,
+  "end": 14.92
+ },
+ {
+  "w": "grow",
+  "start": 14.92,
+  "end": 15.34
+ },
+ {
+  "w": "at",
+  "start": 15.34,
+  "end": 15.84
  },
  {
   "w": "the",
-  "start": 15.417,
-  "end": 15.504
+  "start": 15.84,
+  "end": 16.08
  },
  {
-  "w": "community.",
-  "start": 15.504,
-  "end": 16.104
+  "w": "same",
+  "start": 16.08,
+  "end": 16.26
  },
  {
-  "w": "I",
-  "start": 16.154,
-  "end": 16.279
+  "w": "pace",
+  "start": 16.26,
+  "end": 16.62
  },
  {
-  "w": "hope",
-  "start": 16.279,
-  "end": 16.479
+  "w": "and",
+  "start": 16.62,
+  "end": 16.96
  },
  {
-  "w": "to",
-  "start": 16.479,
-  "end": 16.604
+  "w": "build",
+  "start": 16.96,
+  "end": 17.3
  },
  {
-  "w": "learn",
-  "start": 16.604,
-  "end": 16.854
+  "w": "the",
+  "start": 17.3,
+  "end": 17.56
+ },
+ {
+  "w": "content",
+  "start": 17.56,
+  "end": 17.98
+ },
+ {
+  "w": "together",
+  "start": 17.98,
+  "end": 18.84
  },
  {
   "w": "from",
-  "start": 16.854,
-  "end": 17.029
+  "start": 18.84,
+  "end": 19.34
+ },
+ {
+  "w": "your",
+  "start": 19.34,
+  "end": 19.58
+ },
+ {
+  "w": "feedback.",
+  "start": 19.58,
+  "end": 20.0
+ },
+ {
+  "w": "The",
+  "start": 20.0,
+  "end": 21.12
+ },
+ {
+  "w": "students",
+  "start": 21.12,
+  "end": 21.62
+ },
+ {
+  "w": "are",
+  "start": 21.62,
+  "end": 21.94
+ },
+ {
+  "w": "always",
+  "start": 21.94,
+  "end": 22.32
+ },
+ {
+  "w": "welcome,",
+  "start": 22.32,
+  "end": 23.02
+ },
+ {
+  "w": "and",
+  "start": 23.02,
+  "end": 23.48
+ },
+ {
+  "w": "they",
+  "start": 23.48,
+  "end": 23.62
+ },
+ {
+  "w": "are",
+  "start": 23.62,
+  "end": 23.78
+ },
+ {
+  "w": "free.",
+  "start": 23.78,
+  "end": 24.06
+ },
+ {
+  "w": "Sign",
+  "start": 24.66,
+  "end": 24.8
+ },
+ {
+  "w": "up",
+  "start": 24.8,
+  "end": 25.06
+ },
+ {
+  "w": "and",
+  "start": 25.06,
+  "end": 25.36
+ },
+ {
+  "w": "request",
+  "start": 25.36,
+  "end": 25.76
+ },
+ {
+  "w": "access.",
+  "start": 25.76,
+  "end": 26.34
+ },
+ {
+  "w": "See",
+  "start": 26.82,
+  "end": 27.14
  },
  {
   "w": "you",
-  "start": 17.029,
-  "end": 17.217
+  "start": 27.14,
+  "end": 27.32
+ },
+ {
+  "w": "in",
+  "start": 27.32,
+  "end": 27.48
+ },
+ {
+  "w": "the",
+  "start": 27.48,
+  "end": 27.68
+ },
+ {
+  "w": "community.",
+  "start": 27.68,
+  "end": 28.1
+ },
+ {
+  "w": "I",
+  "start": 28.6,
+  "end": 28.74
+ },
+ {
+  "w": "hope",
+  "start": 28.74,
+  "end": 29.0
+ },
+ {
+  "w": "to",
+  "start": 29.0,
+  "end": 29.7
+ },
+ {
+  "w": "learn",
+  "start": 29.7,
+  "end": 29.94
+ },
+ {
+  "w": "from",
+  "start": 29.94,
+  "end": 30.26
+ },
+ {
+  "w": "you",
+  "start": 30.26,
+  "end": 30.48
  },
  {
   "w": "too.",
-  "start": 17.217,
-  "end": 17.504
+  "start": 30.48,
+  "end": 30.96
  },
  {
-  "w": "Bye",
-  "start": 17.554,
-  "end": 17.779
+  "w": "Bye-bye",
+  "start": 30.96,
+  "end": 32.32
  },
  {
   "w": "for",
-  "start": 17.779,
-  "end": 17.904
+  "start": 32.32,
+  "end": 32.76
  },
  {
-  "w": "now!",
-  "start": 17.904,
-  "end": 18.579
+  "w": "now.",
+  "start": 32.76,
+  "end": 33.36
  }
 ]

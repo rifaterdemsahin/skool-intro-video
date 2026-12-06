@@ -1,477 +1,497 @@
 [
  {
   "w": "Delivery",
-  "start": 0.008,
-  "end": 0.383
+  "start": 0.12,
+  "end": 0.92
  },
  {
   "w": "Pilot",
-  "start": 0.383,
-  "end": 0.783
+  "start": 0.92,
+  "end": 1.36
  },
  {
   "w": "is",
-  "start": 0.783,
-  "end": 0.933
+  "start": 1.36,
+  "end": 1.76
  },
  {
   "w": "not",
-  "start": 0.933,
-  "end": 1.133
+  "start": 1.76,
+  "end": 2.1
  },
  {
   "w": "just",
-  "start": 1.133,
-  "end": 1.358
+  "start": 2.1,
+  "end": 4.8
  },
  {
   "w": "for",
-  "start": 1.358,
-  "end": 1.483
+  "start": 4.8,
+  "end": 5.14
  },
  {
   "w": "business",
-  "start": 1.483,
-  "end": 1.858
+  "start": 5.14,
+  "end": 5.56
  },
  {
-  "w": "owners—it's",
-  "start": 1.858,
-  "end": 2.683
+  "w": "owners,",
+  "start": 5.56,
+  "end": 6.04
+ },
+ {
+  "w": "it",
+  "start": 6.44,
+  "end": 6.7
+ },
+ {
+  "w": "is",
+  "start": 6.7,
+  "end": 6.88
  },
  {
   "w": "for",
-  "start": 2.683,
-  "end": 2.808
+  "start": 6.88,
+  "end": 7.12
  },
  {
   "w": "anyone",
-  "start": 2.808,
-  "end": 3.258
+  "start": 7.12,
+  "end": 7.64
  },
  {
   "w": "building",
-  "start": 3.258,
-  "end": 3.62
+  "start": 7.64,
+  "end": 8.14
  },
  {
   "w": "with",
-  "start": 3.62,
-  "end": 3.795
+  "start": 8.14,
+  "end": 8.44
  },
  {
   "w": "AI.",
-  "start": 3.795,
-  "end": 4.658
+  "start": 8.44,
+  "end": 8.76
  },
  {
   "w": "The",
-  "start": 4.783,
-  "end": 4.883
+  "start": 9.48,
+  "end": 9.62
  },
  {
   "w": "bots",
-  "start": 4.883,
-  "end": 5.22
+  "start": 9.62,
+  "end": 9.74
  },
  {
   "w": "solving",
-  "start": 5.22,
-  "end": 5.633
+  "start": 9.74,
+  "end": 10.22
  },
  {
   "w": "problems",
-  "start": 5.633,
-  "end": 6.083
+  "start": 10.22,
+  "end": 10.88
  },
  {
   "w": "in",
-  "start": 6.083,
-  "end": 6.208
+  "start": 10.88,
+  "end": 11.48
  },
  {
   "w": "your",
-  "start": 6.208,
-  "end": 6.42
+  "start": 11.48,
+  "end": 11.72
  },
  {
   "w": "job",
-  "start": 6.42,
-  "end": 6.733
+  "start": 11.72,
+  "end": 12.14
  },
  {
   "w": "or",
-  "start": 6.733,
-  "end": 6.858
+  "start": 12.14,
+  "end": 12.48
  },
  {
   "w": "business",
-  "start": 6.858,
-  "end": 7.283
+  "start": 12.48,
+  "end": 13.06
  },
  {
   "w": "need",
-  "start": 7.283,
-  "end": 7.483
+  "start": 13.06,
+  "end": 13.66
  },
  {
   "w": "to",
-  "start": 7.483,
-  "end": 7.57
+  "start": 13.66,
+  "end": 13.9
  },
  {
   "w": "be",
-  "start": 7.57,
-  "end": 7.683
+  "start": 13.9,
+  "end": 14.12
  },
  {
   "w": "secured,",
-  "start": 7.683,
-  "end": 8.383
+  "start": 14.12,
+  "end": 14.64
  },
  {
   "w": "adapted",
-  "start": 8.483,
-  "end": 8.995
+  "start": 15.08,
+  "end": 15.58
  },
  {
   "w": "and",
-  "start": 8.995,
-  "end": 9.108
+  "start": 15.84,
+  "end": 16.04
  },
  {
   "w": "trained",
-  "start": 9.108,
-  "end": 9.495
+  "start": 16.04,
+  "end": 16.38
  },
  {
   "w": "over",
-  "start": 9.495,
-  "end": 9.733
+  "start": 16.38,
+  "end": 16.62
  },
  {
   "w": "time,",
-  "start": 9.733,
-  "end": 10.158
+  "start": 16.62,
+  "end": 17.06
  },
  {
   "w": "and",
-  "start": 10.233,
-  "end": 10.345
+  "start": 17.06,
+  "end": 17.92
  },
  {
   "w": "we",
-  "start": 10.345,
-  "end": 10.458
+  "start": 17.92,
+  "end": 18.16
  },
  {
   "w": "help",
-  "start": 10.458,
-  "end": 10.72
+  "start": 18.16,
+  "end": 18.38
  },
  {
   "w": "with",
-  "start": 10.72,
-  "end": 10.883
+  "start": 18.38,
+  "end": 18.56
  },
  {
   "w": "that.",
-  "start": 10.883,
-  "end": 11.533
+  "start": 18.56,
+  "end": 19.02
  },
  {
   "w": "We",
-  "start": 11.651,
-  "end": 11.788
+  "start": 19.58,
+  "end": 19.98
  },
  {
   "w": "share",
-  "start": 11.788,
-  "end": 12.038
+  "start": 19.98,
+  "end": 20.34
  },
  {
   "w": "our",
-  "start": 12.038,
-  "end": 12.176
+  "start": 20.34,
+  "end": 20.74
  },
  {
   "w": "wins",
-  "start": 12.176,
-  "end": 12.526
+  "start": 20.74,
+  "end": 21.06
  },
  {
   "w": "and",
-  "start": 12.526,
-  "end": 12.651
+  "start": 21.06,
+  "end": 21.82
  },
  {
   "w": "learn",
-  "start": 12.651,
-  "end": 12.951
+  "start": 21.82,
+  "end": 22.14
  },
  {
   "w": "from",
-  "start": 12.951,
-  "end": 13.088
+  "start": 22.14,
+  "end": 22.5
  },
  {
   "w": "each",
-  "start": 13.088,
-  "end": 13.263
+  "start": 22.5,
+  "end": 22.74
  },
  {
   "w": "other.",
-  "start": 13.263,
-  "end": 13.726
- },
- {
-  "w": "We'll",
-  "start": 13.826,
-  "end": 14.001
- },
- {
-  "w": "help",
-  "start": 14.001,
-  "end": 14.213
- },
- {
-  "w": "you",
-  "start": 14.213,
-  "end": 14.326
- },
- {
-  "w": "set",
-  "start": 14.326,
-  "end": 14.538
- },
- {
-  "w": "up",
-  "start": 14.538,
-  "end": 14.701
- },
- {
-  "w": "bots",
-  "start": 14.701,
-  "end": 14.976
- },
- {
-  "w": "to",
-  "start": 14.976,
-  "end": 15.101
- },
- {
-  "w": "manage,",
-  "start": 15.101,
-  "end": 15.551
- },
- {
-  "w": "market",
-  "start": 15.601,
-  "end": 16.076
- },
- {
-  "w": "and",
-  "start": 16.076,
-  "end": 16.238
- },
- {
-  "w": "sell",
-  "start": 16.238,
-  "end": 16.501
- },
- {
-  "w": "the",
-  "start": 16.501,
-  "end": 16.601
- },
- {
-  "w": "way",
-  "start": 16.601,
-  "end": 16.801
- },
- {
-  "w": "you",
-  "start": 16.801,
-  "end": 16.926
- },
- {
-  "w": "want,",
-  "start": 16.926,
-  "end": 17.226
- },
- {
-  "w": "in",
-  "start": 17.301,
-  "end": 17.388
- },
- {
-  "w": "a",
-  "start": 17.388,
-  "end": 17.463
- },
- {
-  "w": "changing",
-  "start": 17.463,
-  "end": 17.926
- },
- {
-  "w": "world.",
-  "start": 17.926,
-  "end": 18.526
+  "start": 22.74,
+  "end": 23.06
  },
  {
   "w": "We",
-  "start": 18.626,
-  "end": 18.763
+  "start": 23.84,
+  "end": 24.52
  },
  {
-  "w": "won't",
-  "start": 18.763,
-  "end": 18.951
+  "w": "will",
+  "start": 24.52,
+  "end": 24.74
  },
  {
-  "w": "hand",
-  "start": 18.951,
-  "end": 19.163
- },
- {
-  "w": "you",
-  "start": 19.163,
-  "end": 19.263
- },
- {
-  "w": "the",
-  "start": 19.263,
-  "end": 19.363
- },
- {
-  "w": "secrets.",
-  "start": 19.363,
-  "end": 20.101
- },
- {
-  "w": "We'll",
-  "start": 20.176,
-  "end": 20.363
- },
- {
-  "w": "show",
-  "start": 20.363,
-  "end": 20.601
+  "w": "help",
+  "start": 24.74,
+  "end": 25.0
  },
  {
   "w": "you",
-  "start": 20.601,
-  "end": 20.713
+  "start": 25.0,
+  "end": 25.32
  },
  {
-  "w": "how",
-  "start": 20.713,
-  "end": 20.838
+  "w": "set",
+  "start": 25.32,
+  "end": 25.58
+ },
+ {
+  "w": "up",
+  "start": 25.58,
+  "end": 25.9
+ },
+ {
+  "w": "bots",
+  "start": 25.9,
+  "end": 26.32
  },
  {
   "w": "to",
-  "start": 20.838,
-  "end": 20.926
+  "start": 26.32,
+  "end": 27.06
  },
  {
-  "w": "find",
-  "start": 20.926,
-  "end": 21.188
+  "w": "manage,",
+  "start": 27.06,
+  "end": 27.44
  },
  {
-  "w": "them",
-  "start": 21.188,
-  "end": 21.326
+  "w": "market,",
+  "start": 28.0,
+  "end": 28.4
  },
  {
-  "w": "yourself.",
-  "start": 21.326,
-  "end": 22.201
+  "w": "sell",
+  "start": 29.02,
+  "end": 29.24
  },
  {
-  "w": "There's",
-  "start": 22.325,
-  "end": 22.55
- },
- {
-  "w": "no",
-  "start": 22.55,
-  "end": 22.775
- },
- {
-  "w": "single",
-  "start": 22.775,
-  "end": 23.175
+  "w": "the",
+  "start": 29.24,
+  "end": 29.96
  },
  {
   "w": "way",
-  "start": 23.175,
-  "end": 23.45
+  "start": 29.96,
+  "end": 30.22
  },
  {
-  "w": "to",
-  "start": 23.45,
-  "end": 23.588
+  "w": "you",
+  "start": 30.22,
+  "end": 30.5
  },
  {
-  "w": "solve",
-  "start": 23.588,
-  "end": 23.888
+  "w": "want",
+  "start": 30.5,
+  "end": 30.88
  },
  {
-  "w": "a",
-  "start": 23.888,
-  "end": 23.95
+  "w": "in",
+  "start": 30.88,
+  "end": 31.76
  },
  {
-  "w": "problem",
-  "start": 23.95,
-  "end": 24.375
+  "w": "an",
+  "start": 31.76,
+  "end": 32.04
  },
  {
-  "w": "here.",
-  "start": 24.375,
-  "end": 24.85
+  "w": "ever-changing",
+  "start": 32.04,
+  "end": 32.8
  },
  {
-  "w": "You",
-  "start": 24.95,
-  "end": 25.088
+  "w": "world.",
+  "start": 32.8,
+  "end": 33.24
  },
  {
-  "w": "can",
-  "start": 25.088,
-  "end": 25.25
+  "w": "We",
+  "start": 34.72,
+  "end": 35.16
  },
  {
-  "w": "start",
-  "start": 25.25,
-  "end": 25.588
+  "w": "won't",
+  "start": 35.16,
+  "end": 35.48
  },
  {
-  "w": "with",
-  "start": 25.588,
-  "end": 25.688
+  "w": "hand",
+  "start": 35.48,
+  "end": 35.72
+ },
+ {
+  "w": "you",
+  "start": 35.72,
+  "end": 35.88
  },
  {
   "w": "the",
-  "start": 25.688,
-  "end": 25.775
+  "start": 35.88,
+  "end": 36.12
+ },
+ {
+  "w": "secrets,",
+  "start": 36.12,
+  "end": 36.6
+ },
+ {
+  "w": "we",
+  "start": 37.06,
+  "end": 37.56
+ },
+ {
+  "w": "will",
+  "start": 37.56,
+  "end": 37.76
+ },
+ {
+  "w": "show",
+  "start": 37.76,
+  "end": 38.04
+ },
+ {
+  "w": "you",
+  "start": 38.04,
+  "end": 38.32
+ },
+ {
+  "w": "how",
+  "start": 38.32,
+  "end": 38.62
+ },
+ {
+  "w": "to",
+  "start": 38.62,
+  "end": 38.78
+ },
+ {
+  "w": "find",
+  "start": 38.78,
+  "end": 39.06
+ },
+ {
+  "w": "them",
+  "start": 39.06,
+  "end": 39.6
+ },
+ {
+  "w": "yourself.",
+  "start": 39.6,
+  "end": 40.22
+ },
+ {
+  "w": "There",
+  "start": 42.4,
+  "end": 42.74
+ },
+ {
+  "w": "is",
+  "start": 42.74,
+  "end": 42.9
+ },
+ {
+  "w": "no",
+  "start": 42.9,
+  "end": 43.12
+ },
+ {
+  "w": "single",
+  "start": 43.12,
+  "end": 43.56
+ },
+ {
+  "w": "way",
+  "start": 43.56,
+  "end": 43.8
+ },
+ {
+  "w": "to",
+  "start": 43.8,
+  "end": 44.06
+ },
+ {
+  "w": "solve",
+  "start": 44.06,
+  "end": 44.32
+ },
+ {
+  "w": "a",
+  "start": 44.32,
+  "end": 44.58
+ },
+ {
+  "w": "problem",
+  "start": 44.58,
+  "end": 44.88
+ },
+ {
+  "w": "here.",
+  "start": 44.88,
+  "end": 45.38
+ },
+ {
+  "w": "You",
+  "start": 46.94,
+  "end": 47.28
+ },
+ {
+  "w": "can",
+  "start": 47.28,
+  "end": 47.6
+ },
+ {
+  "w": "start",
+  "start": 47.6,
+  "end": 47.96
+ },
+ {
+  "w": "with",
+  "start": 47.96,
+  "end": 48.22
+ },
+ {
+  "w": "the",
+  "start": 48.22,
+  "end": 48.42
  },
  {
   "w": "business",
-  "start": 25.775,
-  "end": 26.263
+  "start": 48.42,
+  "end": 48.8
  },
  {
   "w": "agent",
-  "start": 26.263,
-  "end": 26.625
+  "start": 48.8,
+  "end": 49.46
  },
  {
   "w": "courses.",
-  "start": 26.625,
-  "end": 27.575
+  "start": 49.46,
+  "end": 49.96
  }
 ]

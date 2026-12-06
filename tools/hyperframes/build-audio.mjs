@@ -4,7 +4,8 @@
 //  - assets/audio/music-bed.mp3  soft Am–F–C–G synth pad, ducked under the VO (sidechain), swells in gaps
 //  - assets/audio/whoosh.wav   short filtered-noise swipe for scene changes
 // Everything is generated locally with ffmpeg: no downloads, no licences.
-import { mkdir, readFile } from 'node:fs/promises';
+import { mkdir, readFile, copyFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,30 +32,34 @@ for (const s of scenes.scenes) {
   console.log(`vo/${id}.mp3  ${m.input_i} → ${TARGET.I} LUFS`);
 }
 
-// 2. Whoosh: pink noise through a band-pass, fast rise, softer tail.
-ff(['-f', 'lavfi', '-i', 'anoisesrc=color=pink:duration=0.6:amplitude=0.9:seed=7',
+// 2. Whoosh. v9: shared SFX kit in assets/audio/sfx (whoosh, riser, impact, pop), else synthesise one.
+if (existsSync(join(AUDIO, 'sfx', 'whoosh.wav'))) await copyFile(join(AUDIO, 'sfx', 'whoosh.wav'), join(AUDIO, 'whoosh.wav'));
+else ff(['-f', 'lavfi', '-i', 'anoisesrc=color=pink:duration=0.6:amplitude=0.9:seed=7',
   '-af', 'highpass=f=250,lowpass=f=4200,bandpass=f=1400:width_type=o:w=2.2,afade=t=in:st=0:d=0.28:curve=exp,afade=t=out:st=0.3:d=0.3:curve=log,volume=1.4',
   '-ar', '44100', join(AUDIO, 'whoosh.wav')]);
 console.log('whoosh.wav');
 
-// 3. Music bed: four 8 s chords (Am F C G), cross-faded, looped to length, warm low-pass + echo.
+// 3. Music bed. v9: DeepInfra ACE-Step track (tools/deepinfra/gen-audio.mjs) when present, else the local synth pad.
 const total = scenes.totalDuration;
-const chords = [
-  [110, 220, 261.63, 329.63],   // Am
-  [87.31, 174.61, 220, 261.63], // F
-  [130.81, 196, 261.63, 329.63],// C
-  [98, 196, 246.94, 293.66],    // G
-];
 const tmp = join(AUDIO, '.tmp');
 await mkdir(tmp, { recursive: true });
-chords.forEach((c, i) => {
-  const expr = c.map((f) => `0.18*sin(2*PI*${f}*t)+0.07*sin(2*PI*${(f * 1.003).toFixed(3)}*t)`).join('+');
-  ff(['-f', 'lavfi', '-i', `aevalsrc='(${expr})*(0.85+0.15*sin(2*PI*0.25*t))':s=44100:d=10`,
-    '-af', 'afade=t=in:st=0:d=2,afade=t=out:st=8:d=2', join(tmp, `c${i}.wav`)]);
-});
-// Cross-fade the four chords into one 34 s loop.
-ff(['-i', join(tmp, 'c0.wav'), '-i', join(tmp, 'c1.wav'), '-i', join(tmp, 'c2.wav'), '-i', join(tmp, 'c3.wav'),
-  '-filter_complex', '[0][1]acrossfade=d=2[a];[a][2]acrossfade=d=2[b];[b][3]acrossfade=d=2[c]', '-map', '[c]', join(tmp, 'loop.wav')]);
+const DI = join(AUDIO, 'deepinfra', 'music.mp3');
+const useDI = existsSync(DI);
+if (!useDI) {
+  const chords = [
+    [110, 220, 261.63, 329.63],   // Am
+    [87.31, 174.61, 220, 261.63], // F
+    [130.81, 196, 261.63, 329.63],// C
+    [98, 196, 246.94, 293.66],    // G
+  ];
+  chords.forEach((c, i) => {
+    const expr = c.map((f) => `0.18*sin(2*PI*${f}*t)+0.07*sin(2*PI*${(f * 1.003).toFixed(3)}*t)`).join('+');
+    ff(['-f', 'lavfi', '-i', `aevalsrc='(${expr})*(0.85+0.15*sin(2*PI*0.25*t))':s=44100:d=10`,
+      '-af', 'afade=t=in:st=0:d=2,afade=t=out:st=8:d=2', join(tmp, `c${i}.wav`)]);
+  });
+  ff(['-i', join(tmp, 'c0.wav'), '-i', join(tmp, 'c1.wav'), '-i', join(tmp, 'c2.wav'), '-i', join(tmp, 'c3.wav'),
+    '-filter_complex', '[0][1]acrossfade=d=2[a];[a][2]acrossfade=d=2[b];[b][3]acrossfade=d=2[c]', '-map', '[c]', join(tmp, 'loop.wav')]);
+}
 
 // VO bus at the composition's timings, used as the ducking key.
 const voInputs = scenes.scenes.flatMap((s) => ['-i', join(AUDIO, 'vo', `${s.id.toUpperCase()}.mp3`)]);
@@ -62,11 +67,15 @@ const delays = scenes.scenes.map((s, i) => `[${i}]adelay=${Math.round(s.start * 
 const mix = scenes.scenes.map((_, i) => `[v${i}]`).join('') + `amix=inputs=${scenes.scenes.length}:normalize=0,apad=whole_dur=${total}[vo]`;
 ff([...voInputs, '-filter_complex', `${delays};${mix}`, '-map', '[vo]', '-t', String(total), '-ar', '44100', join(tmp, 'vo-bus.wav')]);
 
-ff(['-stream_loop', '-1', '-i', join(tmp, 'loop.wav'), '-i', join(tmp, 'vo-bus.wav'),
+const bedChain = useDI
+  // Motivational ACE-Step bed: full and bright in the intro/outro and pauses, ducked ~12 dB under the voice.
+  ? `[0]atrim=0:${total},asetpts=N/SR/TB,highpass=f=40,volume=0.55,afade=t=in:st=0:d=1.2,afade=t=out:st=${(total - 4).toFixed(2)}:d=4[bed];`
+  : `[0]atrim=0:${total},lowpass=f=1800,aecho=0.8:0.7:120|260:0.25|0.18,volume=1.46,afade=t=in:st=0:d=2,afade=t=out:st=${(total - 3).toFixed(2)}:d=3[bed];`;
+ff([...(useDI ? ['-i', DI] : ['-stream_loop', '-1', '-i', join(tmp, 'loop.wav')]), '-i', join(tmp, 'vo-bus.wav'),
   '-filter_complex',
-  `[0]atrim=0:${total},lowpass=f=1800,aecho=0.8:0.7:120|260:0.25|0.18,volume=1.46,afade=t=in:st=0:d=2,afade=t=out:st=${(total - 3).toFixed(2)}:d=3[bed];` +
+  bedChain +
   `[1]asplit=2[key][keyout];[keyout]anullsink;` +
-  `[bed][key]sidechaincompress=threshold=0.015:ratio=10:attack=60:release=450:makeup=1[duck]`,
+  `[bed][key]sidechaincompress=threshold=0.012:ratio=${useDI ? 5 : 10}:attack=40:release=600:makeup=1[duck]`,
   '-map', '[duck]', '-t', String(total), '-ac', '2', '-b:a', '192k', join(AUDIO, 'music-bed.mp3')]);
 console.log(`music-bed.mp3 (${total}s)`);
 execFileSync('rm', ['-rf', tmp]);

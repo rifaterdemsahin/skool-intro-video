@@ -233,7 +233,7 @@
       const appVer = document.querySelector('meta[name="app-version"]')?.content || '3.27.0';
       const parts = appVer.split('.').map(Number);
       const nextVer = parts.length === 3 && !parts.some(Number.isNaN) ? `${parts[0]}.${parts[1] + 1}.0` : `${appVer}-next`;
-      document.getElementById('edlVerBadge').textContent = `v${appVer} (Render v8) → v${nextVer} (Render v9)`;
+      document.getElementById('edlVerBadge').textContent = `v${appVer} (Render v9) → v${nextVer} (Render v10)`;
 
       const edlBox = document.getElementById('edlPrompt');
       edlBox.value = buildEdlPromptText(mf.frames || [], startMap, appVer, nextVer);
@@ -365,7 +365,7 @@
       const appVer = document.querySelector('meta[name="app-version"]')?.content || '3.27.0';
       const parts = appVer.split('.').map(Number);
       const nextVer = parts.length === 3 && !parts.some(Number.isNaN) ? `${parts[0]}.${parts[1] + 1}.0` : `${appVer}-next`;
-      document.getElementById('edlVerBadge').textContent = `v${appVer} (Render v8) → v${nextVer} (Render v9)`;
+      document.getElementById('edlVerBadge').textContent = `v${appVer} (Render v9) → v${nextVer} (Render v10)`;
 
       const edlBox = document.getElementById('edlPrompt');
       edlBox.value = buildEdlPromptText(mf.frames || [], startMap, appVer, nextVer);

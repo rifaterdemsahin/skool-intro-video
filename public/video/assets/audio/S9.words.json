@@ -1,347 +1,362 @@
 [
  {
-  "w": "Onsite,",
-  "start": 0.02,
-  "end": 0.495
+  "w": "On",
+  "start": 0.12,
+  "end": 0.4
+ },
+ {
+  "w": "site,",
+  "start": 0.4,
+  "end": 0.74
  },
  {
   "w": "we",
-  "start": 0.533,
-  "end": 0.645
+  "start": 1.02,
+  "end": 1.12
  },
  {
   "w": "meet",
-  "start": 0.645,
-  "end": 0.87
+  "start": 1.12,
+  "end": 1.68
  },
  {
   "w": "weekly",
-  "start": 0.87,
-  "end": 1.208
+  "start": 1.68,
+  "end": 2.28
  },
  {
   "w": "on",
-  "start": 1.208,
-  "end": 1.32
+  "start": 2.28,
+  "end": 3.02
  },
  {
   "w": "Eventbrite,",
-  "start": 1.32,
-  "end": 2.095
+  "start": 3.02,
+  "end": 3.8
  },
  {
   "w": "mostly",
-  "start": 2.195,
-  "end": 2.558
+  "start": 4.26,
+  "end": 4.66
  },
  {
   "w": "on",
-  "start": 2.558,
-  "end": 2.745
+  "start": 4.66,
+  "end": 4.98
  },
  {
-  "w": "Wednesdays,",
-  "start": 2.745,
-  "end": 3.345
+  "w": "Wednesdays",
+  "start": 4.98,
+  "end": 5.56
+ },
+ {
+  "w": "and",
+  "start": 5.56,
+  "end": 5.78
+ },
+ {
+  "w": "Thursdays,",
+  "start": 5.78,
+  "end": 6.28
  },
  {
   "w": "in",
-  "start": 3.395,
-  "end": 3.558
+  "start": 6.28,
+  "end": 6.8
  },
  {
   "w": "Cambridge,",
-  "start": 3.558,
-  "end": 4.095
+  "start": 6.8,
+  "end": 7.34
  },
  {
   "w": "London,",
-  "start": 4.145,
-  "end": 4.62
+  "start": 7.34,
+  "end": 7.8
  },
  {
   "w": "Reading",
-  "start": 4.695,
-  "end": 5.033
+  "start": 7.8,
+  "end": 8.22
  },
  {
   "w": "and",
-  "start": 5.033,
-  "end": 5.145
+  "start": 8.22,
+  "end": 8.62
  },
  {
   "w": "Oxford,",
-  "start": 5.145,
-  "end": 5.695
+  "start": 8.62,
+  "end": 9.08
  },
  {
   "w": "with",
-  "start": 5.77,
-  "end": 5.945
+  "start": 9.08,
+  "end": 9.74
  },
  {
   "w": "more",
-  "start": 5.945,
-  "end": 6.158
+  "start": 9.74,
+  "end": 9.98
  },
  {
   "w": "cities",
-  "start": 6.158,
-  "end": 6.508
+  "start": 9.98,
+  "end": 10.42
  },
  {
   "w": "on",
-  "start": 6.508,
-  "end": 6.608
+  "start": 10.42,
+  "end": 10.76
  },
  {
-  "w": "the",
-  "start": 6.608,
-  "end": 6.695
+  "w": "its",
+  "start": 10.76,
+  "end": 11.0
  },
  {
   "w": "way",
-  "start": 6.695,
-  "end": 6.97
+  "start": 11.0,
+  "end": 11.24
  },
  {
   "w": "as",
-  "start": 6.97,
-  "end": 7.12
+  "start": 11.24,
+  "end": 11.6
  },
  {
   "w": "the",
-  "start": 7.12,
-  "end": 7.22
+  "start": 11.6,
+  "end": 11.86
  },
  {
   "w": "community",
-  "start": 7.22,
-  "end": 7.745
+  "start": 11.86,
+  "end": 12.2
  },
  {
   "w": "grows.",
-  "start": 7.745,
-  "end": 8.57
+  "start": 12.2,
+  "end": 12.84
  },
  {
   "w": "Come",
-  "start": 8.683,
-  "end": 8.92
+  "start": 13.94,
+  "end": 14.24
  },
  {
   "w": "along,",
-  "start": 8.92,
-  "end": 9.37
+  "start": 14.24,
+  "end": 14.74
  },
  {
   "w": "meet",
-  "start": 9.42,
-  "end": 9.67
- },
- {
-  "w": "people,",
-  "start": 9.67,
-  "end": 10.02
- },
- {
-  "w": "and",
-  "start": 10.058,
-  "end": 10.17
- },
- {
-  "w": "help",
-  "start": 10.17,
-  "end": 10.408
- },
- {
-  "w": "each",
-  "start": 10.408,
-  "end": 10.583
- },
- {
-  "w": "other",
-  "start": 10.583,
-  "end": 10.82
- },
- {
-  "w": "on",
-  "start": 10.82,
-  "end": 10.933
- },
- {
-  "w": "the",
-  "start": 10.933,
-  "end": 11.033
- },
- {
-  "w": "journey.",
-  "start": 11.033,
-  "end": 11.82
- },
- {
-  "w": "The",
-  "start": 11.904,
-  "end": 11.979
- },
- {
-  "w": "community",
-  "start": 11.979,
-  "end": 12.504
- },
- {
-  "w": "creates",
-  "start": 12.504,
-  "end": 12.929
- },
- {
-  "w": "the",
-  "start": 12.929,
-  "end": 13.029
- },
- {
-  "w": "content,",
-  "start": 13.029,
-  "end": 13.854
- },
- {
-  "w": "and",
-  "start": 13.954,
-  "end": 14.067
- },
- {
-  "w": "I",
-  "start": 14.067,
-  "end": 14.217
- },
- {
-  "w": "kick",
-  "start": 14.217,
-  "end": 14.479
- },
- {
-  "w": "things",
-  "start": 14.479,
-  "end": 14.804
- },
- {
-  "w": "off",
-  "start": 14.804,
-  "end": 14.992
+  "start": 14.92,
+  "end": 15.2
  },
  {
   "w": "with",
-  "start": 14.992,
-  "end": 15.117
+  "start": 15.2,
+  "end": 15.5
  },
  {
-  "w": "the",
-  "start": 15.117,
-  "end": 15.204
- },
- {
-  "w": "projects",
-  "start": 15.204,
-  "end": 15.642
- },
- {
-  "w": "I'm",
-  "start": 15.642,
-  "end": 15.829
- },
- {
-  "w": "working",
-  "start": 15.829,
-  "end": 16.167
- },
- {
-  "w": "on",
-  "start": 16.167,
-  "end": 16.354
- },
- {
-  "w": "right",
-  "start": 16.354,
-  "end": 16.654
- },
- {
-  "w": "now,",
-  "start": 16.654,
-  "end": 16.979
- },
- {
-  "w": "to",
-  "start": 17.054,
-  "end": 17.179
- },
- {
-  "w": "light",
-  "start": 17.179,
-  "end": 17.379
- },
- {
-  "w": "the",
-  "start": 17.379,
-  "end": 17.517
- },
- {
-  "w": "fire.",
-  "start": 17.517,
-  "end": 18.179
- },
- {
-  "w": "We",
-  "start": 18.279,
-  "end": 18.429
- },
- {
-  "w": "record",
-  "start": 18.429,
-  "end": 18.817
- },
- {
-  "w": "the",
-  "start": 18.817,
-  "end": 18.929
- },
- {
-  "w": "onsite",
-  "start": 18.929,
-  "end": 19.379
- },
- {
-  "w": "meetings",
-  "start": 19.379,
-  "end": 19.854
+  "w": "people",
+  "start": 15.5,
+  "end": 15.86
  },
  {
   "w": "and",
-  "start": 19.854,
-  "end": 19.992
+  "start": 15.86,
+  "end": 16.22
  },
  {
-  "w": "share",
-  "start": 19.992,
-  "end": 20.242
+  "w": "help",
+  "start": 16.22,
+  "end": 16.54
  },
  {
-  "w": "them",
-  "start": 20.242,
-  "end": 20.367
+  "w": "each",
+  "start": 16.54,
+  "end": 16.82
  },
  {
-  "w": "in",
-  "start": 20.367,
-  "end": 20.442
+  "w": "other",
+  "start": 16.82,
+  "end": 17.06
+ },
+ {
+  "w": "on",
+  "start": 17.06,
+  "end": 17.28
  },
  {
   "w": "the",
-  "start": 20.442,
-  "end": 20.529
+  "start": 17.28,
+  "end": 17.44
+ },
+ {
+  "w": "journey.",
+  "start": 17.44,
+  "end": 17.76
+ },
+ {
+  "w": "The",
+  "start": 18.3,
+  "end": 18.64
+ },
+ {
+  "w": "community",
+  "start": 18.64,
+  "end": 19.06
+ },
+ {
+  "w": "creates",
+  "start": 19.06,
+  "end": 19.56
+ },
+ {
+  "w": "the",
+  "start": 19.56,
+  "end": 19.8
+ },
+ {
+  "w": "content,",
+  "start": 19.8,
+  "end": 20.2
+ },
+ {
+  "w": "and",
+  "start": 20.2,
+  "end": 20.98
+ },
+ {
+  "w": "I",
+  "start": 21.28,
+  "end": 21.96
+ },
+ {
+  "w": "kick",
+  "start": 21.96,
+  "end": 22.26
+ },
+ {
+  "w": "things",
+  "start": 22.26,
+  "end": 22.62
+ },
+ {
+  "w": "off",
+  "start": 22.62,
+  "end": 22.86
+ },
+ {
+  "w": "with",
+  "start": 22.86,
+  "end": 23.2
+ },
+ {
+  "w": "the",
+  "start": 23.2,
+  "end": 23.46
+ },
+ {
+  "w": "projects",
+  "start": 23.46,
+  "end": 23.86
+ },
+ {
+  "w": "I'm",
+  "start": 23.86,
+  "end": 24.22
+ },
+ {
+  "w": "working",
+  "start": 24.22,
+  "end": 24.58
+ },
+ {
+  "w": "on",
+  "start": 24.58,
+  "end": 24.88
+ },
+ {
+  "w": "right",
+  "start": 24.88,
+  "end": 25.06
+ },
+ {
+  "w": "now",
+  "start": 25.06,
+  "end": 25.38
+ },
+ {
+  "w": "to",
+  "start": 25.38,
+  "end": 25.84
+ },
+ {
+  "w": "start",
+  "start": 25.84,
+  "end": 26.62
+ },
+ {
+  "w": "the",
+  "start": 26.62,
+  "end": 26.88
+ },
+ {
+  "w": "dance.",
+  "start": 26.88,
+  "end": 27.2
+ },
+ {
+  "w": "We",
+  "start": 27.74,
+  "end": 27.84
+ },
+ {
+  "w": "record",
+  "start": 27.84,
+  "end": 28.4
+ },
+ {
+  "w": "on-site",
+  "start": 28.4,
+  "end": 28.98
+ },
+ {
+  "w": "meetings",
+  "start": 28.98,
+  "end": 29.48
+ },
+ {
+  "w": "and",
+  "start": 29.48,
+  "end": 30.0
+ },
+ {
+  "w": "share",
+  "start": 30.0,
+  "end": 30.36
+ },
+ {
+  "w": "them",
+  "start": 30.36,
+  "end": 30.6
+ },
+ {
+  "w": "in",
+  "start": 30.6,
+  "end": 30.74
+ },
+ {
+  "w": "the",
+  "start": 30.74,
+  "end": 30.98
  },
  {
   "w": "community.",
-  "start": 20.529,
-  "end": 21.504
+  "start": 30.98,
+  "end": 31.4
  }
 ]
