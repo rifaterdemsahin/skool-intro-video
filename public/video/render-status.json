@@ -2,8 +2,8 @@
  "version": "v9",
  "title": "Your own voice-over + DeepInfra motivational music",
  "started": "2026-12-06T10:09:18.585Z",
- "updated": "2026-12-06T10:20:23.599Z",
- "renderPercent": 60,
+ "updated": "2026-12-06T10:22:02.493Z",
+ "renderPercent": 100,
  "steps": [
   {
    "key": "source",
@@ -71,16 +71,16 @@
   {
    "key": "render",
    "label": "Render MP4",
-   "state": "running",
+   "state": "done",
    "note": "",
-   "at": "2026-12-06T10:20:23.598Z"
+   "at": "2026-12-06T10:22:02.453Z"
   },
   {
    "key": "encode",
    "label": "Re-encode under 100 MB, verify loudness and frames",
-   "state": "todo",
+   "state": "running",
    "note": "",
-   "at": null
+   "at": "2026-12-06T10:22:02.493Z"
   },
   {
    "key": "publish",
@@ -90,5 +90,5 @@
    "at": null
   }
  ],
- "renderNote": "capture 8940/14117"
+ "renderNote": "skool-intro-v9-master.mp4"
 }
