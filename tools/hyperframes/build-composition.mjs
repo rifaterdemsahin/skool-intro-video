@@ -576,7 +576,6 @@ for (const s of scenes) {
 const sceneHtml = scenes.map((s, idx) => `      <section id="${s.sid}" class="scene clip" data-start="${s.start}" data-duration="${s.dur}" data-track-index="0" data-track-kind="graphics" style="z-index:${10 + idx}">
         <div class="scene-inner">
           <div class="chapter">${esc(s.name)}</div>
-          <div class="aroll" data-layout-allow-occlusion><div class="cam"><img src="assets/images/presenter-1.png" alt="Rifat Erdem Sahin (A-roll placeholder)"/></div></div>
           <div class="stage">
 ${s.beats.map((b, bi) => `            <div id="${s.sid}-b${bi + 1}" class="beat" data-in="${b.start.toFixed(3)}" data-until="${b.end.toFixed(3)}" data-layout-allow-overlap data-layout-allow-overflow>${b.html}</div>`).join('\n')}
           </div>
@@ -585,6 +584,18 @@ ${s.lines.map((l) => `            <div id="${s.sid}-l${l.li}" class="sub-line" d
           </div>
         </div>
       </section>`).join('\n');
+
+// v8: A-roll = 46 Flow avatar clips (character "erdem"), muted under the Kokoro VO, one global layer across scenes.
+const AROLL = JSON.parse(readFileSync(join(ROOT, 'public/video/assets/aroll/aroll.json'), 'utf8')).clips;
+const arollTags = AROLL.map((c, i) => {
+  const next = AROLL[i + 1] ? AROLL[i + 1].start : total;
+  const dur = Math.max(0.5, Math.min(c.videoDur - 0.05, next - c.start)).toFixed(2);
+  return `        <video id="av-${c.clip.toLowerCase()}" class="clip" data-start="${c.start.toFixed(2)}" data-duration="${dur}" data-track-index="4" muted playsinline src="assets/aroll/${c.file}"></video>`;
+}).join('\n');
+const arollHtml = `      <div id="aroll" class="aroll" data-layout-allow-occlusion>
+        <img class="aroll-still" src="assets/aroll/source/erdem-reference.jpg" alt="erdem, anime presenter"/>
+${arollTags}
+      </div>`;
 
 const voTags = scenes.map((s) => `      <audio id="aud-${s.sid}" class="clip" data-start="${s.start}" data-duration="${s.audioDur}" data-track-index="1" data-volume="1" src="assets/audio/vo/${s.id}.mp3"></audio>`).join('\n');
 const whooshTags = scenes.slice(1).map((s, i) => `      <audio id="whoosh-${i + 2}" class="clip" data-start="${Math.max(0, s.start - 0.2).toFixed(2)}" data-duration="0.6" data-track-index="3" data-volume="0.3" src="assets/audio/whoosh.wav"></audio>`).join('\n');
@@ -608,6 +619,7 @@ ${css}
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="${total}" data-width="1920" data-height="1080" data-fps="30">
 ${sceneHtml}
+${arollHtml}
       <div id="progress" class="clip" data-start="0" data-duration="${total}" data-track-index="5" data-track-kind="graphics"><div id="progress-fill"></div></div>
 ${voTags}
 ${musicTag}
@@ -629,4 +641,4 @@ await writeFile(join(ROOT, 'public/video/scenes.json'), JSON.stringify({
     subs: s.lines.map((l) => ({ start: l.start, end: l.end, text: l.text })),
   })),
 }, null, 2));
-console.log(`Built public/video/index.html v7 keynote (${scenes.length} scenes, ${scenes.reduce((n, s) => n + s.beats.length, 0)} beats, ${total}s)`);
+console.log(`Built public/video/index.html v8 keynote + avatar A-roll (${scenes.length} scenes, ${scenes.reduce((n, s) => n + s.beats.length, 0)} beats, ${total}s)`);

@@ -8,7 +8,6 @@
 
       document.querySelectorAll(".scene").forEach((scene) => {
         const sStart = parseFloat(scene.dataset.start), sDur = parseFloat(scene.dataset.duration);
-        tl.fromTo(scene.querySelector(".aroll .cam"), { scale: 1.02 }, { scale: 1.1, duration: sDur, ease: "none" }, sStart);
         tl.fromTo(scene.querySelector(".chapter"), { opacity: 0, x: -20 }, { opacity: 0.85, x: 0, duration: 0.5, ease: "power2.out" }, sStart);
 
         all(scene, ".beat").forEach((beat) => {

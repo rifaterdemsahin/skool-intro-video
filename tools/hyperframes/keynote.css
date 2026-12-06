@@ -9,8 +9,8 @@
       .stage { position: absolute; left: 704px; top: 150px; width: 1600px; height: 760px; transform: scale(0.7); transform-origin: 0 0; z-index: 5; }
       .beat { position: absolute; left: 0; top: 0; width: 1600px; height: 760px; opacity: 0; }
       .aroll { position: absolute; left: 96px; top: 110px; width: 560px; height: 860px; border-radius: 26px; overflow: hidden; border: 3px solid var(--brand); box-shadow: 0 30px 80px rgba(0,0,0,.6); background: #0d1426; z-index: 20; }
-      .aroll .cam { width: 100%; height: 100%; }
-      .aroll img { width: 100%; height: 100%; object-fit: cover; object-position: 51% 22%; display: block; }
+      .aroll { z-index: 60; }
+      .aroll img, .aroll video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
       .vis { position: absolute; left: 0; top: 20px; width: 1600px; height: 720px; overflow: visible; }
       .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; }
       .big { font-weight: 900; line-height: 1.02; letter-spacing: -0.02em; }

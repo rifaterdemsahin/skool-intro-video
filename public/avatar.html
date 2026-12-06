@@ -69,6 +69,37 @@
       </div>
     </div>
 
+    <h2 style="margin-top:22px">0 · Flow project &amp; generated clips</h2>
+    <div class="card">
+      <div class="chips">
+        <span class="chip">Project <a href="https://flow.google.com/project/c533f030-eb2a-40ca-9cac-877a1b246999" target="_blank" rel="noopener">flow.google.com/project/c533f030…</a></span>
+        <span class="chip">Character <b>erdem</b></span>
+        <span class="chip">Veo 3.1 · Ingredients to Video</span>
+        <span class="chip">720p · 9:16 (720×1280)</span>
+        <span class="chip"><b>21</b>credits / clip · 46 clips ≈ <b>966</b> of 1,000</span>
+      </div>
+      <p class="stat" style="margin:6px 0 0">Download "Dec 06 - 02_17 avatar": 46 clips, transcribed with Whisper and matched to their script line, renamed <code>&lt;clip&gt;-&lt;scene&gt;.mp4</code> in <code>public/video/assets/aroll/</code> (manifest <code>aroll.json</code>). They play muted in the A-roll window from <b>Render v8</b>, under the Kokoro voice-over. Match = share of script words Whisper heard in the clip.</p>
+      <div class="bar"><label>Show <select id="fClip"><option value="all">All clips</option><option value="low">Match &lt; 95%</option></select></label><span class="stat" id="clipStats"></span></div>
+      <div id="clips" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px"></div>
+    </div>
+    <script>
+      (async () => {
+        const m = await fetch('/video/assets/aroll/aroll.json?v={{APP_VERSION}}').then((r) => r.json());
+        const e = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const draw = () => {
+          const f = document.getElementById('fClip').value;
+          const list = m.clips.filter((c) => f === 'all' || c.match < 0.95);
+          document.getElementById('clipStats').textContent = `${m.clips.length} clips · ${m.clips.filter((c) => c.match >= 0.95).length} at 95%+ match · ${m.clips.reduce((a, c) => a + c.videoDur, 0).toFixed(0)} s of video`;
+          document.getElementById('clips').innerHTML = list.map((c) => `<div style="border:1px solid var(--line);border-radius:12px;padding:8px;background:#0b1020">
+            <video src="/video/assets/aroll/${c.file}" preload="none" poster="/video/assets/aroll/source/flow-still.jpg" controls style="width:100%;aspect-ratio:9/16;max-height:300px;object-fit:cover;border-radius:8px;background:#000"></video>
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin-top:4px"><b>${c.clip}</b><span class="stat">${c.videoDur}s · slot ${c.slot}s · match ${Math.round(c.match * 100)}%</span></div>
+            <div class="stat" style="font-size:12px">${e(c.scene)} · <a href="/video/assets/aroll/${c.file}" download>${c.file}</a></div>
+            <div style="font-size:13px;margin-top:4px">“${e(c.heard)}”</div></div>`).join('');
+        };
+        document.getElementById('fClip').onchange = draw; draw();
+      })();
+    </script>
+
     <h2 style="margin-top:22px">1 · Character lock (already in every clip prompt)</h2>
     <div class="bar"><label>Flow character name <input id="charName" style="width:140px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 8px"></label><span class="stat">Must match the name of your saved character in Flow exactly. Change it here and every prompt updates.</span></div>
     <div class="box"><pre id="charPrompt"></pre><button class="copy" data-copy="#charPrompt">Copy</button></div>
