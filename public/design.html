@@ -29,6 +29,16 @@
   <main>
     <h1>🎨 Video Design System</h1>
     <p class="lead">How the Delivery Pilot Skool intro video is designed visually: dark-cockpit palette, 1920×1080 spatial zones, typography, motion timing, and anti-hype storytelling.</p>
+    <div class="card" style="border-left:4px solid var(--brand,#f59e0b);margin-bottom:18px">
+      <h3 style="margin-top:0">🎤 Render v6 · Keynote style</h3>
+      <ul style="line-height:1.8;padding-left:18px;font-size:14px">
+        <li><b>One idea per screen:</b> each scene is split into <i>beats</i> (79 in total). A beat starts on the spoken phrase it illustrates and clears before the next one, so there is never more than one thing to read.</li>
+        <li><b>Big type, simple shapes:</b> 96–200px words and flat vector icons (planes, boxes, gems, crown, F1 car, Ikigai circles) on a clean dark stage. No background photos, no stacked cards.</li>
+        <li><b>Motion on the word:</b> every element animates when its keyword is spoken, using real Kokoro word timestamps (<code>assets/audio/&lt;ID&gt;.words.json</code>).</li>
+        <li><b>Quiet chrome:</b> a small chapter label, a thin progress bar, a 132px presenter avatar and 42px captions with the active word in amber.</li>
+        <li><b>Source:</b> <code>tools/hyperframes/build-composition.mjs</code> (beats) + <code>keynote-runtime.js</code> (animation classes such as <code>a-pop</code>, <code>a-draw</code>, <code>a-motion</code>, <code>a-strike</code>) + <code>keynote.css</code>.</li>
+      </ul>
+    </div>
 
     <h2>1. Color Palette (Dark Cockpit)</h2>
     <div class="swatch-grid">
@@ -37,23 +47,22 @@
       <div class="swatch"><div class="swatch-top" style="background:#f59e0b"></div><div class="swatch-body"><b>#f59e0b</b><div class="stat">Amber Brand · Presenter</div></div></div>
       <div class="swatch"><div class="swatch-top" style="background:#38bdf8"></div><div class="swatch-body"><b>#38bdf8</b><div class="stat">Cyan Accent · Overlays</div></div></div>
       <div class="swatch"><div class="swatch-top" style="background:#34d399"></div><div class="swatch-body"><b>#34d399</b><div class="stat">Emerald · Ready / Done</div></div></div>
-      <div class="swatch"><div class="swatch-top" style="background:#ff3b3b"></div><div class="swatch-body"><b>#ff3b3b</b><div class="stat">Red · Active Word &amp; Gaps</div></div></div>
+      <div class="swatch"><div class="swatch-top" style="background:#f87171"></div><div class="swatch-body"><b>#f87171</b><div class="stat">Red · Strikes &amp; Risks</div></div></div>
     </div>
 
     <h2>2. 1920×1080 Spatial Architecture (Safe Zones)</h2>
-    <p class="stat" style="margin-bottom:10px">Every element sits inside the 90% action-safe margin (`96px` horizontal, `52px` vertical) with zero overlap between the presenter/lower-third column and the overlay column.</p>
+    <p class="stat" style="margin-bottom:10px">v6 layout: everything sits inside the 90% action-safe margin. The stage is one centred 1600×760 area; the presenter is a small avatar, not a column.</p>
     <div class="zone-map">
-      <div class="zbox z-stage"><b>1 · Stage Bar (top: 52px, h: 72px)</b><span class="stat">Scene ID tag (`S1`–`S11`) · Stage name · Path pill (`Core`, `Path A`, `Path B`)</span></div>
-      <div class="zbox z-head"><b>2 · Headline Zone (top: 144px, h: 104px)</b><span class="stat">44px bold white summary of the scene's core takeaway</span></div>
-      <div class="zbox z-pres">
-        <b>3 · A-Roll Presenter + Lower-Third</b>
-        <span class="stat">left: 96px, width: 350px · Amber-framed face-cam + non-overlapping lower-third below (`top: 752px`) for Name/LinkedIn, <i>Delivery Pilot</i>, <i>Ikigai</i>, and <i>FDE</i></span>
-      </div>
+      <div class="zbox z-stage"><b>1 · Chapter label + progress (top: 0–80px)</b><span class="stat">6px amber progress bar · 28px uppercase chapter name at left: 96px</span></div>
       <div class="zbox z-over">
-        <b>4 · Voice-Timed Overlay Zone (B-Roll &amp; Motion Graphics)</b>
-        <span class="stat">left: 486px..1824px · Animated bullets, SVG J-curve, Ikigai Venn, `Build → Fix → Adapt`, `UNKNOWN &gt; KNOWN`, and real web captures (GitHub, Skool, Roadmap, Gateway)</span>
+        <b>2 · Beat stage (left: 160px, top: 110px, 1600×760)</b>
+        <span class="stat">One beat at a time: big word or simple animated graphic (F1 car with sponsor stickers, laps counter, J-curve with a flying plane, packages opening into gems, Ikigai circles, struck-out promises, QR end card)</span>
       </div>
-      <div class="zbox z-sub"><b>5 · Word-Synced Karaoke Subtitles (bottom: 52px, h: 104px)</b><span class="stat">Crisp white 34px text with drop shadows · active spoken word pops in <span style="color:#ff3b3b;font-weight:800">red</span></span></div>
+      <div class="zbox z-pres">
+        <b>3 · Presenter avatar</b>
+        <span class="stat">left: 72px, bottom: 58px · 132px circle with an amber ring and a slow push-in</span>
+      </div>
+      <div class="zbox z-sub"><b>4 · Word-synced captions (bottom: 70px)</b><span class="stat">42px white, no box, up to 7 words a line · the spoken word turns <span style="color:#f59e0b;font-weight:800">amber</span> on its real timestamp</span></div>
     </div>
 
     <h2>3. Motion, Typography &amp; Storytelling Rules</h2>
@@ -62,8 +71,8 @@
         <h3 style="margin-top:0">⚡ GSAP Timeline &amp; Pacing</h3>
         <ul style="line-height:1.8;padding-left:18px;font-size:14px">
           <li><b>Deterministic rendering:</b> Every visual is driven by <code>window.__timelines["main"]</code> in HyperFrames (no random timers).</li>
-          <li><b>Continuous motion:</b> Background plates use a gentle <code>1.0 → 1.08</code> Ken Burns zoom over each scene's duration.</li>
-          <li><b>Voice-synced beats:</b> Cards enter at exact <code>data-at</code> offsets matching Kokoro/voiceover timestamps.</li>
+          <li><b>Continuous motion:</b> each beat drifts from <code>0.985 → 1.02</code> scale while it is on screen, so nothing is ever frozen.</li>
+          <li><b>Voice-synced beats:</b> elements enter on <code>data-at="@w:word"</code>, resolved to the real Kokoro word time when the composition is built.</li>
           <li><b>Zero text clipping:</b> Verified via <code>hyperframes check --json</code> (0 layout, contrast, or overlap errors).</li>
         </ul>
       </div>
@@ -92,10 +101,10 @@
       <div class="card" style="border-left:4px solid var(--bad);background:rgba(248,113,113,0.06)">
         <h3 style="margin-top:0;color:var(--bad)">🔴 Current Design &amp; Animation Gaps in This Video</h3>
         <ul style="line-height:1.8;padding-left:18px;font-size:14px">
-          <li><b style="color:var(--bad)">GAP 1 · Static SVGs:</b> Our <code>S3</code> J-curve and <code>S4</code> Ikigai Venn fade in instead of drawing with <code>pathLength="1"</code> stroke animation.</li>
+          <li><b style="color:var(--good,#34d399)">✅ GAP 1 closed in v6:</b> J-curve, routes, arrows and strikes draw on with <code>pathLength="1"</code>; planes fly along paths with MotionPath.</li>
           <li><b style="color:var(--bad)">GAP 2 · No Chart-Paper Contrast:</b> All 11 scenes use dark navy <code>#0b1020</code>; adding light <code>#F3F0E8</code> grid-paper scenes (e.g. <code>S4</code>, <code>S8</code>) would sharpen visual pacing.</li>
           <li><b style="color:var(--bad)">GAP 3 · System Fonts Only:</b> Needs <code>Archivo Black</code> + <code>Outfit</code> + <code>JetBrains Mono</code> for giant hero stats (<code>600+</code>, <code>30,000+</code>, <code>40+</code>, <code>1%</code>).</li>
-          <li><b style="color:var(--bad)">GAP 4 · Card-Heavy Overlays:</b> Replace stacked cards in <code>S2</code>/<code>S3</code> with big typographic callouts + animated <code>&lt;symbol&gt;</code> icons.</li>
+          <li><b style="color:var(--good,#34d399)">✅ GAP 4 closed in v6:</b> stacked cards replaced by one big callout or animated icon per beat.</li>
         </ul>
       </div>
     </div>

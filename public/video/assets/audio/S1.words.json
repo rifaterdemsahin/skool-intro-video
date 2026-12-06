@@ -1,0 +1,132 @@
+[
+ {
+  "w": "Stop",
+  "start": 0.05,
+  "end": 0.3
+ },
+ {
+  "w": "scrolling.",
+  "start": 0.3,
+  "end": 0.9
+ },
+ {
+  "w": "If",
+  "start": 0.975,
+  "end": 1.113
+ },
+ {
+  "w": "you",
+  "start": 1.113,
+  "end": 1.213
+ },
+ {
+  "w": "want",
+  "start": 1.213,
+  "end": 1.363
+ },
+ {
+  "w": "to",
+  "start": 1.363,
+  "end": 1.45
+ },
+ {
+  "w": "build",
+  "start": 1.45,
+  "end": 1.738
+ },
+ {
+  "w": "real",
+  "start": 1.738,
+  "end": 2.038
+ },
+ {
+  "w": "AI",
+  "start": 2.038,
+  "end": 2.45
+ },
+ {
+  "w": "skills,",
+  "start": 2.45,
+  "end": 3.05
+ },
+ {
+  "w": "land",
+  "start": 3.15,
+  "end": 3.45
+ },
+ {
+  "w": "enterprise",
+  "start": 3.45,
+  "end": 3.95
+ },
+ {
+  "w": "work,",
+  "start": 3.95,
+  "end": 4.3
+ },
+ {
+  "w": "or",
+  "start": 4.375,
+  "end": 4.538
+ },
+ {
+  "w": "automate",
+  "start": 4.538,
+  "end": 4.975
+ },
+ {
+  "w": "your",
+  "start": 4.975,
+  "end": 5.15
+ },
+ {
+  "w": "business",
+  "start": 5.15,
+  "end": 5.575
+ },
+ {
+  "w": "without",
+  "start": 5.575,
+  "end": 5.888
+ },
+ {
+  "w": "the",
+  "start": 5.888,
+  "end": 5.975
+ },
+ {
+  "w": "hype—welcome",
+  "start": 5.975,
+  "end": 7.1
+ },
+ {
+  "w": "to",
+  "start": 7.1,
+  "end": 7.188
+ },
+ {
+  "w": "the",
+  "start": 7.188,
+  "end": 7.275
+ },
+ {
+  "w": "Delivery",
+  "start": 7.275,
+  "end": 7.7
+ },
+ {
+  "w": "Pilot",
+  "start": 7.7,
+  "end": 8.075
+ },
+ {
+  "w": "Skool",
+  "start": 8.075,
+  "end": 8.4
+ },
+ {
+  "w": "community.",
+  "start": 8.4,
+  "end": 9.325
+ }
+]

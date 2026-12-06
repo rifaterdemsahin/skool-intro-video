@@ -269,7 +269,10 @@
           "tc": "throughout",
           "title": "Caption highlight drifts from the voice",
           "detail": "Word times are spread evenly across each scene, not taken from the speech, so the amber word runs ahead of or behind the voice, most visibly in the long S2 and S3 scenes.",
-          "fix": "Get real word timestamps from Kokoro (its captioned-speech endpoint) or Whisper on each VO clip, store them next to the audio, and drive buildSubtitles from them."
+          "fix": "Get real word timestamps from Kokoro (its captioned-speech endpoint) or Whisper on each VO clip, store them next to the audio, and drive buildSubtitles from them.",
+          "status": "done",
+          "resolution": "Captions now use real Kokoro word timestamps (tools/kokoro/generate-captioned.mjs → <ID>.words.json); the amber word lands on the spoken word.",
+          "resolvedIn": "Render v6"
         },
         {
           "id": "R02",
@@ -296,7 +299,10 @@
           "tc": "00:00:00",
           "title": "Frame 0 has an empty right half",
           "detail": "The four outcome pills only arrive between 0.5 and 1.5 s, so the first frame (the thumbnail on many players) shows a title, a photo and empty space.",
-          "fix": "Show the four outcomes, or one big hook line (\"Stop scrolling.\"), already composed at frame 0."
+          "fix": "Show the four outcomes, or one big hook line (\"Stop scrolling.\"), already composed at frame 0.",
+          "status": "done",
+          "resolution": "Frame 0 is now a full-width \"Stop scrolling.\" over a scrolling feed of community screens.",
+          "resolvedIn": "Render v6"
         },
         {
           "id": "R05",
@@ -305,7 +311,10 @@
           "tc": "03:12 → 03:23",
           "title": "S8 background has baked-in text",
           "detail": "The classroom image contains \"CLAUDE CERTIFIED ARCHITECT & SECOND BRAIN\" lettering right where the captions sit.",
-          "fix": "Crop or replace S8-classroom.jpg, or push the bg-img up so its text sits behind the scrim."
+          "fix": "Crop or replace S8-classroom.jpg, or push the bg-img up so its text sits behind the scrim.",
+          "status": "done",
+          "resolution": "v6 has no background photos; every scene is a clean dark stage.",
+          "resolvedIn": "Render v6"
         },
         {
           "id": "R06",
@@ -314,7 +323,10 @@
           "tc": "S2, S3, S4, S6",
           "title": "Lower-thirds cover the bottom of the presenter",
           "detail": "The name and role boxes sit over the presenter's hands and chest, hiding the gesture.",
-          "fix": "Move the lower-third under the presenter box (top ≈ 740 px) or narrow it to a strip along its bottom edge."
+          "fix": "Move the lower-third under the presenter box (top ≈ 740 px) or narrow it to a strip along its bottom edge.",
+          "status": "done",
+          "resolution": "Lower-thirds removed; the presenter is a small avatar bottom-left.",
+          "resolvedIn": "Render v6"
         },
         {
           "id": "R07",
@@ -323,7 +335,10 @@
           "tc": "02:38 → 02:41",
           "title": "Gateway capture is only a login screen",
           "detail": "The full-frame zoom on gateway.deliverypilot.net shows a sign-in form, which proves little.",
-          "fix": "Capture the gateway landing page or a signed-in dashboard (with no private data) and use that."
+          "fix": "Capture the gateway landing page or a signed-in dashboard (with no private data) and use that.",
+          "status": "done",
+          "resolution": "The Gateway login capture is no longer used on its own (only as one card in the S1 feed).",
+          "resolvedIn": "Render v6"
         },
         {
           "id": "R08",
@@ -332,7 +347,10 @@
           "tc": "S2, S5, S6",
           "title": "Capture zooms cover the headline",
           "detail": "The zoom panel starts at 130 px and hides most of the headline for ~3 s.",
-          "fix": "Start zooms below the headline (top ≈ 190 px) at a slightly smaller size, or fade the headline during the zoom."
+          "fix": "Start zooms below the headline (top ≈ 190 px) at a slightly smaller size, or fade the headline during the zoom.",
+          "status": "done",
+          "resolution": "No headline zone in v6; captures appear alone, full-frame, in their own beat.",
+          "resolvedIn": "Render v6"
         },
         {
           "id": "R09",
@@ -341,7 +359,10 @@
           "tc": "00:10 → 00:15",
           "title": "S2 name appears twice",
           "detail": "The headline and the lower-third both say \"Rifat Erdem Sahin\".",
-          "fix": "Keep the name in the headline and use the lower-third for the proof (\"Microsoft · IBM · Goldman Sachs · 600+ repos\")."
+          "fix": "Keep the name in the headline and use the lower-third for the proof (\"Microsoft · IBM · Goldman Sachs · 600+ repos\").",
+          "status": "done",
+          "resolution": "The name appears once, on the LinkedIn-style profile card.",
+          "resolvedIn": "Render v6"
         },
         {
           "id": "R10",
@@ -360,6 +381,120 @@
           "title": "Vertical 9:16 cut (carried from R15)",
           "detail": "Still waiting on the short version.",
           "fix": "After the short cut exists, export 1080×1920 with the presenter on top and captions in the centre."
+        }
+      ]
+    },
+    {
+      "id": "rec-v3",
+      "label": "Rec v3 · Render v6 review",
+      "render": "renders/skool-intro-v6.mp4",
+      "appVersion": "3.29.0",
+      "reviewedAt": "2026-12-06",
+      "summary": "Render v6 rebuilds the video in a keynote style: one idea per screen, big type and simple animated graphics, each triggered by the spoken word (79 beats). It applies the 36 frame-feedback notes on S1–S3 (scrolling feed, enterprise-or-business split, LinkedIn card and Cambridge skyline, Build/Fix/Adapt, classroom with questions, F1 car with employer stickers, 600-repo laps, driver to pilot, MLM pyramid struck out, network effect, centralised to decentralised, J-curve with a flying plane, packages opening into gems, courage, autocratic risk, Ikigai) and carries the same style through S4–S11. Captions now follow real word timings. Still open: real lab logos, a talking-head take, runtime and a vertical cut.",
+      "metrics": [
+        {
+          "k": "Duration",
+          "v": "4:31 (271 s)",
+          "note": "New Kokoro VO matches the full manifest text; v5 was 4:20"
+        },
+        {
+          "k": "Loudness",
+          "v": "-13.7 LUFS",
+          "note": "-1.6 dBFS peak"
+        },
+        {
+          "k": "Beats",
+          "v": "79",
+          "note": "One idea per screen, word-timed"
+        },
+        {
+          "k": "Caption timing",
+          "v": "Real word times",
+          "note": "Kokoro captioned speech"
+        },
+        {
+          "k": "Frame feedback applied",
+          "v": "35 / 36",
+          "note": "Lab logos still open"
+        },
+        {
+          "k": "Frames for review",
+          "v": "155",
+          "note": "See 🖼️ Frames page"
+        }
+      ],
+      "items": [
+        {
+          "id": "R01",
+          "priority": "P1",
+          "area": "Brand",
+          "tc": "00:54",
+          "title": "Frontier labs shown as name chips, not logos",
+          "detail": "The S3 note asked for OpenAI, Claude and Gemini logos; v6 shows text chips.",
+          "fix": "Add the official logo files to assets/images (check each brand's usage rules) and swap the chips for them."
+        },
+        {
+          "id": "R02",
+          "priority": "P1",
+          "area": "Presenter",
+          "tc": "throughout",
+          "title": "Presenter is still one still photo (carried)",
+          "detail": "The avatar pushes in slowly but never talks.",
+          "fix": "Record a short talking-head take or generate a lip-synced avatar for the S1 and S11 bookends."
+        },
+        {
+          "id": "R03",
+          "priority": "P1",
+          "area": "Pacing",
+          "tc": "throughout",
+          "title": "Runtime grew to 4:31",
+          "detail": "The regenerated voice-over now reads the whole manifest script, which is longer than the old audio.",
+          "fix": "Trim S2 and S3 (the longest scenes) or cut a 90-second version."
+        },
+        {
+          "id": "R04",
+          "priority": "P2",
+          "area": "Motion",
+          "tc": "01:06",
+          "title": "Package lid animation is basic",
+          "detail": "The box lid is a flat bar that rotates open and closed.",
+          "fix": "Draw a two-flap lid and fold the flaps, or use a registry box/unbox component."
+        },
+        {
+          "id": "R05",
+          "priority": "P2",
+          "area": "Transitions",
+          "tc": "throughout",
+          "title": "Beats cross-fade; no shared elements",
+          "detail": "Related beats (plane on the J-curve, plane with package, planes lining up) fade out and in rather than carrying the plane across.",
+          "fix": "Keep a persistent plane element across the S3 beats and move it between positions."
+        },
+        {
+          "id": "R06",
+          "priority": "P2",
+          "area": "Typography",
+          "tc": "throughout",
+          "title": "System fonts only",
+          "detail": "Design GAP 3 is still open: hero numbers use the system sans.",
+          "fix": "Add Archivo Black / Outfit via @font-face in assets/fonts for big words and numbers."
+        },
+        {
+          "id": "R07",
+          "priority": "P2",
+          "area": "Export",
+          "tc": "—",
+          "title": "Vertical 9:16 cut (carried)",
+          "detail": "Only a 16:9 render exists.",
+          "fix": "Re-flow the beat stage to 1080×1920 and render a vertical version for Shorts/Reels."
+        },
+        {
+          "id": "R08",
+          "priority": "P2",
+          "area": "Editability",
+          "tc": "—",
+          "title": "Composition is one generated file",
+          "detail": "hyperframes check warns that nested structures should be sub-compositions.",
+          "fix": "Emit one compositions/<scene>.html per scene from the generator."
         }
       ]
     }

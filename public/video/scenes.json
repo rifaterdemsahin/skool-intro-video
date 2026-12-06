@@ -1,679 +1,1256 @@
 {
-  "totalDuration": 260.43,
+  "totalDuration": 270.96,
   "scenes": [
     {
       "id": "s1",
       "start": 0,
       "label": "S1 · Hook",
-      "duration": 9.73,
+      "duration": 9.78,
       "audioDur": 9.48,
       "title": "Delivery Pilot Skool · Build AI skills or automate your business",
       "vo": "Stop scrolling. If you want to build real AI skills, land enterprise work, or automate your business without the hype—welcome to the Delivery Pilot Skool community.",
-      "subs": [
+      "beats": [
         {
           "start": 0,
-          "end": 2.92,
-          "text": "Stop scrolling. If you want to build real"
+          "end": 1.33,
+          "phrase": "Stop scrolling"
         },
         {
-          "start": 2.92,
-          "end": 5.84,
-          "text": "AI skills, land enterprise work, or automate your"
+          "start": 1.33,
+          "end": 3.03,
+          "phrase": "build real"
         },
         {
-          "start": 5.84,
-          "end": 9.49,
-          "text": "business without the hype—welcome to the Delivery Pilot Skool community."
+          "start": 3.03,
+          "end": 5.03,
+          "phrase": "land enterprise work"
+        },
+        {
+          "start": 5.03,
+          "end": 9.78,
+          "phrase": "business without the"
+        }
+      ],
+      "subs": [
+        {
+          "start": 0.05,
+          "end": 1.738,
+          "text": "Stop scrolling. If you want to build"
+        },
+        {
+          "start": 1.738,
+          "end": 4.375,
+          "text": "real AI skills, land enterprise work,"
+        },
+        {
+          "start": 4.375,
+          "end": 7.1,
+          "text": "or automate your business without the hype—welcome"
+        },
+        {
+          "start": 7.1,
+          "end": 9.73,
+          "text": "to the Delivery Pilot Skool community."
         }
       ]
     },
     {
       "id": "s2",
-      "start": 9.73,
+      "start": 9.78,
       "label": "S2 · Who",
-      "duration": 43.71,
-      "audioDur": 43.46,
+      "duration": 39.13,
+      "audioDur": 38.83,
       "title": "Rifat Erdem Sahin · Founder, Delivery Pilot",
-      "vo": "Hi, I'm Rifat Erdem Sahin, from Cambridge, UK. Delivery Pilot is a friendly community where we build AI systems, fix them, and make them simple enough for you to adapt. We gather real-life feedback from our members and mix it with the online audience. I've worked at Microsoft, IBM, Accenture, Capgemini and Goldman Sachs, and I have over 600 repos on GitHub. I love the creative process, and I love sharing it. I know newcomers can find the new economy hard to get into, and I want to help. This is not a hard-sell community. Our goal is to make it easier for you to help yourself and grow through self-learning. We also connect you with partners in the community who can help with your roadmap.",
+      "vo": "Hi, I'm Rifat Erdem Sahin, from Cambridge, UK. Delivery Pilot is a community where we build AI systems, fix them, and make them simple enough for you to adapt. We gather real-life feedback from our members and mix it with the audience. I've worked at Microsoft, IBM, Accenture, Capgemini and Goldman Sachs, and I have over 600 repos on GitHub. I love the creative process, and I love sharing it. I know newcomers can find the new economy hard to get into, and I want to help. This is not a hard-sell community. Our goal is to make it easier for you to help yourself and grow through self-learning. We also connect you with partners in the community who can help with your roadmap.",
+      "beats": [
+        {
+          "start": 9.78,
+          "end": 12.909,
+          "phrase": "Hi"
+        },
+        {
+          "start": 12.909,
+          "end": 17.109,
+          "phrase": "Delivery Pilot is a community"
+        },
+        {
+          "start": 17.109,
+          "end": 18.962,
+          "phrase": "simple enough"
+        },
+        {
+          "start": 18.962,
+          "end": 22.787,
+          "phrase": "We gather real-life feedback"
+        },
+        {
+          "start": 22.787,
+          "end": 27.387,
+          "phrase": "I've worked at Microsoft"
+        },
+        {
+          "start": 27.387,
+          "end": 29.187,
+          "phrase": "and I have over 600 repos"
+        },
+        {
+          "start": 29.187,
+          "end": 32.738,
+          "phrase": "I love the creative process"
+        },
+        {
+          "start": 32.738,
+          "end": 36.663,
+          "phrase": "I know newcomers"
+        },
+        {
+          "start": 36.663,
+          "end": 38.413,
+          "phrase": "This is not a hard-sell community"
+        },
+        {
+          "start": 38.413,
+          "end": 41.051,
+          "phrase": "Our goal is to make it easier"
+        },
+        {
+          "start": 41.051,
+          "end": 42.864,
+          "phrase": "to help yourself"
+        },
+        {
+          "start": 42.864,
+          "end": 48.91,
+          "phrase": "We also connect you"
+        }
+      ],
       "subs": [
         {
-          "start": 9.73,
-          "end": 12.49,
-          "text": "Hi, I'm Rifat Erdem Sahin, from Cambridge, UK."
+          "start": 9.817,
+          "end": 11.392,
+          "text": "Hi, I'm Rifat Erdem Sahin,"
         },
         {
-          "start": 12.49,
-          "end": 15.25,
-          "text": "Delivery Pilot is a friendly community where we"
+          "start": 11.392,
+          "end": 13.029,
+          "text": "from Cambridge, UK."
         },
         {
-          "start": 15.25,
-          "end": 18.01,
-          "text": "build AI systems, fix them, and make them"
+          "start": 13.029,
+          "end": 14.792,
+          "text": "Delivery Pilot is a community where we"
         },
         {
-          "start": 18.01,
-          "end": 20.77,
-          "text": "simple enough for you to adapt. We gather"
+          "start": 14.792,
+          "end": 16.742,
+          "text": "build AI systems, fix them,"
         },
         {
-          "start": 20.77,
-          "end": 23.53,
-          "text": "real-life feedback from our members and mix it"
+          "start": 16.742,
+          "end": 18.092,
+          "text": "and make them simple enough for you"
         },
         {
-          "start": 23.53,
-          "end": 26.29,
-          "text": "with the online audience. I've worked at Microsoft,"
+          "start": 18.092,
+          "end": 20.569,
+          "text": "to adapt. We gather real-life feedback from"
         },
         {
-          "start": 26.29,
-          "end": 29.05,
-          "text": "IBM, Accenture, Capgemini and Goldman Sachs, and I"
+          "start": 20.569,
+          "end": 21.907,
+          "text": "our members and mix it with the"
         },
         {
-          "start": 29.05,
-          "end": 31.81,
-          "text": "have over 600 repos on GitHub. I love"
+          "start": 21.907,
+          "end": 24.232,
+          "text": "audience. I've worked at Microsoft,"
         },
         {
-          "start": 31.81,
-          "end": 34.57,
-          "text": "the creative process, and I love sharing it."
+          "start": 24.232,
+          "end": 27.507,
+          "text": "IBM, Accenture, Capgemini and Goldman Sachs,"
         },
         {
-          "start": 34.57,
-          "end": 37.33,
-          "text": "I know newcomers can find the new economy"
+          "start": 27.507,
+          "end": 29.144,
+          "text": "and I have over 600 repos on"
         },
         {
-          "start": 37.33,
-          "end": 40.09,
-          "text": "hard to get into, and I want to"
+          "start": 29.144,
+          "end": 31.158,
+          "text": "GitHub. I love the creative process,"
         },
         {
-          "start": 40.09,
-          "end": 42.85,
-          "text": "help. This is not a hard-sell community. Our"
+          "start": 31.158,
+          "end": 32.858,
+          "text": "and I love sharing it."
         },
         {
-          "start": 42.85,
-          "end": 45.61,
-          "text": "goal is to make it easier for you"
+          "start": 32.858,
+          "end": 34.708,
+          "text": "I know newcomers can find the new"
         },
         {
-          "start": 45.61,
-          "end": 48.37,
-          "text": "to help yourself and grow through self-learning. We"
+          "start": 34.708,
+          "end": 35.92,
+          "text": "economy hard to get into,"
         },
         {
-          "start": 48.37,
-          "end": 51.13,
-          "text": "also connect you with partners in the community"
+          "start": 35.92,
+          "end": 36.783,
+          "text": "and I want to help."
         },
         {
-          "start": 51.13,
-          "end": 53.2,
-          "text": "who can help with your roadmap."
+          "start": 36.783,
+          "end": 38.533,
+          "text": "This is not a hard-sell community."
+        },
+        {
+          "start": 38.533,
+          "end": 40.609,
+          "text": "Our goal is to make it easier"
+        },
+        {
+          "start": 40.609,
+          "end": 42.371,
+          "text": "for you to help yourself and grow"
+        },
+        {
+          "start": 42.371,
+          "end": 45.084,
+          "text": "through self-learning. We also connect you with"
+        },
+        {
+          "start": 45.084,
+          "end": 47.021,
+          "text": "partners in the community who can help"
+        },
+        {
+          "start": 47.021,
+          "end": 48.86,
+          "text": "with your roadmap."
         }
       ]
     },
     {
       "id": "s3",
-      "start": 53.44,
+      "start": 48.91,
       "label": "S3 · Mission and vision",
-      "duration": 43.28,
-      "audioDur": 43.03,
+      "duration": 43.31,
+      "audioDur": 43.01,
       "title": "WHY DELIVERY PILOTS · AI runs the pipeline · Pilots deliver value & abundance",
       "vo": "We're not tied to one frontier lab. We show you different ways of working. We believe the future is bright, with more jobs rather than fewer. That's why we call ourselves Delivery Pilots: as AI takes over continuous integration and routine admin, we stay focused on delivering value—like pilots who travel vast distances to bring back new resources and create abundance. With AI, new jobs and new resources will unlock, and pilots will find them in places we don't know yet. For the future, we need more people with the courage to become pilots—so we don't end up with an autocratic order, and so doing this work stays meaningful for all of us. I'm passionate about self-learning, and I'd love to help you get there. We share our work with each other, to keep each other motivated.",
+      "beats": [
+        {
+          "start": 48.91,
+          "end": 50.734,
+          "phrase": "We're not tied"
+        },
+        {
+          "start": 50.734,
+          "end": 52.709,
+          "phrase": "We show you different ways"
+        },
+        {
+          "start": 52.709,
+          "end": 58.856,
+          "phrase": "We believe the future is bright"
+        },
+        {
+          "start": 58.856,
+          "end": 61.331,
+          "phrase": "as AI takes over"
+        },
+        {
+          "start": 61.331,
+          "end": 65.118,
+          "phrase": "routine admin"
+        },
+        {
+          "start": 65.118,
+          "end": 67.606,
+          "phrase": "pilots who travel"
+        },
+        {
+          "start": 67.606,
+          "end": 70.023,
+          "phrase": "new resources and create abundance"
+        },
+        {
+          "start": 70.023,
+          "end": 73.123,
+          "phrase": "With AI, new jobs"
+        },
+        {
+          "start": 73.123,
+          "end": 76.048,
+          "phrase": "and pilots will find them"
+        },
+        {
+          "start": 76.048,
+          "end": 77.835,
+          "phrase": "For the future"
+        },
+        {
+          "start": 77.835,
+          "end": 79.86,
+          "phrase": "with the courage"
+        },
+        {
+          "start": 79.86,
+          "end": 82.973,
+          "phrase": "we don't end up"
+        },
+        {
+          "start": 82.973,
+          "end": 84.906,
+          "phrase": "stays meaningful"
+        },
+        {
+          "start": 84.906,
+          "end": 88.406,
+          "phrase": "I'm passionate about self-learning"
+        },
+        {
+          "start": 88.406,
+          "end": 92.22,
+          "phrase": "We share our work"
+        }
+      ],
       "subs": [
         {
-          "start": 53.44,
-          "end": 55.95,
-          "text": "We're not tied to one frontier lab. We"
+          "start": 48.904,
+          "end": 50.854,
+          "text": "We're not tied to one frontier lab."
         },
         {
-          "start": 55.95,
-          "end": 58.46,
-          "text": "show you different ways of working. We believe"
+          "start": 50.854,
+          "end": 52.829,
+          "text": "We show you different ways of working."
         },
         {
-          "start": 58.46,
-          "end": 60.97,
-          "text": "the future is bright, with more jobs rather"
+          "start": 52.829,
+          "end": 54.429,
+          "text": "We believe the future is bright,"
         },
         {
-          "start": 60.97,
-          "end": 63.48,
-          "text": "than fewer. That's why we call ourselves Delivery"
+          "start": 54.429,
+          "end": 56.404,
+          "text": "with more jobs rather than fewer."
         },
         {
-          "start": 63.48,
-          "end": 65.99,
-          "text": "Pilots: as AI takes over continuous integration and"
+          "start": 56.404,
+          "end": 58.976,
+          "text": "That's why we call ourselves Delivery Pilots:"
         },
         {
-          "start": 65.99,
-          "end": 68.5,
-          "text": "routine admin, we stay focused on delivering value—like"
+          "start": 58.976,
+          "end": 61.451,
+          "text": "as AI takes over continuous integration and"
         },
         {
-          "start": 68.5,
-          "end": 71.01,
-          "text": "pilots who travel vast distances to bring back"
+          "start": 61.451,
+          "end": 64.201,
+          "text": "routine admin, we stay focused on delivering"
         },
         {
-          "start": 71.01,
-          "end": 73.52,
-          "text": "new resources and create abundance. With AI, new"
+          "start": 64.201,
+          "end": 67.226,
+          "text": "value—like pilots who travel vast distances to"
         },
         {
-          "start": 73.52,
-          "end": 76.03,
-          "text": "jobs and new resources will unlock, and pilots"
+          "start": 67.226,
+          "end": 70.143,
+          "text": "bring back new resources and create abundance."
         },
         {
-          "start": 76.03,
-          "end": 78.54,
-          "text": "will find them in places we don't know"
+          "start": 70.143,
+          "end": 72.343,
+          "text": "With AI, new jobs and new resources"
         },
         {
-          "start": 78.54,
-          "end": 81.05,
-          "text": "yet. For the future, we need more people"
+          "start": 72.343,
+          "end": 74.33,
+          "text": "will unlock, and pilots will find them"
         },
         {
-          "start": 81.05,
-          "end": 83.56,
-          "text": "with the courage to become pilots—so we don't"
+          "start": 74.33,
+          "end": 76.168,
+          "text": "in places we don't know yet."
         },
         {
-          "start": 83.56,
-          "end": 86.07,
-          "text": "end up with an autocratic order, and so"
+          "start": 76.168,
+          "end": 77.955,
+          "text": "For the future, we need more people"
         },
         {
-          "start": 86.07,
-          "end": 88.58,
-          "text": "doing this work stays meaningful for all of"
+          "start": 77.955,
+          "end": 80.08,
+          "text": "with the courage to become pilots—so we"
         },
         {
-          "start": 88.58,
-          "end": 91.09,
-          "text": "us. I'm passionate about self-learning, and I'd love"
+          "start": 80.08,
+          "end": 82.018,
+          "text": "don't end up with an autocratic order,"
         },
         {
-          "start": 91.09,
-          "end": 93.6,
-          "text": "to help you get there. We share our"
+          "start": 82.018,
+          "end": 83.968,
+          "text": "and so doing this work stays meaningful"
         },
         {
-          "start": 93.6,
-          "end": 96.43,
-          "text": "work with each other, to keep each other motivated."
+          "start": 83.968,
+          "end": 85.026,
+          "text": "for all of us."
+        },
+        {
+          "start": 85.026,
+          "end": 87.351,
+          "text": "I'm passionate about self-learning, and I'd love"
+        },
+        {
+          "start": 87.351,
+          "end": 88.526,
+          "text": "to help you get there."
+        },
+        {
+          "start": 88.526,
+          "end": 89.951,
+          "text": "We share our work with each other,"
+        },
+        {
+          "start": 89.951,
+          "end": 92.17,
+          "text": "to keep each other motivated."
         }
       ]
     },
     {
       "id": "s4",
-      "start": 96.72,
+      "start": 92.22,
       "label": "S4 · Two paths",
-      "duration": 19.16,
-      "audioDur": 18.91,
+      "duration": 19.79,
+      "audioDur": 19.49,
       "title": "TWO PATHS · One-person company or enterprise · Find your ikigai",
       "vo": "Maybe you run a one-person company, or maybe you work for a large enterprise. Either way, welcome! This isn't only for people who want to run a business. It's about freedom, and about what's real for you. If running a business feels right, go for it. If it isn't for you, that's completely fine. Everyone has a different ikigai, and we'll help you find yours along the way.",
+      "beats": [
+        {
+          "start": 92.22,
+          "end": 96.539,
+          "phrase": "Maybe you run a one-person company"
+        },
+        {
+          "start": 96.539,
+          "end": 97.777,
+          "phrase": "Either way"
+        },
+        {
+          "start": 97.777,
+          "end": 103.819,
+          "phrase": "This isn't only for people"
+        },
+        {
+          "start": 103.819,
+          "end": 107.744,
+          "phrase": "feels right"
+        },
+        {
+          "start": 107.744,
+          "end": 112.01,
+          "phrase": "Everyone has a different ikigai"
+        }
+      ],
       "subs": [
         {
-          "start": 96.72,
-          "end": 98.94,
-          "text": "Maybe you run a one-person company, or maybe"
+          "start": 92.247,
+          "end": 94.172,
+          "text": "Maybe you run a one-person company,"
         },
         {
-          "start": 98.94,
-          "end": 101.16,
-          "text": "you work for a large enterprise. Either way,"
+          "start": 94.172,
+          "end": 95.597,
+          "text": "or maybe you work for a large"
         },
         {
-          "start": 101.16,
-          "end": 103.38,
-          "text": "welcome! This isn't only for people who want"
+          "start": 95.597,
+          "end": 97.897,
+          "text": "enterprise. Either way, welcome!"
         },
         {
-          "start": 103.38,
-          "end": 105.6,
-          "text": "to run a business. It's about freedom, and"
+          "start": 97.897,
+          "end": 99.359,
+          "text": "This isn't only for people who want"
         },
         {
-          "start": 105.6,
-          "end": 107.82,
-          "text": "about what's real for you. If running a"
+          "start": 99.359,
+          "end": 100.372,
+          "text": "to run a business."
         },
         {
-          "start": 107.82,
-          "end": 110.04,
-          "text": "business feels right, go for it. If it"
+          "start": 100.372,
+          "end": 102.222,
+          "text": "It's about freedom, and about what's real"
         },
         {
-          "start": 110.04,
-          "end": 112.26,
-          "text": "isn't for you, that's completely fine. Everyone has"
+          "start": 102.222,
+          "end": 104.239,
+          "text": "for you. If running a business feels"
         },
         {
-          "start": 112.26,
-          "end": 114.48,
-          "text": "a different ikigai, and we'll help you find"
+          "start": 104.239,
+          "end": 105.439,
+          "text": "right, go for it."
         },
         {
-          "start": 114.48,
-          "end": 115.59,
-          "text": "yours along the way."
+          "start": 105.439,
+          "end": 106.314,
+          "text": "If it isn't for you,"
+        },
+        {
+          "start": 106.314,
+          "end": 107.864,
+          "text": "that's completely fine."
+        },
+        {
+          "start": 107.864,
+          "end": 109.426,
+          "text": "Everyone has a different ikigai,"
+        },
+        {
+          "start": 109.426,
+          "end": 111.96,
+          "text": "and we'll help you find yours along the way."
         }
       ]
     },
     {
       "id": "s5",
-      "start": 115.88,
+      "start": 112.01,
       "label": "S5 · Path A: Delivery Pilot",
-      "duration": 26.43,
+      "duration": 26.48,
       "audioDur": 26.18,
       "title": "PATH A · Secure, adapt and train your bots",
       "vo": "Delivery Pilot is not just for business owners—it's for anyone building with AI. The bots running your business or workflow need to be secured, adapted and trained over time, and we help with that. We share our wins and learn from each other. We'll help you set up bots to manage, market and sell the way you want, in a changing world. We won't hand you the secrets. We'll show you how to find them yourself. There's no single way to run a business here. You can start with the business agent courses.",
+      "beats": [
+        {
+          "start": 112.01,
+          "end": 116.498,
+          "phrase": "Delivery Pilot is not just"
+        },
+        {
+          "start": 116.498,
+          "end": 122.673,
+          "phrase": "The bots running your business"
+        },
+        {
+          "start": 122.673,
+          "end": 125.573,
+          "phrase": "We share our wins"
+        },
+        {
+          "start": 125.573,
+          "end": 129.348,
+          "phrase": "bots to manage"
+        },
+        {
+          "start": 129.348,
+          "end": 132.937,
+          "phrase": "We won't hand you the secrets"
+        },
+        {
+          "start": 132.937,
+          "end": 135.362,
+          "phrase": "There's no single way"
+        },
+        {
+          "start": 135.362,
+          "end": 138.49,
+          "phrase": "You can start"
+        }
+      ],
       "subs": [
         {
-          "start": 115.88,
-          "end": 118.13,
-          "text": "Delivery Pilot is not just for business owners—it's"
+          "start": 112.018,
+          "end": 113.843,
+          "text": "Delivery Pilot is not just for business"
         },
         {
-          "start": 118.13,
-          "end": 120.38,
-          "text": "for anyone building with AI. The bots running"
+          "start": 113.843,
+          "end": 116.618,
+          "text": "owners—it's for anyone building with AI."
         },
         {
-          "start": 120.38,
-          "end": 122.63,
-          "text": "your business or workflow need to be secured,"
+          "start": 116.618,
+          "end": 118.643,
+          "text": "The bots running your business or workflow"
         },
         {
-          "start": 122.63,
-          "end": 124.88,
-          "text": "adapted and trained over time, and we help"
+          "start": 118.643,
+          "end": 120.73,
+          "text": "need to be secured, adapted and trained"
         },
         {
-          "start": 124.88,
-          "end": 127.13,
-          "text": "with that. We share our wins and learn"
+          "start": 120.73,
+          "end": 122.793,
+          "text": "over time, and we help with that."
         },
         {
-          "start": 127.13,
-          "end": 129.38,
-          "text": "from each other. We'll help you set up"
+          "start": 122.793,
+          "end": 124.155,
+          "text": "We share our wins and learn from"
         },
         {
-          "start": 129.38,
-          "end": 131.63,
-          "text": "bots to manage, market and sell the way"
+          "start": 124.155,
+          "end": 125.693,
+          "text": "each other. We'll help you set up"
         },
         {
-          "start": 131.63,
-          "end": 133.88,
-          "text": "you want, in a changing world. We won't"
+          "start": 125.693,
+          "end": 127.543,
+          "text": "bots to manage, market and sell the"
         },
         {
-          "start": 133.88,
-          "end": 136.13,
-          "text": "hand you the secrets. We'll show you how"
+          "start": 127.543,
+          "end": 129.468,
+          "text": "way you want, in a changing world."
         },
         {
-          "start": 136.13,
-          "end": 138.38,
-          "text": "to find them yourself. There's no single way"
+          "start": 129.468,
+          "end": 130.993,
+          "text": "We won't hand you the secrets."
         },
         {
-          "start": 138.38,
-          "end": 140.63,
-          "text": "to run a business here. You can start"
+          "start": 130.993,
+          "end": 132.105,
+          "text": "We'll show you how to find them"
         },
         {
-          "start": 140.63,
-          "end": 142.04,
-          "text": "with the business agent courses."
+          "start": 132.105,
+          "end": 134.47,
+          "text": "yourself. There's no single way to run"
+        },
+        {
+          "start": 134.47,
+          "end": 135.482,
+          "text": "a business here."
+        },
+        {
+          "start": 135.482,
+          "end": 138.44,
+          "text": "You can start with the business agent courses."
         }
       ]
     },
     {
       "id": "s6",
-      "start": 142.31,
+      "start": 138.49,
       "label": "S6 · Path B: Forward Deployed Engineer",
-      "duration": 31.57,
+      "duration": 31.62,
       "audioDur": 31.32,
       "title": "PATH B · Forward Deployed Engineer",
       "vo": "I've ridden the tech waves before. My LinkedIn network is about 30,000 people, and I'm one of about 1 percent of contractors worldwide who have delivered 40-plus contracts. That's why we help you get recruiter calls, and give you tools to win enterprise customers, like live overlay tools. I've used AI agents to build this myself—humans and automations working together. And there isn't just one role to aim for. Many new roles are opening up, such as the forward deployed engineer. Focus on getting certifications, and we'll help you find your path.",
+      "beats": [
+        {
+          "start": 138.49,
+          "end": 140.424,
+          "phrase": "I've ridden the tech waves"
+        },
+        {
+          "start": 140.424,
+          "end": 142.699,
+          "phrase": "My LinkedIn network"
+        },
+        {
+          "start": 142.699,
+          "end": 149.199,
+          "phrase": "and I'm one of about 1 percent"
+        },
+        {
+          "start": 149.199,
+          "end": 154.049,
+          "phrase": "get recruiter calls"
+        },
+        {
+          "start": 154.049,
+          "end": 158.836,
+          "phrase": "I've used AI agents"
+        },
+        {
+          "start": 158.836,
+          "end": 164.586,
+          "phrase": "And there isn't just one role"
+        },
+        {
+          "start": 164.586,
+          "end": 170.11,
+          "phrase": "Focus on getting certifications"
+        }
+      ],
       "subs": [
         {
-          "start": 142.31,
-          "end": 145.03,
-          "text": "I've ridden the tech waves before. My LinkedIn"
+          "start": 138.494,
+          "end": 140.544,
+          "text": "I've ridden the tech waves before."
         },
         {
-          "start": 145.03,
-          "end": 147.75,
-          "text": "network is about 30,000 people, and I'm one"
+          "start": 140.544,
+          "end": 142.819,
+          "text": "My LinkedIn network is about 30,000 people,"
         },
         {
-          "start": 147.75,
-          "end": 150.47,
-          "text": "of about 1 percent of contractors worldwide who"
+          "start": 142.819,
+          "end": 144.569,
+          "text": "and I'm one of about 1 percent"
         },
         {
-          "start": 150.47,
-          "end": 153.19,
-          "text": "have delivered 40-plus contracts. That's why we help"
+          "start": 144.569,
+          "end": 146.982,
+          "text": "of contractors worldwide who have delivered 40-plus"
         },
         {
-          "start": 153.19,
-          "end": 155.91,
-          "text": "you get recruiter calls, and give you tools"
+          "start": 146.982,
+          "end": 149.431,
+          "text": "contracts. That's why we help you get"
         },
         {
-          "start": 155.91,
-          "end": 158.63,
-          "text": "to win enterprise customers, like live overlay tools."
+          "start": 149.431,
+          "end": 151.531,
+          "text": "recruiter calls, and give you tools to"
         },
         {
-          "start": 158.63,
-          "end": 161.35,
-          "text": "I've used AI agents to build this myself—humans"
+          "start": 151.531,
+          "end": 154.169,
+          "text": "win enterprise customers, like live overlay tools."
         },
         {
-          "start": 161.35,
-          "end": 164.07,
-          "text": "and automations working together. And there isn't just"
+          "start": 154.169,
+          "end": 156.706,
+          "text": "I've used AI agents to build this"
         },
         {
-          "start": 164.07,
-          "end": 166.79,
-          "text": "one role to aim for. Many new roles"
+          "start": 156.706,
+          "end": 158.956,
+          "text": "myself—humans and automations working together."
         },
         {
-          "start": 166.79,
-          "end": 169.51,
-          "text": "are opening up, such as the forward deployed"
+          "start": 158.956,
+          "end": 161.131,
+          "text": "And there isn't just one role to"
         },
         {
-          "start": 169.51,
-          "end": 172.23,
-          "text": "engineer. Focus on getting certifications, and we'll help"
+          "start": 161.131,
+          "end": 163.068,
+          "text": "aim for. Many new roles are opening"
         },
         {
-          "start": 172.23,
-          "end": 173.59,
+          "start": 163.068,
+          "end": 164.706,
+          "text": "up, such as the forward deployed engineer."
+        },
+        {
+          "start": 164.706,
+          "end": 168.118,
+          "text": "Focus on getting certifications, and we'll help"
+        },
+        {
+          "start": 168.118,
+          "end": 170.06,
           "text": "you find your path."
         }
       ]
     },
     {
       "id": "s7",
-      "start": 173.88,
+      "start": 170.11,
       "label": "S7 · No hard sales",
-      "duration": 18.56,
-      "audioDur": 18.31,
+      "duration": 18.64,
+      "audioDur": 18.34,
       "title": "No hard sales · No promises · A journey together",
       "vo": "No hard sales, and no promises. This is a self-learning journey. I can't promise to build you a ten-thousand-dollar-a-month business, and I know this isn't for everyone. It's a journey, and I'm looking for long-term friends to grow with. Here, we learn from each other, not compete with each other. Come and join us, and reach out to others on the same journey.",
+      "beats": [
+        {
+          "start": 170.11,
+          "end": 172.16,
+          "phrase": "No hard sales"
+        },
+        {
+          "start": 172.16,
+          "end": 173.935,
+          "phrase": "This is a self-learning journey"
+        },
+        {
+          "start": 173.935,
+          "end": 178.91,
+          "phrase": "I can't promise to build you"
+        },
+        {
+          "start": 178.91,
+          "end": 182.197,
+          "phrase": "It's a journey"
+        },
+        {
+          "start": 182.197,
+          "end": 184.972,
+          "phrase": "Here, we learn from each other"
+        },
+        {
+          "start": 184.972,
+          "end": 188.75,
+          "phrase": "Come and join us"
+        }
+      ],
       "subs": [
         {
-          "start": 173.88,
-          "end": 176.21,
-          "text": "No hard sales, and no promises. This is"
+          "start": 170.13,
+          "end": 172.28,
+          "text": "No hard sales, and no promises."
         },
         {
-          "start": 176.21,
-          "end": 178.54,
-          "text": "a self-learning journey. I can't promise to build"
+          "start": 172.28,
+          "end": 174.055,
+          "text": "This is a self-learning journey."
         },
         {
-          "start": 178.54,
-          "end": 180.87,
-          "text": "you a ten-thousand-dollar-a-month business, and I know this"
+          "start": 174.055,
+          "end": 175.33,
+          "text": "I can't promise to build you a"
         },
         {
-          "start": 180.87,
-          "end": 183.2,
-          "text": "isn't for everyone. It's a journey, and I'm"
+          "start": 175.33,
+          "end": 178.13,
+          "text": "ten-thousand-dollar-a-month business, and I know this isn't"
         },
         {
-          "start": 183.2,
-          "end": 185.53,
-          "text": "looking for long-term friends to grow with. Here,"
+          "start": 178.13,
+          "end": 179.793,
+          "text": "for everyone. It's a journey,"
         },
         {
-          "start": 185.53,
-          "end": 187.86,
-          "text": "we learn from each other, not compete with"
+          "start": 179.793,
+          "end": 181.405,
+          "text": "and I'm looking for long-term friends to"
         },
         {
-          "start": 187.86,
-          "end": 190.19,
-          "text": "each other. Come and join us, and reach"
+          "start": 181.405,
+          "end": 183.28,
+          "text": "grow with. Here, we learn from each"
         },
         {
-          "start": 190.19,
-          "end": 192.22,
-          "text": "out to others on the same journey."
+          "start": 183.28,
+          "end": 185.092,
+          "text": "other, not compete with each other."
+        },
+        {
+          "start": 185.092,
+          "end": 186.567,
+          "text": "Come and join us, and reach out"
+        },
+        {
+          "start": 186.567,
+          "end": 188.7,
+          "text": "to others on the same journey."
         }
       ]
     },
     {
       "id": "s8",
-      "start": 192.44,
+      "start": 188.75,
       "label": "S8 · Classroom",
-      "duration": 10.79,
-      "audioDur": 10.54,
+      "duration": 16.21,
+      "audioDur": 15.91,
       "title": "CLASSROOM · No-code and coded basics · No single-vendor dependence",
       "vo": "These are the building blocks for a future job or business. The more pilots there are, the less authoritarian the system becomes. We teach the basics, in no-code and coded versions, so you're ready to run your business and fix it when it needs fixing. You won't have to depend on one frontier vendor.",
+      "beats": [
+        {
+          "start": 188.75,
+          "end": 191.373,
+          "phrase": "These are the building blocks"
+        },
+        {
+          "start": 191.373,
+          "end": 196.323,
+          "phrase": "The more pilots there are"
+        },
+        {
+          "start": 196.323,
+          "end": 198.148,
+          "phrase": "in no-code"
+        },
+        {
+          "start": 198.148,
+          "end": 201.472,
+          "phrase": "so you're ready to run your business"
+        },
+        {
+          "start": 201.472,
+          "end": 204.96,
+          "phrase": "You won't have to depend"
+        }
+      ],
       "subs": [
         {
-          "start": 192.44,
-          "end": 194,
-          "text": "These are the building blocks for a future"
+          "start": 188.743,
+          "end": 189.968,
+          "text": "These are the building blocks for a"
         },
         {
-          "start": 194,
-          "end": 195.56,
-          "text": "job or business. The more pilots there are,"
+          "start": 189.968,
+          "end": 191.493,
+          "text": "future job or business."
         },
         {
-          "start": 195.56,
-          "end": 197.12,
-          "text": "the less authoritarian the system becomes. We teach"
+          "start": 191.493,
+          "end": 192.793,
+          "text": "The more pilots there are,"
         },
         {
-          "start": 197.12,
-          "end": 198.68,
-          "text": "the basics, in no-code and coded versions, so"
+          "start": 192.793,
+          "end": 195.318,
+          "text": "the less authoritarian the system becomes."
         },
         {
-          "start": 198.68,
-          "end": 200.24,
-          "text": "you're ready to run your business and fix"
+          "start": 195.318,
+          "end": 197.243,
+          "text": "We teach the basics, in no-code and"
         },
         {
-          "start": 200.24,
-          "end": 201.8,
-          "text": "it when it needs fixing. You won't have"
+          "start": 197.243,
+          "end": 199.131,
+          "text": "coded versions, so you're ready to run"
         },
         {
-          "start": 201.8,
-          "end": 202.97,
-          "text": "to depend on one frontier vendor."
+          "start": 199.131,
+          "end": 200.481,
+          "text": "your business and fix it when it"
+        },
+        {
+          "start": 200.481,
+          "end": 202.705,
+          "text": "needs fixing. You won't have to depend"
+        },
+        {
+          "start": 202.705,
+          "end": 204.91,
+          "text": "on one frontier vendor."
         }
       ]
     },
     {
       "id": "s9",
-      "start": 203.23,
+      "start": 204.96,
       "label": "S9 · Onsite and community",
-      "duration": 17.1,
-      "audioDur": 16.85,
+      "duration": 18.73,
+      "audioDur": 18.43,
       "title": "ONSITE · Cambridge · London · Reading · Oxford · Eventbrite",
       "vo": "Onsite, we meet weekly on Eventbrite, mostly on Wednesdays, in Cambridge, London, Reading and Oxford. Come along, meet people, and help each other on the journey. The community creates the content, and I kick things off with the projects I'm working on right now, to light the fire. We record the onsite meetings and share them in the community.",
+      "beats": [
+        {
+          "start": 204.96,
+          "end": 208.075,
+          "phrase": "Onsite, we meet weekly"
+        },
+        {
+          "start": 208.075,
+          "end": 210.65,
+          "phrase": "in Cambridge, London"
+        },
+        {
+          "start": 210.65,
+          "end": 213.737,
+          "phrase": "Come along, meet people"
+        },
+        {
+          "start": 213.737,
+          "end": 219.962,
+          "phrase": "The community creates the content"
+        },
+        {
+          "start": 219.962,
+          "end": 223.69,
+          "phrase": "We record the onsite meetings"
+        }
+      ],
       "subs": [
         {
-          "start": 203.23,
-          "end": 205.51,
-          "text": "Onsite, we meet weekly on Eventbrite, mostly on"
+          "start": 204.97,
+          "end": 207.045,
+          "text": "Onsite, we meet weekly on Eventbrite,"
         },
         {
-          "start": 205.51,
-          "end": 207.79,
-          "text": "Wednesdays, in Cambridge, London, Reading and Oxford. Come"
+          "start": 207.045,
+          "end": 208.895,
+          "text": "mostly on Wednesdays, in Cambridge,"
         },
         {
-          "start": 207.79,
-          "end": 210.07,
-          "text": "along, meet people, and help each other on"
+          "start": 208.895,
+          "end": 210.77,
+          "text": "London, Reading and Oxford."
         },
         {
-          "start": 210.07,
-          "end": 212.35,
-          "text": "the journey. The community creates the content, and"
+          "start": 210.77,
+          "end": 212.582,
+          "text": "Come along, meet people, and help each"
         },
         {
-          "start": 212.35,
-          "end": 214.63,
-          "text": "I kick things off with the projects I'm"
+          "start": 212.582,
+          "end": 213.857,
+          "text": "other on the journey."
         },
         {
-          "start": 214.63,
-          "end": 216.91,
-          "text": "working on right now, to light the fire."
+          "start": 213.857,
+          "end": 215.857,
+          "text": "The community creates the content,"
         },
         {
-          "start": 216.91,
-          "end": 219.19,
-          "text": "We record the onsite meetings and share them"
+          "start": 215.857,
+          "end": 217.107,
+          "text": "and I kick things off with the"
         },
         {
-          "start": 219.19,
-          "end": 220.05,
-          "text": "in the community."
+          "start": 217.107,
+          "end": 218.907,
+          "text": "projects I'm working on right now,"
+        },
+        {
+          "start": 218.907,
+          "end": 220.082,
+          "text": "to light the fire."
+        },
+        {
+          "start": 220.082,
+          "end": 222.019,
+          "text": "We record the onsite meetings and share"
+        },
+        {
+          "start": 222.019,
+          "end": 223.64,
+          "text": "them in the community."
         }
       ]
     },
     {
       "id": "s10",
-      "start": 220.33,
+      "start": 223.69,
       "label": "S10 · Roadmap, Sunday live and free courses",
-      "duration": 15.18,
-      "audioDur": 14.93,
+      "duration": 21.85,
+      "audioDur": 21.55,
       "title": "Roadmap · Sunday live · Free courses for all students",
       "vo": "Our focus is learning from each other. It's like a real-time strategy game, where you learn from others. You're not just playing the game, you're trading knowledge with others. I'm not here to motivate you. You learn for yourself, from others. We record cohorts and share as openly as we can. We meet live every Sunday, and every student gets free courses. Start with the roadmap, then post your phase, and say hello.",
+      "beats": [
+        {
+          "start": 223.69,
+          "end": 225.482,
+          "phrase": "Our focus is learning"
+        },
+        {
+          "start": 225.482,
+          "end": 228.657,
+          "phrase": "It's like a real-time strategy game"
+        },
+        {
+          "start": 228.657,
+          "end": 231.557,
+          "phrase": "You're not just playing the game"
+        },
+        {
+          "start": 231.557,
+          "end": 235.19,
+          "phrase": "I'm not here to motivate you"
+        },
+        {
+          "start": 235.19,
+          "end": 238.115,
+          "phrase": "We record cohorts"
+        },
+        {
+          "start": 238.115,
+          "end": 241.652,
+          "phrase": "We meet live every Sunday"
+        },
+        {
+          "start": 241.652,
+          "end": 245.54,
+          "phrase": "Start with the roadmap"
+        }
+      ],
       "subs": [
         {
-          "start": 220.33,
-          "end": 221.97,
-          "text": "Our focus is learning from each other. It's"
+          "start": 223.702,
+          "end": 225.602,
+          "text": "Our focus is learning from each other."
         },
         {
-          "start": 221.97,
-          "end": 223.61,
-          "text": "like a real-time strategy game, where you learn"
+          "start": 225.602,
+          "end": 227.39,
+          "text": "It's like a real-time strategy game,"
         },
         {
-          "start": 223.61,
-          "end": 225.25,
-          "text": "from others. You're not just playing the game,"
+          "start": 227.39,
+          "end": 228.777,
+          "text": "where you learn from others."
         },
         {
-          "start": 225.25,
-          "end": 226.89,
-          "text": "you're trading knowledge with others. I'm not here"
+          "start": 228.777,
+          "end": 230.102,
+          "text": "You're not just playing the game,"
         },
         {
-          "start": 226.89,
-          "end": 228.53,
-          "text": "to motivate you. You learn for yourself, from"
+          "start": 230.102,
+          "end": 231.677,
+          "text": "you're trading knowledge with others."
         },
         {
-          "start": 228.53,
-          "end": 230.17,
-          "text": "others. We record cohorts and share as openly"
+          "start": 231.677,
+          "end": 233.352,
+          "text": "I'm not here to motivate you."
         },
         {
-          "start": 230.17,
-          "end": 231.81,
-          "text": "as we can. We meet live every Sunday,"
+          "start": 233.352,
+          "end": 235.31,
+          "text": "You learn for yourself, from others."
         },
         {
-          "start": 231.81,
-          "end": 233.45,
-          "text": "and every student gets free courses. Start with"
+          "start": 235.31,
+          "end": 237.322,
+          "text": "We record cohorts and share as openly"
         },
         {
-          "start": 233.45,
-          "end": 235.29,
-          "text": "the roadmap, then post your phase, and say hello."
+          "start": 237.322,
+          "end": 238.235,
+          "text": "as we can."
+        },
+        {
+          "start": 238.235,
+          "end": 239.647,
+          "text": "We meet live every Sunday,"
+        },
+        {
+          "start": 239.647,
+          "end": 241.772,
+          "text": "and every student gets free courses."
+        },
+        {
+          "start": 241.772,
+          "end": 243.497,
+          "text": "Start with the roadmap, then post your"
+        },
+        {
+          "start": 243.497,
+          "end": 245.49,
+          "text": "phase, and say hello."
         }
       ]
     },
     {
       "id": "s11",
-      "start": 235.51,
+      "start": 245.54,
       "label": "S11 · CTA",
-      "duration": 24.92,
+      "duration": 25.42,
       "audioDur": 22.42,
       "title": "Not get-rich-fast · Students always free · Sign up and request access",
       "vo": "We're not a ten-thousand-a-month company, and this isn't 'I did it, so you can do it'. This isn't a get-rich-fast offer. We accept the reality of the change, and we understand we are all in this together. It's an evolving community, where we grow at the same pace and build the content together from your feedback. Students are always free. Sign up and request access. See you in the community. I hope to learn from you too. Bye for now!",
+      "beats": [
+        {
+          "start": 245.54,
+          "end": 249.857,
+          "phrase": "We're not a ten-thousand-a-month company"
+        },
+        {
+          "start": 249.857,
+          "end": 251.782,
+          "phrase": "This isn't a get-rich-fast offer"
+        },
+        {
+          "start": 251.782,
+          "end": 255.824,
+          "phrase": "We accept the reality"
+        },
+        {
+          "start": 255.824,
+          "end": 261.036,
+          "phrase": "It's an evolving community"
+        },
+        {
+          "start": 261.036,
+          "end": 262.461,
+          "phrase": "Students are always free"
+        },
+        {
+          "start": 262.461,
+          "end": 270.96,
+          "phrase": "Sign up and request access"
+        }
+      ],
       "subs": [
         {
-          "start": 235.51,
-          "end": 237.75,
-          "text": "We're not a ten-thousand-a-month company, and this isn't"
+          "start": 245.527,
+          "end": 247.552,
+          "text": "We're not a ten-thousand-a-month company,"
         },
         {
-          "start": 237.75,
-          "end": 239.99,
-          "text": "'I did it, so you can do it'."
+          "start": 247.552,
+          "end": 248.752,
+          "text": "and this isn't 'I did it,"
         },
         {
-          "start": 239.99,
-          "end": 242.23,
-          "text": "This isn't a get-rich-fast offer. We accept the"
+          "start": 248.752,
+          "end": 249.977,
+          "text": "so you can do it'."
         },
         {
-          "start": 242.23,
-          "end": 244.47,
-          "text": "reality of the change, and we understand we"
+          "start": 249.977,
+          "end": 251.902,
+          "text": "This isn't a get-rich-fast offer."
         },
         {
-          "start": 244.47,
-          "end": 246.71,
-          "text": "are all in this together. It's an evolving"
+          "start": 251.902,
+          "end": 253.677,
+          "text": "We accept the reality of the change,"
         },
         {
-          "start": 246.71,
-          "end": 248.95,
-          "text": "community, where we grow at the same pace"
+          "start": 253.677,
+          "end": 254.939,
+          "text": "and we understand we are all in"
         },
         {
-          "start": 248.95,
-          "end": 251.19,
-          "text": "and build the content together from your feedback."
+          "start": 254.939,
+          "end": 257.256,
+          "text": "this together. It's an evolving community,"
         },
         {
-          "start": 251.19,
-          "end": 253.43,
-          "text": "Students are always free. Sign up and request"
+          "start": 257.256,
+          "end": 258.569,
+          "text": "where we grow at the same pace"
         },
         {
-          "start": 253.43,
-          "end": 255.67,
-          "text": "access. See you in the community. I hope"
+          "start": 258.569,
+          "end": 260.181,
+          "text": "and build the content together from your"
         },
         {
-          "start": 255.67,
-          "end": 257.91,
-          "text": "to learn from you too. Bye for now!"
+          "start": 260.181,
+          "end": 262.581,
+          "text": "feedback. Students are always free."
+        },
+        {
+          "start": 262.581,
+          "end": 264.106,
+          "text": "Sign up and request access."
+        },
+        {
+          "start": 264.106,
+          "end": 265.319,
+          "text": "See you in the community."
+        },
+        {
+          "start": 265.319,
+          "end": 266.869,
+          "text": "I hope to learn from you too."
+        },
+        {
+          "start": 266.869,
+          "end": 268.36,
+          "text": "Bye for now!"
         }
       ]
     }
