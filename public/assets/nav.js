@@ -22,6 +22,7 @@
         { href: '/format', label: '🖼️ Format', key: 'format' },
         { href: '/broll', label: '🎞️ B-roll', key: 'broll' },
         { href: '/previs', label: '🎬 Previs', key: 'previs' },
+        { href: '/avatar', label: '🧑‍🎤 Avatar', key: 'avatar' },
       ],
     },
     {
